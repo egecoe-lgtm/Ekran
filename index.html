@@ -87,14 +87,40 @@ function takvim(d){
   el("ay").innerHTML = AYLAR[m] + " " + y;
   el("takvim").innerHTML = h + "</tr>";
 }
+var KOPRU = "https://script.google.com/macros/s/AKfycbz3NxgcLSnuCeirFysCesznANcNhxj-NvRyLm5ke8XWNJtHzpvEw2R_LN9dU0RxTjSxFw/exec";
+var sayac = 0;
+// Coinbase doğrudan, diğerleri Google köprüsünden (JSONP)
+function getir(url, tamam, hata){
+  if (url.indexOf("api.coinbase.com") >= 0) {
+    var x = new XMLHttpRequest();
+    x.onload = function(){
+      var v;
+      try { v = JSON.parse(x.responseText); tamam(v); } catch (e) { hata(); }
+    };
+    x.onerror = x.ontimeout = hata;
+    x.open("GET", url, true);
+    x.timeout = 20000;
+    x.send();
+    return;
+  }
+  var ad = "cevap" + (++sayac), s = document.createElement("script"), bitti = false;
+  function son(v){
+    if (bitti) return;
+    bitti = true;
+    clearTimeout(sure);
+    window[ad] = function(){};
+    if (s.parentNode) s.parentNode.removeChild(s);
+    if (!v) { hata(); return; }
+    try { tamam(v); } catch (e) { hata(); }
+  }
+  var sure = setTimeout(son, 45000);
+  window[ad] = son;
+  s.onerror = function(){ son(); };
+  s.src = KOPRU + "?cb=" + ad + "&t=" + new Date().getTime() + "&u=" + encodeURIComponent(url);
+  document.body.appendChild(s);
+}
 function al(url, tamam, hataId){
-  var x = new XMLHttpRequest();
-  function hata(){ el(hataId).innerHTML = "Bağlanılamadı, tekrar denenecek"; }
-  x.onload = function(){ try { tamam(JSON.parse(x.responseText)); } catch (e) { hata(); } };
-  x.onerror = x.ontimeout = hata;
-  x.open("GET", url, true);
-  x.timeout = 20000;
-  x.send();
+  getir(url, tamam, function(){ el(hataId).innerHTML = "Bağlanılamadı, tekrar denenecek"; });
 }
 function havaAdi(k){
   if (k === 0) return "Açık";
@@ -175,10 +201,11 @@ function piyasa(){
   al("https://api.coinbase.com/v2/prices/BTC-USD/spot", function(v){
     el("btc").innerHTML = satir("Bitcoin ($)", v.data.amount); zaman();
   }, "btc");
+  al("https://api.coinbase.com/v2/prices/PAXG-USD/spot", function(v){
+    el("altin").innerHTML = satir("Altın ons ($) ≈", v.data.amount); zaman();
+  }, "altin");
   al("https://api.coinbase.com/v2/exchange-rates?currency=USD", function(v){
     el("doviz").innerHTML = satir("Dolar (TL)", v.data.rates.TRY); zaman();
-    var xau = Number(v.data.rates.XAU);
-    el("altin").innerHTML = xau > 0 ? satir("Altın ons ($)", 1 / xau) : "Altın verisi yok";
   }, "doviz");
 }
 var ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/";
@@ -246,22 +273,14 @@ function mac(){
     macCiz(l[0]);
   }
   LIGLER.forEach(function(lig){
-    var x = new XMLHttpRequest();
-    x.onload = function(){
-      try {
-        var v = JSON.parse(x.responseText);
-        v.events.forEach(function(e){
-          var bizim = e.competitions[0].competitors.some(function(k){ return String(k.team.id) === FB; });
-          if (bizim) bulunan.push(e);
-        });
-        basarili++;
-      } catch (hata) {}
+    getir(ESPN + lig + "/scoreboard?limit=500&dates=" + aralik, function(v){
+      v.events.forEach(function(e){
+        var bizim = e.competitions[0].competitors.some(function(k){ return String(k.team.id) === FB; });
+        if (bizim) bulunan.push(e);
+      });
+      basarili++;
       bitti();
-    };
-    x.onerror = x.ontimeout = bitti;
-    x.open("GET", ESPN + lig + "/scoreboard?limit=500&dates=" + aralik, true);
-    x.timeout = 20000;
-    x.send();
+    }, bitti);
   });
 }
 // maç sırasında 30 saniyede, diğer zamanlarda 10 dakikada bir
