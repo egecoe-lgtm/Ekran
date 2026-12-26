@@ -36,6 +36,10 @@ small{color:#6d7a77;font-size:14px}
 #mac img{width:64px;height:64px;vertical-align:middle;margin:0 12px}
 #skor{font-size:46px;color:#f2c66d;vertical-align:middle}
 .takim{font-size:21px;vertical-align:middle}
+body{font-weight:500}
+#saat{font-weight:300}#derece{font-weight:400}
+h2,#takvim td,#takvim th,.takim,small{font-weight:600}
+.e{font-size:1.4em;line-height:1;vertical-align:-.06em}
 </style>
 </head>
 <body>
@@ -57,7 +61,7 @@ small{color:#6d7a77;font-size:14px}
 </td>
 </tr></table>
 <table id="gunler"></table>
-<div id="moto">🏍 Motosiklet durumu hesaplanıyor</div>
+<div id="moto"><span class=e>🏍</span> Motosiklet durumu hesaplanıyor</div>
 <div id="mac">Fenerbahçe maçı yükleniyor</div>
 </div>
 <script>
@@ -147,21 +151,21 @@ function moto(v){
   if (t > 3 && t < 10) dikkat.push("soğuk, kalın giyin");
   if (t >= 35) dikkat.push("çok sıcak");
   var m = el("moto");
-  if (kotu.length) { m.className = "kotu"; m.innerHTML = "⛔️ 🏍 Motorla çıkma: " + kotu.concat(dikkat).join(", "); }
-  else if (dikkat.length) { m.className = "dikkat"; m.innerHTML = "⚠️ 🏍 Dikkatli sür: " + dikkat.join(", "); }
-  else { m.className = "iyi"; m.innerHTML = "✅ 🏍 Motorla çıkmaya uygun"; }
+  if (kotu.length) { m.className = "kotu"; m.innerHTML = "<span class=e>⛔️</span> <span class=e>🏍</span> Motorla çıkma: " + kotu.concat(dikkat).join(", "); }
+  else if (dikkat.length) { m.className = "dikkat"; m.innerHTML = "<span class=e>⚠️</span> <span class=e>🏍</span> Dikkatli sür: " + dikkat.join(", "); }
+  else { m.className = "iyi"; m.innerHTML = "<span class=e>✅</span> <span class=e>🏍</span> Motorla çıkmaya uygun"; }
 }
 var havaZamani = 0;
 function simge(k){
-  if (k === 0) return "☀️";
-  if (k <= 2) return "⛅️";
-  if (k === 3) return "☁️";
-  if (k <= 48) return "🌫";
-  if (k <= 67) return "🌧";
-  if (k <= 77) return "🌨";
-  if (k <= 82) return "🌦";
-  if (k <= 86) return "🌨";
-  return "⛈";
+  if (k === 0) return "<span class=e>☀️</span>";
+  if (k <= 2) return "<span class=e>⛅️</span>";
+  if (k === 3) return "<span class=e>☁️</span>";
+  if (k <= 48) return "<span class=e>🌫</span>";
+  if (k <= 67) return "<span class=e>🌧</span>";
+  if (k <= 77) return "<span class=e>🌨</span>";
+  if (k <= 82) return "<span class=e>🌦</span>";
+  if (k <= 86) return "<span class=e>🌨</span>";
+  return "<span class=e>⛈</span>";
 }
 function hava(){
   al("https://api.open-meteo.com/v1/forecast?latitude=" + ENLEM + "&longitude=" + BOYLAM +
@@ -173,14 +177,14 @@ function hava(){
       havaZamani = new Date().getTime();
       el("derece").innerHTML = Math.round(c.temperature_2m) + "°";
       el("durum").innerHTML = simge(c.weather_code) + " " + havaAdi(c.weather_code);
-      el("detay").innerHTML = "💧 Nem %" + c.relative_humidity_2m + ", 💨 " + Math.round(c.wind_speed_10m) +
-        " km/s<br>☔️ Yağış (6 saat) %" + Math.max.apply(null, v.hourly.precipitation_probability) +
-        "<br>🌅 " + g.sunrise[0].slice(11) + " &nbsp; 🌇 " + g.sunset[0].slice(11);
+      el("detay").innerHTML = "<span class=e>💧</span> Nem %" + c.relative_humidity_2m + ", <span class=e>💨</span> " + Math.round(c.wind_speed_10m) +
+        " km/s<br><span class=e>☔️</span> Yağış (6 saat) %" + Math.max.apply(null, v.hourly.precipitation_probability) +
+        "<br><span class=e>🌅</span> " + g.sunrise[0].slice(11) + " &nbsp; <span class=e>🌇</span> " + g.sunset[0].slice(11);
       var h = "<tr>";
       for (var i = 0; i < g.time.length; i++) {
         var p = g.time[i].split("-"), t = new Date(p[0], p[1] - 1, p[2]);
         h += "<td>" + GUNLER[t.getDay()].slice(0, 3) + " " + simge(g.weather_code[i]) + " " + Math.round(g.temperature_2m_max[i]) + "° / " +
-          Math.round(g.temperature_2m_min[i]) + "°<br><small>💧 %" + g.precipitation_probability_max[i] + "</small></td>";
+          Math.round(g.temperature_2m_min[i]) + "°<br><small><span class=e>💧</span> %" + g.precipitation_probability_max[i] + "</small></td>";
       }
       el("gunler").innerHTML = h + "</tr>";
       moto(v);
@@ -233,7 +237,7 @@ function macCiz(e){
   var orta = "-", alt = zamanYaz(e);
   if (tip.state !== "pre") {
     orta = skorOku(t[0]) + " - " + skorOku(t[1]);
-    alt = tip.state === "post" ? "Maç bitti" : (tip.name === "STATUS_HALFTIME" ? "Devre arası" : "🔴 Canlı " + durum.displayClock);
+    alt = tip.state === "post" ? "Maç bitti" : (tip.name === "STATUS_HALFTIME" ? "Devre arası" : "<span class=e>🔴</span> Canlı " + durum.displayClock);
   }
   macBitti = tip.state === "post";
   el("mac").innerHTML = '<table><tr><td><span class="takim">' + t[0].team.displayName + "</span>" + logo(t[0]) +
@@ -250,6 +254,30 @@ function gunKodu(ms){
   var d = new Date(ms);
   return "" + d.getUTCFullYear() + iki(d.getUTCMonth() + 1) + iki(d.getUTCDate());
 }
+// Yedek fikstür (26.12.2026'da haber sitelerinden alındı; saatler Türkiye saati)
+var YEDEK = [
+  [2027,1,5,20,30,"Trabzonspor","Fenerbahçe"],
+  [2027,1,16,19,0,"Fenerbahçe","Amedspor"],
+  [2027,1,20,20,45,"Fenerbahçe","Villarreal"],
+  [2027,1,23,19,0,"Fenerbahçe","Gençlerbirliği"],
+  [2027,1,27,23,0,"Atletico Madrid","Fenerbahçe"],
+  [2027,1,31,16,0,"Konyaspor","Fenerbahçe"],
+  [2027,2,7,21,0,"Fenerbahçe","Samsunspor"]
+];
+function yedek(){
+  var simdi = new Date().getTime();
+  function adi(m){
+    var t = new Date(Date.UTC(m[0], m[1] - 1, m[2], m[3] - 3, m[4]));
+    return t.getDate() + " " + AYLAR[t.getMonth()] + " " + GUNLER[t.getDay()] + " " + iki(t.getHours()) + ":" + iki(t.getMinutes());
+  }
+  var l = YEDEK.filter(function(m){ return Date.UTC(m[0], m[1] - 1, m[2], m[3] - 3, m[4]) + 2 * 3600000 > simdi; });
+  if (!l.length) { el("mac").innerHTML = "Maç bilgisi alınamadı"; return; }
+  var m = l[0], n = l[1];
+  el("mac").innerHTML = '<table><tr><td><img alt="" src="https://a.espncdn.com/i/teamlogos/soccer/500/436.png" onerror="this.style.display=\'none\'">' +
+    '<span class="takim">' + m[5] + " - " + m[6] + "</span><br><small>" + adi(m) +
+    (n ? " &nbsp;|&nbsp; Sonraki: " + n[5] + " - " + n[6] + ", " + adi(n) : "") +
+    "<br>Kayıtlı fikstür, canlı skor alınamıyor</small></td></tr></table>";
+}
 function mac(){
   var simdi = new Date().getTime();
   sonSorgu = simdi;
@@ -257,13 +285,13 @@ function mac(){
   var bulunan = [], kalan = LIGLER.length, basarili = 0;
   function bitti(){
     if (--kalan) return;
-    if (!basarili) { el("mac").innerHTML = "Maç servisine bağlanılamadı, tekrar denenecek"; return; }
+    if (!basarili) { yedek(); return; }
     bulunan.sort(function(a, b){ return tarihCoz(a.date) - tarihCoz(b.date); });
     // bitmiş maçı başlangıcından 5 saat sonrasına kadar göster
     var l = bulunan.filter(function(e){
       return e.competitions[0].status.type.state !== "post" || simdi - tarihCoz(e.date).getTime() < 5 * 3600000;
     });
-    if (!l.length) { el("mac").innerHTML = "Önümüzdeki 75 günde Fenerbahçe maçı bulunamadı"; return; }
+    if (!l.length) { yedek(); return; }
     macZamani = tarihCoz(l[0].date).getTime();
     sonrakiYazi = "";
     if (l[1]) {
@@ -289,12 +317,12 @@ function macKontrol(){
   var canli = macZamani && simdi >= macZamani && !macBitti && simdi - macZamani < 3 * 3600000;
   if (canli || simdi - sonSorgu >= 10 * 60000) mac();
 }
-saatYaz(); hava(); piyasa(); mac();
-setInterval(macKontrol, 30000);
+saatYaz(); hava(); piyasa(); yedek(); mac();
+setInterval(macKontrol, 15000);
 setInterval(saatYaz, 250);
 setInterval(bayatMi, 60000);
 setInterval(hava, 15 * 60000);
-setInterval(piyasa, 5 * 60000);
+setInterval(piyasa, 5000);
 </script>
 </body>
 </html>
