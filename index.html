@@ -2,54 +2,57 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="viewport" content="width=1024, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>Bilgi Ekranı</title>
 <style>
 html,body{margin:0;background:#000;color:#d8d4c8;font-family:"Avenir Next",Helvetica,sans-serif}
-#ekran{padding:24px 32px;max-width:960px;margin:0 auto}
-table{width:100%;border-collapse:collapse}
+#ekran{width:984px;margin:0 auto;padding:14px 0 0}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
 td{vertical-align:top}
-#saat{font-size:110px;font-weight:200;line-height:1;color:#f2c66d}
-#tarih{font-size:24px;margin-top:6px}
-#kadran{width:180px;height:180px;margin-right:24px}
-#ust{margin-bottom:18px}
 #ust td{vertical-align:middle}
-#moto{font-size:22px;padding:10px 14px;margin:10px 0;border-left:8px solid #555;background:#111716}
-#moto.iyi{border-color:#5fbf77}#moto.dikkat{border-color:#e8b23a}#moto.kotu{border-color:#e0584c}
-.sol{width:56%;padding-right:32px}
-h2{font-size:18px;font-weight:500;color:#8fa6a0;margin:0 0 10px;border-bottom:1px solid #2a3331;padding-bottom:6px}
-#derece{font-size:72px;font-weight:200}
-#durum,.satir{font-size:22px}
-#gunler td{text-align:center;font-size:18px;padding-top:12px}
-#takvim td,#takvim th{text-align:center;font-size:18px;padding:5px 0;font-weight:400}
+#kadran{width:190px;height:190px}
+#saat{font-size:150px;font-weight:200;line-height:1;color:#f2c66d}
+#tarih{font-size:28px}
+#orta{margin-top:14px}
+#orta>tbody>tr>td{padding:0 16px}
+h2{font-size:19px;font-weight:500;color:#8fa6a0;margin:0 0 8px;border-bottom:1px solid #2a3331;padding-bottom:5px}
+#derece{font-size:76px;font-weight:200}
+#durum{font-size:22px}
+.satir{font-size:21px;line-height:1.5}
+.satir b{float:right;font-weight:500}
+#piyasa .satir{font-size:23px;padding:10px 0}
+#takvim td,#takvim th{text-align:center;font-size:19px;padding:3px 0;font-weight:400}
 #takvim th{color:#8fa6a0}
 .bugun{background:#f2c66d;color:#000;border-radius:6px}
-.satir{padding:5px 0;overflow:hidden}
-.satir b{float:right;font-weight:500}
-.bosluk{height:16px}
-small{color:#6d7a77;font-size:13px}
+#gunler{margin-top:6px}
+#gunler td{text-align:center;font-size:20px}
+#moto{font-size:23px;padding:8px 16px;margin-top:6px;border-left:10px solid #555;background:#111716}
+#moto.iyi{border-color:#5fbf77}#moto.dikkat{border-color:#e8b23a}#moto.kotu{border-color:#e0584c}
+small{color:#6d7a77;font-size:14px}
 .gece{opacity:.4}
-@media (max-width:800px){#saat{font-size:80px}.sol,.sag{display:block;width:100%;padding:0}}
+#mac{margin-top:8px;border-top:1px solid #2a3331;text-align:center}
+#mac td{vertical-align:middle;padding-top:6px}
+#mac img{width:64px;height:64px;vertical-align:middle;margin:0 12px}
+#skor{font-size:46px;color:#f2c66d;vertical-align:middle}
+.takim{font-size:21px;vertical-align:middle}
 </style>
 </head>
 <body>
 <div id="ekran">
 <table id="ust"><tr>
-<td style="width:204px"><canvas id="kadran" width="360" height="360"></canvas></td>
-<td><div id="saat">--:--</div><div id="tarih"></div></td>
+<td style="width:240px;text-align:center"><canvas id="kadran" width="360" height="360"></canvas></td>
+<td style="text-align:center"><div id="saat">--:--</div><div id="tarih"></div></td>
 </tr></table>
-<table><tr>
-<td class="sol">
-<h2>Bursa Nilüfer hava durumu</h2>
+<table id="orta"><tr>
+<td>
+<h2>Bursa Nilüfer</h2>
 <span id="derece">--°</span> <span id="durum">Yükleniyor</span>
 <div id="detay" class="satir"></div>
-<div id="moto">Motosiklet durumu hesaplanıyor</div>
-<table id="gunler"></table>
 </td>
-<td class="sag"><h2 id="ay"></h2><table id="takvim"></table>
-<div class="bosluk"></div>
+<td><h2 id="ay"></h2><table id="takvim"></table></td>
+<td id="piyasa">
 <h2>Piyasalar</h2>
 <div id="btc" class="satir">Bitcoin yükleniyor</div>
 <div id="altin" class="satir">Altın yükleniyor</div>
@@ -57,6 +60,9 @@ small{color:#6d7a77;font-size:13px}
 <small id="bilgi"></small>
 </td>
 </tr></table>
+<table id="gunler"></table>
+<div id="moto">🏍 Motosiklet durumu hesaplanıyor</div>
+<div id="mac">Fenerbahçe maçı yükleniyor</div>
 </div>
 <script>
 var ENLEM = 40.21, BOYLAM = 28.98; // Bursa Nilüfer
@@ -83,9 +89,13 @@ function kadran(d){
     c.lineTo(180 + r2 * Math.sin(a), 180 - r2 * Math.cos(a));
     c.stroke();
   }
-  for (i = 0; i < 12; i++) cizgi(i / 12, 150, 170, i % 3 ? 4 : 9, "#8fa6a0");
-  cizgi((d.getHours() % 12 + d.getMinutes() / 60) / 12, 0, 95, 14, "#d8d4c8");
-  cizgi(d.getMinutes() / 60, 0, 140, 8, "#f2c66d");
+  c.fillStyle = "#d8d4c8"; c.font = "34px Helvetica"; c.textAlign = "center"; c.textBaseline = "middle";
+  for (i = 1; i <= 12; i++) {
+    var a = i * Math.PI / 6;
+    c.fillText(i, 180 + 154 * Math.sin(a), 180 - 154 * Math.cos(a));
+  }
+  cizgi((d.getHours() % 12 + d.getMinutes() / 60) / 12, 0, 85, 14, "#d8d4c8");
+  cizgi(d.getMinutes() / 60, 0, 128, 8, "#f2c66d");
 }
 function takvim(d){
   var y = d.getFullYear(), m = d.getMonth();
@@ -134,11 +144,22 @@ function moto(v){
   if (t > 3 && t < 10) dikkat.push("soğuk, kalın giyin");
   if (t >= 35) dikkat.push("çok sıcak");
   var m = el("moto");
-  if (kotu.length) { m.className = "kotu"; m.innerHTML = "Motorla çıkma: " + kotu.concat(dikkat).join(", "); }
-  else if (dikkat.length) { m.className = "dikkat"; m.innerHTML = "Dikkatli sür: " + dikkat.join(", "); }
-  else { m.className = "iyi"; m.innerHTML = "Motorla çıkmaya uygun 🏍"; }
+  if (kotu.length) { m.className = "kotu"; m.innerHTML = "⛔️ 🏍 Motorla çıkma: " + kotu.concat(dikkat).join(", "); }
+  else if (dikkat.length) { m.className = "dikkat"; m.innerHTML = "⚠️ 🏍 Dikkatli sür: " + dikkat.join(", "); }
+  else { m.className = "iyi"; m.innerHTML = "✅ 🏍 Motorla çıkmaya uygun"; }
 }
 var havaZamani = 0;
+function simge(k){
+  if (k === 0) return "☀️";
+  if (k <= 2) return "⛅️";
+  if (k === 3) return "☁️";
+  if (k <= 48) return "🌫";
+  if (k <= 67) return "🌧";
+  if (k <= 77) return "🌨";
+  if (k <= 82) return "🌦";
+  if (k <= 86) return "🌨";
+  return "⛈";
+}
 function hava(){
   al("https://api.open-meteo.com/v1/forecast?latitude=" + ENLEM + "&longitude=" + BOYLAM +
     "&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_gusts_10m" +
@@ -148,15 +169,15 @@ function hava(){
       var c = v.current, g = v.daily;
       havaZamani = new Date().getTime();
       el("derece").innerHTML = Math.round(c.temperature_2m) + "°";
-      el("durum").innerHTML = havaAdi(c.weather_code);
-      el("detay").innerHTML = "Nem %" + c.relative_humidity_2m + ", rüzgar " + Math.round(c.wind_speed_10m) +
-        " km/s<br>Yağış ihtimali (6 saat) %" + Math.max.apply(null, v.hourly.precipitation_probability) +
-        "<br>Gün doğumu " + g.sunrise[0].slice(11) + ", batımı " + g.sunset[0].slice(11);
+      el("durum").innerHTML = simge(c.weather_code) + " " + havaAdi(c.weather_code);
+      el("detay").innerHTML = "💧 Nem %" + c.relative_humidity_2m + ", 💨 " + Math.round(c.wind_speed_10m) +
+        " km/s<br>☔️ Yağış (6 saat) %" + Math.max.apply(null, v.hourly.precipitation_probability) +
+        "<br>🌅 " + g.sunrise[0].slice(11) + " &nbsp; 🌇 " + g.sunset[0].slice(11);
       var h = "<tr>";
       for (var i = 0; i < g.time.length; i++) {
         var p = g.time[i].split("-"), t = new Date(p[0], p[1] - 1, p[2]);
-        h += "<td>" + GUNLER[t.getDay()].slice(0, 3) + "<br>" + Math.round(g.temperature_2m_max[i]) + "° / " +
-          Math.round(g.temperature_2m_min[i]) + "°<br><small>Yağış %" + g.precipitation_probability_max[i] + "</small></td>";
+        h += "<td>" + GUNLER[t.getDay()].slice(0, 3) + " " + simge(g.weather_code[i]) + " " + Math.round(g.temperature_2m_max[i]) + "° / " +
+          Math.round(g.temperature_2m_min[i]) + "°<br><small>💧 %" + g.precipitation_probability_max[i] + "</small></td>";
       }
       el("gunler").innerHTML = h + "</tr>";
       moto(v);
@@ -184,7 +205,81 @@ function piyasa(){
     el("doviz").innerHTML = satir("Dolar (TL)", v.data.rates.TRY); zaman();
   }, "doviz");
 }
-saatYaz(); hava(); piyasa();
+var ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/";
+var FB = "436", macZamani = 0, macBitti = false, sonSorgu = 0, sonrakiYazi = "";
+// Safari 9 için tarihi elle çözümle
+function tarihCoz(s){
+  var p = s.match(/\d+/g);
+  return new Date(Date.UTC(p[0], p[1] - 1, p[2], p[3], p[4]));
+}
+function zamanYaz(e){
+  var t = tarihCoz(e.date);
+  var y = t.getDate() + " " + AYLAR[t.getMonth()] + " " + GUNLER[t.getDay()];
+  return e.timeValid === false ? y + " (saat belli değil)" : y + " " + iki(t.getHours()) + ":" + iki(t.getMinutes());
+}
+function takimlar(e){
+  var l = e.competitions[0].competitors;
+  return l[0].homeAway === "home" ? [l[0], l[1]] : [l[1], l[0]];
+}
+function logo(k){
+  return '<img alt="" src="https://a.espncdn.com/i/teamlogos/soccer/500/' + k.team.id + '.png">';
+}
+function macCiz(e){
+  var t = takimlar(e), durum = e.competitions[0].status || e.status;
+  var tip = durum ? durum.type : { state: "pre" };
+  var orta = "-", alt = zamanYaz(e);
+  if (tip.state !== "pre") {
+    orta = skorOku(t[0]) + " - " + skorOku(t[1]);
+    alt = tip.state === "post" ? "Maç bitti" : (tip.name === "STATUS_HALFTIME" ? "Devre arası" : "🔴 Canlı " + durum.displayClock);
+  }
+  macBitti = tip.state === "post";
+  el("mac").innerHTML = '<table><tr><td><span class="takim">' + t[0].team.displayName + "</span>" + logo(t[0]) +
+    '<span id="skor">' + orta + "</span>" + logo(t[1]) + '<span class="takim">' + t[1].team.displayName +
+    "</span><br><small>" + alt + sonrakiYazi + "</small></td></tr></table>";
+}
+function skorOku(k){
+  var s = k.score;
+  if (s && typeof s === "object") s = s.displayValue;
+  return s === undefined ? "?" : s;
+}
+function sonraki(simdiki){
+  al(ESPN + "all/teams/" + FB + "/schedule?fixture=true", function(v){
+    var l = v.events || [];
+    l.sort(function(a, b){ return tarihCoz(a.date) - tarihCoz(b.date); });
+    for (var i = 0; i < l.length; i++) {
+      if (l[i].id !== simdiki.id && tarihCoz(l[i].date) > tarihCoz(simdiki.date)) {
+        var t = takimlar(l[i]);
+        sonrakiYazi = " &nbsp;|&nbsp; Sonraki: " + t[0].team.displayName + " - " + t[1].team.displayName + ", " + zamanYaz(l[i]);
+        return;
+      }
+    }
+  }, "bilgi");
+}
+function mac(){
+  sonSorgu = new Date().getTime();
+  al(ESPN + "all/teams/" + FB, function(v){
+    var e = v.team.nextEvent && v.team.nextEvent[0];
+    if (!e) { el("mac").innerHTML = "Planlanmış Fenerbahçe maçı bulunamadı"; return; }
+    macZamani = tarihCoz(e.date).getTime();
+    sonraki(e);
+    var lig = e.league && e.league.slug;
+    if (!lig || macZamani > new Date().getTime()) { macCiz(e); return; }
+    // maç başladıysa canlı skoru lig tablosundan al
+    var g = e.date.slice(0, 10).replace(/-/g, "");
+    al(ESPN + lig + "/scoreboard?dates=" + g, function(s){
+      for (var i = 0; i < s.events.length; i++) if (s.events[i].id === e.id) { macCiz(s.events[i]); return; }
+      macCiz(e);
+    }, "mac");
+  }, "mac");
+}
+// maç sırasında 30 saniyede, diğer zamanlarda 10 dakikada bir
+function macKontrol(){
+  var simdi = new Date().getTime();
+  var canli = macZamani && simdi >= macZamani && !macBitti && simdi - macZamani < 3 * 3600000;
+  if (canli || simdi - sonSorgu >= 10 * 60000) mac();
+}
+saatYaz(); hava(); piyasa(); mac();
+setInterval(macKontrol, 30000);
 setInterval(saatYaz, 5000);
 setInterval(bayatMi, 60000);
 setInterval(hava, 15 * 60000);
