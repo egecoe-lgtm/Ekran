@@ -60,6 +60,30 @@ h2{font-size:26px}
 .takim{font-size:27px}
 #mac small{font-size:20px}
 }
+/* araç takımı görünümü */
+#ekran{padding-top:8px}
+#ust,#gunler,#moto,#mac{background:#1c1c1e;border-radius:22px}
+#ust{padding:2px 0 8px}
+#saat{font-size:132px}
+#orta{border-collapse:separate;border-spacing:8px 0;margin:8px -8px 0;width:1000px}
+#orta>tbody>tr>td{background:#1c1c1e;border-radius:22px;padding:12px 18px}
+#orta>tbody>tr>td:first-child{background:#1f4e8c;background-image:-webkit-linear-gradient(top,#1f4e8c,#3b7bc4);color:#fff}
+#orta>tbody>tr>td:first-child h2{color:#dbe8f7;border-color:#6f9bd0}
+h2{border-bottom:0;margin-bottom:4px}
+.bugun{background:#ff453a;color:#fff;border-radius:50%}
+#gunler{margin-top:8px;padding:4px 0}
+#moto{margin-top:8px}
+#mac{margin-top:8px;border-top:0;padding-bottom:6px}
+@media (orientation: portrait){
+#ekran{padding-top:20px}
+#saat{font-size:210px}
+#orta{display:block;width:auto;margin:16px 0 0}
+#orta>tbody>tr{-webkit-justify-content:space-between;justify-content:space-between}
+#orta>tbody>tr>td{width:486px}
+#orta>tbody>tr>td:nth-child(2){width:100%;margin-top:14px}
+#gunler,#moto,#mac{margin-top:14px}
+#gunler{padding:10px 0}
+}
 </style>
 </head>
 <body>
