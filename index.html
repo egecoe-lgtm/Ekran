@@ -242,35 +242,51 @@ function skorOku(k){
   if (s && typeof s === "object") s = s.displayValue;
   return s === undefined ? "?" : s;
 }
-function sonraki(simdiki){
-  al(ESPN + "all/teams/" + FB + "/schedule?fixture=true", function(v){
-    var l = v.events || [];
-    l.sort(function(a, b){ return tarihCoz(a.date) - tarihCoz(b.date); });
-    for (var i = 0; i < l.length; i++) {
-      if (l[i].id !== simdiki.id && tarihCoz(l[i].date) > tarihCoz(simdiki.date)) {
-        var t = takimlar(l[i]);
-        sonrakiYazi = " &nbsp;|&nbsp; Sonraki: " + t[0].team.displayName + " - " + t[1].team.displayName + ", " + zamanYaz(l[i]);
-        return;
-      }
-    }
-  }, "bilgi");
+var LIGLER = ["tur.1", "uefa.champions", "uefa.europa", "uefa.europa.conf"];
+function gunKodu(ms){
+  var d = new Date(ms);
+  return "" + d.getUTCFullYear() + iki(d.getUTCMonth() + 1) + iki(d.getUTCDate());
 }
 function mac(){
-  sonSorgu = new Date().getTime();
-  al(ESPN + "all/teams/" + FB, function(v){
-    var e = v.team.nextEvent && v.team.nextEvent[0];
-    if (!e) { el("mac").innerHTML = "Planlanmış Fenerbahçe maçı bulunamadı"; return; }
-    macZamani = tarihCoz(e.date).getTime();
-    sonraki(e);
-    var lig = e.league && e.league.slug;
-    if (!lig || macZamani > new Date().getTime()) { macCiz(e); return; }
-    // maç başladıysa canlı skoru lig tablosundan al
-    var g = e.date.slice(0, 10).replace(/-/g, "");
-    al(ESPN + lig + "/scoreboard?dates=" + g, function(s){
-      for (var i = 0; i < s.events.length; i++) if (s.events[i].id === e.id) { macCiz(s.events[i]); return; }
-      macCiz(e);
-    }, "mac");
-  }, "mac");
+  var simdi = new Date().getTime();
+  sonSorgu = simdi;
+  var aralik = gunKodu(simdi - 86400000) + "-" + gunKodu(simdi + 75 * 86400000);
+  var bulunan = [], kalan = LIGLER.length, basarili = 0;
+  function bitti(){
+    if (--kalan) return;
+    if (!basarili) { el("mac").innerHTML = "Maç servisine bağlanılamadı, tekrar denenecek"; return; }
+    bulunan.sort(function(a, b){ return tarihCoz(a.date) - tarihCoz(b.date); });
+    // bitmiş maçı başlangıcından 5 saat sonrasına kadar göster
+    var l = bulunan.filter(function(e){
+      return e.competitions[0].status.type.state !== "post" || simdi - tarihCoz(e.date).getTime() < 5 * 3600000;
+    });
+    if (!l.length) { el("mac").innerHTML = "Önümüzdeki 75 günde Fenerbahçe maçı bulunamadı"; return; }
+    macZamani = tarihCoz(l[0].date).getTime();
+    sonrakiYazi = "";
+    if (l[1]) {
+      var t = takimlar(l[1]);
+      sonrakiYazi = " &nbsp;|&nbsp; Sonraki: " + t[0].team.displayName + " - " + t[1].team.displayName + ", " + zamanYaz(l[1]);
+    }
+    macCiz(l[0]);
+  }
+  LIGLER.forEach(function(lig){
+    var x = new XMLHttpRequest();
+    x.onload = function(){
+      try {
+        var v = JSON.parse(x.responseText);
+        v.events.forEach(function(e){
+          var bizim = e.competitions[0].competitors.some(function(k){ return String(k.team.id) === FB; });
+          if (bizim) bulunan.push(e);
+        });
+        basarili++;
+      } catch (hata) {}
+      bitti();
+    };
+    x.onerror = x.ontimeout = bitti;
+    x.open("GET", ESPN + lig + "/scoreboard?limit=500&dates=" + aralik, true);
+    x.timeout = 20000;
+    x.send();
+  });
 }
 // maç sırasında 30 saniyede, diğer zamanlarda 10 dakikada bir
 function macKontrol(){
