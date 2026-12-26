@@ -40,7 +40,20 @@ body{font-weight:500}
 #saat{font-weight:300}#derece{font-weight:400}
 h2,#takvim td,#takvim th,.takim,small{font-weight:600}
 .e{font-size:1.4em;line-height:1;vertical-align:-.06em}
+#haber{margin-top:8px;background:#1c1c1e;border-radius:18px;overflow:hidden;white-space:nowrap;font-size:22px;line-height:36px}
+#akis{display:inline-block;padding-left:100%;-webkit-animation:kay 60s linear infinite;animation:kay 60s linear infinite}
+#akis b{color:#f2c66d;margin-right:10px}#akis span{margin-right:60px}
+@-webkit-keyframes kay{from{-webkit-transform:translate3d(0,0,0)}to{-webkit-transform:translate3d(-100%,0,0)}}
+@keyframes kay{from{transform:translate3d(0,0,0)}to{transform:translate3d(-100%,0,0)}}
+@media (orientation: landscape){
+#takvim td,#takvim th{padding:0;font-size:18px}
+#piyasa .satir{font-size:21px;padding:2px 0}
+#derece{font-size:62px}
+#moto{padding:4px 16px}
+#gunler{padding:0}
+}
 @media (orientation: portrait){
+#haber{font-size:30px;line-height:54px;margin-top:14px}
 #ekran{padding-top:24px}
 #saat{font-size:220px}
 #tarih{font-size:42px}
@@ -103,9 +116,12 @@ h2{border-bottom:0;margin-bottom:4px}
 <div id="btc" class="satir">Bitcoin yükleniyor</div>
 <div id="altin" class="satir">Altın yükleniyor</div>
 <div id="doviz" class="satir">Dolar yükleniyor</div>
+<div id="brent" class="satir">Brent yükleniyor</div>
+<div id="bist" class="satir">BIST 100 yükleniyor</div>
 <small id="bilgi"></small>
 </td>
 </tr></table>
+<div id="haber"><div id="akis">Haberler yükleniyor</div></div>
 <table id="gunler"></table>
 <div id="moto"><span class=e>🏍</span> Motosiklet durumu hesaplanıyor</div>
 <div id="mac">Fenerbahçe maçı yükleniyor</div>
@@ -166,7 +182,7 @@ function getir(url, tamam, hata){
   var sure = setTimeout(son, 45000);
   window[ad] = son;
   s.onerror = function(){ son(); };
-  s.src = KOPRU + "?cb=" + ad + "&t=" + new Date().getTime() + "&u=" + encodeURIComponent(url);
+  s.src = KOPRU + "?cb=" + ad + "&t=" + new Date().getTime() + (url.indexOf("veri:") === 0 ? "&veri=" + url.slice(5) : "&u=" + encodeURIComponent(url));
   document.body.appendChild(s);
 }
 function al(url, tamam, hataId){
@@ -376,6 +392,41 @@ function macKontrol(){
   var canli = macZamani && simdi >= macZamani && !macBitti && simdi - macZamani < 3 * 3600000;
   if (canli || simdi - sonSorgu >= 10 * 60000) mac();
 }
+// Haber şeridi: yeni liste, akan tur bitince yerleşir
+var yeniHaber = "", haberVar = false;
+function temiz(t){ return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+function haberYerlestir(){
+  if (!yeniHaber) return;
+  var a = el("akis");
+  a.innerHTML = yeniHaber;
+  yeniHaber = "";
+  haberVar = true;
+  // hız sabit kalsın diye süre yazı uzunluğuna göre
+  var sure = Math.max(20, Math.round(a.offsetWidth / 120)) + "s";
+  a.style.webkitAnimationDuration = sure;
+  a.style.animationDuration = sure;
+}
+function haber(){
+  getir("veri:haber", function(v){
+    var h = "";
+    for (var i = 0; i < v.length; i++) h += "<span><b>" + v[i][0] + "</b>" + temiz(v[i][1]) + "</span>";
+    yeniHaber = h;
+    if (!haberVar) haberYerlestir();
+  }, function(){ if (!haberVar) el("akis").innerHTML = "Haber alınamadı, tekrar denenecek"; });
+}
+function borsaAl(){
+  getir("veri:borsa", function(v){
+    el("brent").innerHTML = v.brent ? satir("Brent ($)", v.brent) : "Brent verisi yok";
+    el("bist").innerHTML = v.bist ? satir("BIST 100", v.bist) : "BIST 100 verisi yok";
+  }, function(){
+    el("brent").innerHTML = "Brent alınamadı";
+    el("bist").innerHTML = "BIST 100 alınamadı";
+  });
+}
+el("akis").addEventListener("webkitAnimationIteration", haberYerlestir);
+haber(); borsaAl();
+setInterval(haber, 60000);
+setInterval(borsaAl, 60000);
 saatYaz(); hava(); piyasa(); yedek(); mac();
 setInterval(macKontrol, 15000);
 setInterval(saatYaz, 250);
