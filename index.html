@@ -11,9 +11,8 @@ html,body{margin:0;background:#000;color:#d8d4c8;font-family:"Avenir Next",Helve
 #ekran{width:984px;margin:0 auto;padding:14px 0 0}
 table{width:100%;border-collapse:collapse;table-layout:fixed}
 td{vertical-align:top}
-#ust td{vertical-align:middle}
-#kadran{width:190px;height:190px}
-#saat{font-size:150px;font-weight:200;line-height:1;color:#f2c66d}
+#ust{text-align:center}
+#saat{font-variant-numeric:tabular-nums;font-size:170px;font-weight:200;line-height:1;color:#f2c66d}
 #tarih{font-size:28px}
 #orta{margin-top:14px}
 #orta>tbody>tr>td{padding:0 16px}
@@ -41,10 +40,7 @@ small{color:#6d7a77;font-size:14px}
 </head>
 <body>
 <div id="ekran">
-<table id="ust"><tr>
-<td style="width:240px;text-align:center"><canvas id="kadran" width="360" height="360"></canvas></td>
-<td style="text-align:center"><div id="saat">--:--</div><div id="tarih"></div></td>
-</tr></table>
+<div id="ust"><div id="saat">--:--:--</div><div id="tarih"></div></div>
 <table id="orta"><tr>
 <td>
 <h2>Bursa Nilüfer</h2>
@@ -73,29 +69,10 @@ function el(id){ return document.getElementById(id); }
 function iki(n){ return (n < 10 ? "0" : "") + n; }
 function saatYaz(){
   var d = new Date();
-  el("saat").innerHTML = iki(d.getHours()) + ":" + iki(d.getMinutes());
-  kadran(d);
+  el("saat").innerHTML = iki(d.getHours()) + ":" + iki(d.getMinutes()) + ":" + iki(d.getSeconds());
   el("tarih").innerHTML = d.getDate() + " " + AYLAR[d.getMonth()] + " " + GUNLER[d.getDay()];
   el("ekran").className = (d.getHours() >= 23 || d.getHours() < 7) ? "gece" : "";
   if (d.getDate() !== sonGun) { sonGun = d.getDate(); takvim(d); }
-}
-function kadran(d){
-  var c = el("kadran").getContext("2d"), i;
-  c.clearRect(0, 0, 360, 360);
-  function cizgi(tur, r1, r2, kalin, renk){
-    var a = tur * 2 * Math.PI;
-    c.beginPath(); c.lineWidth = kalin; c.strokeStyle = renk; c.lineCap = "round";
-    c.moveTo(180 + r1 * Math.sin(a), 180 - r1 * Math.cos(a));
-    c.lineTo(180 + r2 * Math.sin(a), 180 - r2 * Math.cos(a));
-    c.stroke();
-  }
-  c.fillStyle = "#d8d4c8"; c.font = "34px Helvetica"; c.textAlign = "center"; c.textBaseline = "middle";
-  for (i = 1; i <= 12; i++) {
-    var a = i * Math.PI / 6;
-    c.fillText(i, 180 + 154 * Math.sin(a), 180 - 154 * Math.cos(a));
-  }
-  cizgi((d.getHours() % 12 + d.getMinutes() / 60) / 12, 0, 85, 14, "#d8d4c8");
-  cizgi(d.getMinutes() / 60, 0, 128, 8, "#f2c66d");
 }
 function takvim(d){
   var y = d.getFullYear(), m = d.getMonth();
@@ -194,7 +171,7 @@ function satir(ad, deger){
   return ad + "<b>" + Number(deger).toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "</b>";
 }
 function piyasa(){
-  function zaman(){ el("bilgi").innerHTML = "Son güncelleme " + el("saat").innerHTML; }
+  function zaman(){ el("bilgi").innerHTML = "Son güncelleme " + el("saat").innerHTML.slice(0, 5); }
   al("https://api.coinbase.com/v2/prices/BTC-USD/spot", function(v){
     el("btc").innerHTML = satir("Bitcoin ($)", v.data.amount); zaman();
   }, "btc");
@@ -296,7 +273,7 @@ function macKontrol(){
 }
 saatYaz(); hava(); piyasa(); mac();
 setInterval(macKontrol, 30000);
-setInterval(saatYaz, 5000);
+setInterval(saatYaz, 250);
 setInterval(bayatMi, 60000);
 setInterval(hava, 15 * 60000);
 setInterval(piyasa, 5 * 60000);
