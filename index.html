@@ -110,6 +110,44 @@ h2{border-bottom:0;margin-bottom:4px}
 #gunler,#moto,#mac{margin-top:14px}
 #gunler{padding:10px 0}
 }
+#gserit,#tdMac{display:none}
+@media (orientation: portrait){
+#ekran{padding-top:8px}
+#saat{font-size:200px}
+#tarih{font-size:34px}
+#orta{margin-top:12px}
+#derece{font-size:86px}
+.satir,#piyasa .satir{font-size:26px;line-height:1.4}
+#piyasa .satir{padding:6px 0}
+#orta>tbody>tr>td:nth-child(1){-webkit-order:1;order:1}
+#orta>tbody>tr>td#piyasa{-webkit-order:2;order:2}
+#orta>tbody>tr>td#tdMac{display:block;-webkit-order:3;order:3;margin-top:12px;width:486px;text-align:center}
+#orta>tbody>tr>td:nth-child(2){-webkit-order:4;order:4;width:486px;margin-top:12px}
+#takvim td,#takvim th{font-size:24px;padding:4px 0}
+#tdMac #mac{border:0;padding:0}
+#tdMac .takim{font-size:23px}
+#tdMac #mac img{width:40px;height:40px;margin:0 4px}
+#tdMac #mac small img{width:24px;height:24px}
+#tdMac #lig{font-size:25px;line-height:44px}
+#alt{display:none}
+#haber,#gserit{margin-top:12px;background:#1c1c1e;border-radius:18px;overflow:hidden;white-space:nowrap;font-size:30px;line-height:54px}
+#gserit{display:block;text-align:left}
+#gakis{display:inline-block;position:relative;left:984px}
+#gakis b{color:#f2c66d;margin-right:10px}#gakis span{margin-right:48px}
+#gunler{margin-top:12px}#gunler td{font-size:18px}
+#moto{margin-top:12px}
+}
+@media (orientation: portrait){
+#saat{font-size:160px}
+#tarih{font-size:28px}
+#derece{font-size:70px}
+#piyasa .satir{padding:1px 0}
+#takvim td,#takvim th{font-size:22px;padding:1px 0}
+#orta,#orta>tbody>tr>td#tdMac,#orta>tbody>tr>td:nth-child(2){margin-top:8px}
+#haber,#gserit{margin-top:8px;line-height:44px;font-size:27px}
+#gunler{margin-top:8px;padding:4px 0}
+#moto{margin-top:8px;padding:8px 16px;font-size:26px}
+}
 </style>
 </head>
 <body>
@@ -122,6 +160,7 @@ h2{border-bottom:0;margin-bottom:4px}
 <div id="detay" class="satir"></div>
 </td>
 <td><h2 id="ay"></h2><table id="takvim"></table></td>
+<td id="tdMac"></td>
 <td id="piyasa">
 <h2>Piyasalar</h2>
 <div id="btc" class="satir">Bitcoin yükleniyor</div>
@@ -133,9 +172,10 @@ h2{border-bottom:0;margin-bottom:4px}
 </td>
 </tr></table>
 <div id="haber"><div id="akis">Haberler yükleniyor</div></div>
+<div id="gserit"><div id="gakis">X gündemi yükleniyor</div></div>
 <table id="gunler"></table>
 <div id="moto"><span class=e>🏍</span> Motosiklet durumu hesaplanıyor</div>
-<table id="alt"><tr><td style="width:62%"><div id="mac">Fenerbahçe maçı yükleniyor</div><div id="lig"><div id="ligakis">Puan durumu yükleniyor</div></div></td><td><div id="gundem">Gündem yükleniyor</div></td></tr></table>
+<table id="alt"><tr><td id="tdAlt" style="width:62%"><div id="mac">Fenerbahçe maçı yükleniyor</div><div id="lig"><div id="ligakis">Puan durumu yükleniyor</div></div></td><td><div id="gundem">Gündem yükleniyor</div></td></tr></table>
 </div>
 <script>
 var ENLEM = 40.21, BOYLAM = 28.98; // Bursa Nilüfer
@@ -203,6 +243,13 @@ function getir(url, tamam, hata){
   s.onerror = function(){ son(); };
   s.src = KOPRU + "?cb=" + ad + "&t=" + new Date().getTime() + (url.indexOf("veri:") === 0 ? "&veri=" + url.slice(5) : "&u=" + encodeURIComponent(url));
   document.body.appendChild(s);
+}
+var dikMi = false;
+function yerlestir(){
+  dikMi = window.innerHeight > window.innerWidth;
+  var mac = el("mac"), lig = el("lig");
+  var hedef = el(dikMi ? "tdMac" : "tdAlt");
+  if (mac.parentNode !== hedef) { hedef.appendChild(mac); hedef.appendChild(lig); }
 }
 function al(url, tamam, hataId){
   getir(url, tamam, function(){ el(hataId).innerHTML = "Bağlanılamadı, tekrar denenecek"; });
@@ -420,7 +467,7 @@ function haberYerlestir(){
   yeniHaber = "";
   haberVar = true;
 }
-var haberX = 984, ligX = 600;
+var haberX = 984, ligX = 600, gundemX = 984;
 function yurut(id, x, adim){
   var a = el(id);
   x -= adim;
@@ -432,6 +479,7 @@ function yurut(id, x, adim){
 function kaydir(){
   haberX = yurut("akis", haberX, 3);
   ligX = yurut("ligakis", ligX, 2);
+  if (dikMi) gundemX = yurut("gakis", gundemX, 3);
 }
 setInterval(kaydir, 40);
 function haber(){
@@ -472,8 +520,11 @@ var gundemVar = false;
 function gundem(){
   getir("veri:gundem", function(v){
     var h = '<div class="bas">' + v.kaynak + "</div>";
-    for (var i = 0; i < v.liste.length; i++) h += "<div>" + (i + 1) + ". " + temiz(v.liste[i]) + "</div>";
+    for (var i = 0; i < v.liste.length && i < 5; i++) h += "<div>" + (i + 1) + ". " + temiz(v.liste[i]) + "</div>";
     el("gundem").innerHTML = h;
+    var y = "<b>" + temiz(v.kaynak).toUpperCase() + "</b>";
+    for (i = 0; i < v.liste.length; i++) y += "<span>" + (i + 1) + ". " + temiz(v.liste[i]) + "</span>";
+    el("gakis").innerHTML = y;
     gundemVar = true;
   }, function(){ if (!gundemVar) el("gundem").innerHTML = "Gündem alınamadı, tekrar denenecek"; });
 }
@@ -484,6 +535,9 @@ function saatAyarla(){
     if (v > 0) saatFarki = v - (once + sonra) / 2;
   }, function(){});
 }
+yerlestir();
+window.addEventListener("resize", yerlestir);
+window.addEventListener("orientationchange", function(){ setTimeout(yerlestir, 300); });
 saatAyarla(); setInterval(saatAyarla, 3600000);
 haber(); borsaAl(); gundem();
 setInterval(gundem, 60000);
