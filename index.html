@@ -43,6 +43,10 @@ h2,#takvim td,#takvim th,.takim,small{font-weight:600}
 #haber{margin-top:8px;background:#1c1c1e;border-radius:18px;overflow:hidden;white-space:nowrap;font-size:22px;line-height:36px}
 #akis{display:inline-block;position:relative;left:984px}
 #akis b{color:#f2c66d;margin-right:10px}#akis span{margin-right:60px}
+#gunler td{font-size:17px}#gunler .e{font-size:1.1em}
+#lig{overflow:hidden;white-space:nowrap;font-size:20px;line-height:32px;border-top:1px solid #333;margin-top:4px;text-align:left}
+#ligakis{display:inline-block;position:relative;left:600px}
+#ligakis b{color:#f2c66d;margin-right:10px}#ligakis span{margin-right:28px}
 #alt{border-collapse:separate;border-spacing:8px 0;width:1000px;margin:8px -8px 0}
 #alt>tbody>tr>td{background:#1c1c1e;border-radius:22px;padding:4px 10px}
 #alt #mac{background:none;margin:0}
@@ -58,6 +62,8 @@ h2,#takvim td,#takvim th,.takim,small{font-weight:600}
 }
 @media (orientation: portrait){
 #gundem{font-size:25px;line-height:34px}
+#gunler td{font-size:19px}
+#lig{font-size:28px;line-height:46px}
 #haber{font-size:30px;line-height:54px;margin-top:14px}
 #ekran{padding-top:24px}
 #saat{font-size:220px}
@@ -129,7 +135,7 @@ h2{border-bottom:0;margin-bottom:4px}
 <div id="haber"><div id="akis">Haberler yükleniyor</div></div>
 <table id="gunler"></table>
 <div id="moto"><span class=e>🏍</span> Motosiklet durumu hesaplanıyor</div>
-<table id="alt"><tr><td style="width:62%"><div id="mac">Fenerbahçe maçı yükleniyor</div></td><td><div id="gundem">Gündem yükleniyor</div></td></tr></table>
+<table id="alt"><tr><td style="width:62%"><div id="mac">Fenerbahçe maçı yükleniyor</div><div id="lig"><div id="ligakis">Puan durumu yükleniyor</div></div></td><td><div id="gundem">Gündem yükleniyor</div></td></tr></table>
 </div>
 <script>
 var ENLEM = 40.21, BOYLAM = 28.98; // Bursa Nilüfer
@@ -246,7 +252,7 @@ function hava(){
   al("https://api.open-meteo.com/v1/forecast?latitude=" + ENLEM + "&longitude=" + BOYLAM +
     "&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_gusts_10m" +
     "&hourly=precipitation_probability&forecast_hours=6" +
-    "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max&timezone=auto&forecast_days=5",
+    "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max&timezone=auto&forecast_days=10",
     function(v){
       var c = v.current, g = v.daily;
       havaZamani = new Date().getTime();
@@ -259,7 +265,7 @@ function hava(){
       for (var i = 0; i < g.time.length; i++) {
         var p = g.time[i].split("-"), t = new Date(p[0], p[1] - 1, p[2]);
         h += "<td>" + KISA[t.getDay()] + " " + simge(g.weather_code[i]) + " " + Math.round(g.temperature_2m_max[i]) + "° / " +
-          Math.round(g.temperature_2m_min[i]) + "°<br><small><span class=e>💧</span> %" + g.precipitation_probability_max[i] + "</small></td>";
+          Math.round(g.temperature_2m_min[i]) + "°<br><small><span class=e>💧</span>%" + g.precipitation_probability_max[i] + "</small></td>";
       }
       el("gunler").innerHTML = h + "</tr>";
       moto(v);
@@ -414,13 +420,18 @@ function haberYerlestir(){
   yeniHaber = "";
   haberVar = true;
 }
-var haberX = 984;
+var haberX = 984, ligX = 600;
+function yurut(id, x, adim){
+  var a = el(id);
+  x -= adim;
+  if (x < -a.offsetWidth) x = a.parentNode ? a.parentNode.offsetWidth : 984;
+  a.style.left = x + "px";
+  return x;
+}
+// adım büyüdükçe yazı hızlanır (3 = saniyede 75 piksel)
 function kaydir(){
-  var a = el("akis"), g = a.offsetWidth;
-  // tam tur en fazla yaklaşık 1 dakika sürsün
-  haberX -= Math.max(3, Math.ceil((g + 984) / 1500));
-  if (haberX < -g) haberX = 984;
-  a.style.left = haberX + "px";
+  haberX = yurut("akis", haberX, 3);
+  ligX = yurut("ligakis", ligX, 2);
 }
 setInterval(kaydir, 40);
 function haber(){
@@ -440,6 +451,23 @@ function borsaAl(){
     el("bist").innerHTML = "BIST 100 alınamadı";
   });
 }
+var ligVar = false, ligYazi = "";
+function ligAl(){
+  getir("veri:lig", function(v){
+    var h = "", i;
+    if (v.skor && v.skor.length) {
+      h += "<b>SKORLAR</b>";
+      for (i = 0; i < v.skor.length; i++) h += "<span>" + temiz(v.skor[i]) + "</span>";
+    } else h += "<span>Skorlar alınamadı</span>";
+    if (v.puan.length) {
+      h += "<b>PUAN DURUMU</b>";
+      for (i = 0; i < v.puan.length; i++) h += "<span>" + (i + 1) + ". " + temiz(v.puan[i][0]) + " " + temiz(v.puan[i][1]) + "p</span>";
+    } else h += "<span>Puan durumu alınamadı</span>";
+    if (h !== ligYazi) el("ligakis").innerHTML = ligYazi = h;
+    ligVar = true;
+  }, function(){ if (!ligVar) el("ligakis").innerHTML = "Lig verisi alınamadı, tekrar denenecek"; });
+}
+ligAl(); setInterval(ligAl, 120000);
 var gundemVar = false;
 function gundem(){
   getir("veri:gundem", function(v){
