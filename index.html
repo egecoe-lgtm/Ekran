@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Bilgi Ekranı</title>
+<style>
+html,body{margin:0;background:#000;color:#d8d4c8;font-family:"Avenir Next",Helvetica,sans-serif}
+#ekran{padding:24px 32px;max-width:960px;margin:0 auto}
+table{width:100%;border-collapse:collapse}
+td{vertical-align:top}
+#saat{font-size:110px;font-weight:200;line-height:1;color:#f2c66d}
+#tarih{font-size:24px;margin-top:6px}
+#kadran{width:180px;height:180px;margin-right:24px}
+#ust{margin-bottom:18px}
+#ust td{vertical-align:middle}
+#moto{font-size:22px;padding:10px 14px;margin:10px 0;border-left:8px solid #555;background:#111716}
+#moto.iyi{border-color:#5fbf77}#moto.dikkat{border-color:#e8b23a}#moto.kotu{border-color:#e0584c}
+.sol{width:56%;padding-right:32px}
+h2{font-size:18px;font-weight:500;color:#8fa6a0;margin:0 0 10px;border-bottom:1px solid #2a3331;padding-bottom:6px}
+#derece{font-size:72px;font-weight:200}
+#durum,.satir{font-size:22px}
+#gunler td{text-align:center;font-size:18px;padding-top:12px}
+#takvim td,#takvim th{text-align:center;font-size:18px;padding:5px 0;font-weight:400}
+#takvim th{color:#8fa6a0}
+.bugun{background:#f2c66d;color:#000;border-radius:6px}
+.satir{padding:5px 0;overflow:hidden}
+.satir b{float:right;font-weight:500}
+.bosluk{height:16px}
+small{color:#6d7a77;font-size:13px}
+.gece{opacity:.4}
+@media (max-width:800px){#saat{font-size:80px}.sol,.sag{display:block;width:100%;padding:0}}
+</style>
+</head>
+<body>
+<div id="ekran">
+<table id="ust"><tr>
+<td style="width:204px"><canvas id="kadran" width="360" height="360"></canvas></td>
+<td><div id="saat">--:--</div><div id="tarih"></div></td>
+</tr></table>
+<table><tr>
+<td class="sol">
+<h2>Bursa Nilüfer hava durumu</h2>
+<span id="derece">--°</span> <span id="durum">Yükleniyor</span>
+<div id="detay" class="satir"></div>
+<div id="moto">Motosiklet durumu hesaplanıyor</div>
+<table id="gunler"></table>
+</td>
+<td class="sag"><h2 id="ay"></h2><table id="takvim"></table>
+<div class="bosluk"></div>
+<h2>Piyasalar</h2>
+<div id="btc" class="satir">Bitcoin yükleniyor</div>
+<div id="altin" class="satir">Altın yükleniyor</div>
+<div id="doviz" class="satir">Dolar yükleniyor</div>
+<small id="bilgi"></small>
+</td>
+</tr></table>
+</div>
+<script>
+var ENLEM = 40.21, BOYLAM = 28.98; // Bursa Nilüfer
+var AYLAR = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+var GUNLER = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+var sonGun = -1;
+function el(id){ return document.getElementById(id); }
+function iki(n){ return (n < 10 ? "0" : "") + n; }
+function saatYaz(){
+  var d = new Date();
+  el("saat").innerHTML = iki(d.getHours()) + ":" + iki(d.getMinutes());
+  kadran(d);
+  el("tarih").innerHTML = d.getDate() + " " + AYLAR[d.getMonth()] + " " + GUNLER[d.getDay()];
+  el("ekran").className = (d.getHours() >= 23 || d.getHours() < 7) ? "gece" : "";
+  if (d.getDate() !== sonGun) { sonGun = d.getDate(); takvim(d); }
+}
+function kadran(d){
+  var c = el("kadran").getContext("2d"), i;
+  c.clearRect(0, 0, 360, 360);
+  function cizgi(tur, r1, r2, kalin, renk){
+    var a = tur * 2 * Math.PI;
+    c.beginPath(); c.lineWidth = kalin; c.strokeStyle = renk; c.lineCap = "round";
+    c.moveTo(180 + r1 * Math.sin(a), 180 - r1 * Math.cos(a));
+    c.lineTo(180 + r2 * Math.sin(a), 180 - r2 * Math.cos(a));
+    c.stroke();
+  }
+  for (i = 0; i < 12; i++) cizgi(i / 12, 150, 170, i % 3 ? 4 : 9, "#8fa6a0");
+  cizgi((d.getHours() % 12 + d.getMinutes() / 60) / 12, 0, 95, 14, "#d8d4c8");
+  cizgi(d.getMinutes() / 60, 0, 140, 8, "#f2c66d");
+}
+function takvim(d){
+  var y = d.getFullYear(), m = d.getMonth();
+  var bas = (new Date(y, m, 1).getDay() + 6) % 7;
+  var son = new Date(y, m + 1, 0).getDate();
+  var h = "<tr><th>Pt</th><th>Sa</th><th>Ça</th><th>Pe</th><th>Cu</th><th>Ct</th><th>Pz</th></tr><tr>";
+  for (var i = 0; i < bas; i++) h += "<td></td>";
+  for (var g = 1; g <= son; g++) {
+    h += "<td" + (g === d.getDate() ? ' class="bugun"' : "") + ">" + g + "</td>";
+    if ((bas + g) % 7 === 0) h += "</tr><tr>";
+  }
+  el("ay").innerHTML = AYLAR[m] + " " + y;
+  el("takvim").innerHTML = h + "</tr>";
+}
+function al(url, tamam, hataId){
+  var x = new XMLHttpRequest();
+  function hata(){ el(hataId).innerHTML = "Bağlanılamadı, tekrar denenecek"; }
+  x.onload = function(){ try { tamam(JSON.parse(x.responseText)); } catch (e) { hata(); } };
+  x.onerror = x.ontimeout = hata;
+  x.open("GET", url, true);
+  x.timeout = 20000;
+  x.send();
+}
+function havaAdi(k){
+  if (k === 0) return "Açık";
+  if (k <= 2) return "Parçalı bulutlu";
+  if (k === 3) return "Kapalı";
+  if (k <= 48) return "Sisli";
+  if (k <= 67) return "Yağmurlu";
+  if (k <= 77) return "Karlı";
+  if (k <= 82) return "Sağanak";
+  if (k <= 86) return "Kar sağanağı";
+  return "Gök gürültülü";
+}
+function moto(v){
+  var c = v.current, p = Math.max.apply(null, v.hourly.precipitation_probability);
+  var k = c.weather_code, t = c.temperature_2m, r = c.wind_gusts_10m;
+  var kotu = [], dikkat = [];
+  if ((k >= 71 && k <= 77) || k === 85 || k === 86) kotu.push("kar");
+  if (k >= 95) kotu.push("fırtına");
+  if (k === 56 || k === 57 || k === 66 || k === 67 || t <= 3) kotu.push("buzlanma riski");
+  if (p >= 70 || c.precipitation > 0.5) kotu.push("yağış");
+  else if (p >= 30 || c.precipitation > 0) dikkat.push("yağış olabilir");
+  if (r >= 60) kotu.push("sert rüzgar"); else if (r >= 40) dikkat.push("rüzgarlı");
+  if (k === 45 || k === 48) dikkat.push("sis");
+  if (t > 3 && t < 10) dikkat.push("soğuk, kalın giyin");
+  if (t >= 35) dikkat.push("çok sıcak");
+  var m = el("moto");
+  if (kotu.length) { m.className = "kotu"; m.innerHTML = "Motorla çıkma: " + kotu.concat(dikkat).join(", "); }
+  else if (dikkat.length) { m.className = "dikkat"; m.innerHTML = "Dikkatli sür: " + dikkat.join(", "); }
+  else { m.className = "iyi"; m.innerHTML = "Motorla çıkmaya uygun 🏍"; }
+}
+var havaZamani = 0;
+function hava(){
+  al("https://api.open-meteo.com/v1/forecast?latitude=" + ENLEM + "&longitude=" + BOYLAM +
+    "&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_gusts_10m" +
+    "&hourly=precipitation_probability&forecast_hours=6" +
+    "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max&timezone=auto&forecast_days=5",
+    function(v){
+      var c = v.current, g = v.daily;
+      havaZamani = new Date().getTime();
+      el("derece").innerHTML = Math.round(c.temperature_2m) + "°";
+      el("durum").innerHTML = havaAdi(c.weather_code);
+      el("detay").innerHTML = "Nem %" + c.relative_humidity_2m + ", rüzgar " + Math.round(c.wind_speed_10m) +
+        " km/s<br>Yağış ihtimali (6 saat) %" + Math.max.apply(null, v.hourly.precipitation_probability) +
+        "<br>Gün doğumu " + g.sunrise[0].slice(11) + ", batımı " + g.sunset[0].slice(11);
+      var h = "<tr>";
+      for (var i = 0; i < g.time.length; i++) {
+        var p = g.time[i].split("-"), t = new Date(p[0], p[1] - 1, p[2]);
+        h += "<td>" + GUNLER[t.getDay()].slice(0, 3) + "<br>" + Math.round(g.temperature_2m_max[i]) + "° / " +
+          Math.round(g.temperature_2m_min[i]) + "°<br><small>Yağış %" + g.precipitation_probability_max[i] + "</small></td>";
+      }
+      el("gunler").innerHTML = h + "</tr>";
+      moto(v);
+    }, "durum");
+}
+// Eski hava verisiyle "uygun" denmesin
+function bayatMi(){
+  if (havaZamani && new Date().getTime() - havaZamani > 90 * 60000) {
+    el("moto").className = "";
+    el("moto").innerHTML = "Hava verisi eski, motor durumu bilinmiyor";
+  }
+}
+function satir(ad, deger){
+  return ad + "<b>" + Number(deger).toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "</b>";
+}
+function piyasa(){
+  function zaman(){ el("bilgi").innerHTML = "Son güncelleme " + el("saat").innerHTML; }
+  al("https://api.coinbase.com/v2/prices/BTC-USD/spot", function(v){
+    el("btc").innerHTML = satir("Bitcoin ($)", v.data.amount); zaman();
+  }, "btc");
+  al("https://api.gold-api.com/price/XAU", function(v){
+    el("altin").innerHTML = satir("Altın ons ($)", v.price); zaman();
+  }, "altin");
+  al("https://api.coinbase.com/v2/exchange-rates?currency=USD", function(v){
+    el("doviz").innerHTML = satir("Dolar (TL)", v.data.rates.TRY); zaman();
+  }, "doviz");
+}
+saatYaz(); hava(); piyasa();
+setInterval(saatYaz, 5000);
+setInterval(bayatMi, 60000);
+setInterval(hava, 15 * 60000);
+setInterval(piyasa, 5 * 60000);
+</script>
+</body>
+</html>
