@@ -41,10 +41,14 @@ body{font-weight:500}
 h2,#takvim td,#takvim th,.takim,small{font-weight:600}
 .e{font-size:1.4em;line-height:1;vertical-align:-.06em}
 #haber{margin-top:8px;background:#1c1c1e;border-radius:18px;overflow:hidden;white-space:nowrap;font-size:22px;line-height:36px}
-#akis{display:inline-block;padding-left:100%;-webkit-animation:kay 60s linear infinite;animation:kay 60s linear infinite}
+#akis{display:inline-block;position:relative;left:984px}
 #akis b{color:#f2c66d;margin-right:10px}#akis span{margin-right:60px}
-@-webkit-keyframes kay{from{-webkit-transform:translate3d(0,0,0)}to{-webkit-transform:translate3d(-100%,0,0)}}
-@keyframes kay{from{transform:translate3d(0,0,0)}to{transform:translate3d(-100%,0,0)}}
+#alt{border-collapse:separate;border-spacing:8px 0;width:1000px;margin:8px -8px 0}
+#alt>tbody>tr>td{background:#1c1c1e;border-radius:22px;padding:4px 10px}
+#alt #mac{background:none;margin:0}
+#gundem{font-size:17px;line-height:20px;text-align:left}
+#gundem div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gundem .bas{color:#f2c66d;font-weight:600}
 @media (orientation: landscape){
 #takvim td,#takvim th{padding:0;font-size:18px}
 #piyasa .satir{font-size:21px;padding:2px 0}
@@ -53,6 +57,7 @@ h2,#takvim td,#takvim th,.takim,small{font-weight:600}
 #gunler{padding:0}
 }
 @media (orientation: portrait){
+#gundem{font-size:25px;line-height:34px}
 #haber{font-size:30px;line-height:54px;margin-top:14px}
 #ekran{padding-top:24px}
 #saat{font-size:220px}
@@ -124,17 +129,25 @@ h2{border-bottom:0;margin-bottom:4px}
 <div id="haber"><div id="akis">Haberler yükleniyor</div></div>
 <table id="gunler"></table>
 <div id="moto"><span class=e>🏍</span> Motosiklet durumu hesaplanıyor</div>
-<div id="mac">Fenerbahçe maçı yükleniyor</div>
+<table id="alt"><tr><td style="width:62%"><div id="mac">Fenerbahçe maçı yükleniyor</div></td><td><div id="gundem">Gündem yükleniyor</div></td></tr></table>
 </div>
 <script>
 var ENLEM = 40.21, BOYLAM = 28.98; // Bursa Nilüfer
 var AYLAR = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
 var GUNLER = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
 var sonGun = -1;
+var KISA = ["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"];
+// Türkiye saati (UTC+3): eski iOS'un saat dilimi bilgisi güncel değil
+var saatFarki = 0;
+function gercek(){ return new Date().getTime() + saatFarki; }
+function trSaat(ms){
+  var u = new Date(ms + 3 * 3600000);
+  return new Date(u.getUTCFullYear(), u.getUTCMonth(), u.getUTCDate(), u.getUTCHours(), u.getUTCMinutes(), u.getUTCSeconds());
+}
 function el(id){ return document.getElementById(id); }
 function iki(n){ return (n < 10 ? "0" : "") + n; }
 function saatYaz(){
-  var d = new Date();
+  var d = trSaat(gercek());
   el("saat").innerHTML = iki(d.getHours()) + ":" + iki(d.getMinutes()) + ":" + iki(d.getSeconds());
   el("tarih").innerHTML = d.getDate() + " " + AYLAR[d.getMonth()] + " " + GUNLER[d.getDay()];
   el("ekran").className = (d.getHours() >= 23 || d.getHours() < 7) ? "gece" : "";
@@ -245,7 +258,7 @@ function hava(){
       var h = "<tr>";
       for (var i = 0; i < g.time.length; i++) {
         var p = g.time[i].split("-"), t = new Date(p[0], p[1] - 1, p[2]);
-        h += "<td>" + GUNLER[t.getDay()].slice(0, 3) + " " + simge(g.weather_code[i]) + " " + Math.round(g.temperature_2m_max[i]) + "° / " +
+        h += "<td>" + KISA[t.getDay()] + " " + simge(g.weather_code[i]) + " " + Math.round(g.temperature_2m_max[i]) + "° / " +
           Math.round(g.temperature_2m_min[i]) + "°<br><small><span class=e>💧</span> %" + g.precipitation_probability_max[i] + "</small></td>";
       }
       el("gunler").innerHTML = h + "</tr>";
@@ -282,7 +295,7 @@ function tarihCoz(s){
   return new Date(Date.UTC(p[0], p[1] - 1, p[2], p[3], p[4]));
 }
 function zamanYaz(e){
-  var t = tarihCoz(e.date);
+  var t = trSaat(tarihCoz(e.date).getTime());
   var y = t.getDate() + " " + AYLAR[t.getMonth()] + " " + GUNLER[t.getDay()];
   return e.timeValid === false ? y + " (saat belli değil)" : y + " " + iki(t.getHours()) + ":" + iki(t.getMinutes());
 }
@@ -337,9 +350,9 @@ var YEDEK = [
   [2027,2,7,21,0,"Fenerbahçe","Samsunspor"]
 ];
 function yedek(){
-  var simdi = new Date().getTime();
+  var simdi = gercek();
   function adi(m){
-    var t = new Date(Date.UTC(m[0], m[1] - 1, m[2], m[3] - 3, m[4]));
+    var t = trSaat(Date.UTC(m[0], m[1] - 1, m[2], m[3] - 3, m[4]));
     return t.getDate() + " " + AYLAR[t.getMonth()] + " " + GUNLER[t.getDay()] + " " + iki(t.getHours()) + ":" + iki(t.getMinutes());
   }
   var l = YEDEK.filter(function(m){ return Date.UTC(m[0], m[1] - 1, m[2], m[3] - 3, m[4]) + 2 * 3600000 > simdi; });
@@ -351,10 +364,10 @@ function yedek(){
   }
   el("mac").innerHTML = '<table><tr><td><span class="takim">' + cift(m) + "</span><br><small>" + adi(m) +
     (n ? " &nbsp;|&nbsp; Sonraki: " + cift(n) + " " + adi(n) : "") +
-    "<br>Kayıtlı fikstür, canlı skor alınamıyor</small></td></tr></table>";
+    "<br>Kayıtlı fikstür</small></td></tr></table>";
 }
 function mac(){
-  var simdi = new Date().getTime();
+  var simdi = gercek();
   sonSorgu = simdi;
   var aralik = gunKodu(simdi - 86400000) + "-" + gunKodu(simdi + 75 * 86400000);
   var bulunan = [], kalan = LIGLER.length, basarili = 0;
@@ -388,7 +401,7 @@ function mac(){
 }
 // maç sırasında 30 saniyede, diğer zamanlarda 10 dakikada bir
 function macKontrol(){
-  var simdi = new Date().getTime();
+  var simdi = gercek();
   var canli = macZamani && simdi >= macZamani && !macBitti && simdi - macZamani < 3 * 3600000;
   if (canli || simdi - sonSorgu >= 10 * 60000) mac();
 }
@@ -397,21 +410,25 @@ var yeniHaber = "", haberVar = false;
 function temiz(t){ return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
 function haberYerlestir(){
   if (!yeniHaber) return;
-  var a = el("akis");
-  a.innerHTML = yeniHaber;
+  el("akis").innerHTML = yeniHaber;
   yeniHaber = "";
   haberVar = true;
-  // hız sabit kalsın diye süre yazı uzunluğuna göre
-  var sure = Math.max(20, Math.round(a.offsetWidth / 120)) + "s";
-  a.style.webkitAnimationDuration = sure;
-  a.style.animationDuration = sure;
 }
+var haberX = 984;
+function kaydir(){
+  var a = el("akis"), g = a.offsetWidth;
+  // tam tur en fazla yaklaşık 1 dakika sürsün
+  haberX -= Math.max(3, Math.ceil((g + 984) / 1500));
+  if (haberX < -g) haberX = 984;
+  a.style.left = haberX + "px";
+}
+setInterval(kaydir, 40);
 function haber(){
   getir("veri:haber", function(v){
     var h = "";
     for (var i = 0; i < v.length; i++) h += "<span><b>" + v[i][0] + "</b>" + temiz(v[i][1]) + "</span>";
     yeniHaber = h;
-    if (!haberVar) haberYerlestir();
+    haberYerlestir();
   }, function(){ if (!haberVar) el("akis").innerHTML = "Haber alınamadı, tekrar denenecek"; });
 }
 function borsaAl(){
@@ -423,8 +440,25 @@ function borsaAl(){
     el("bist").innerHTML = "BIST 100 alınamadı";
   });
 }
-el("akis").addEventListener("webkitAnimationIteration", haberYerlestir);
-haber(); borsaAl();
+var gundemVar = false;
+function gundem(){
+  getir("veri:gundem", function(v){
+    var h = '<div class="bas">' + v.kaynak + "</div>";
+    for (var i = 0; i < v.liste.length; i++) h += "<div>" + (i + 1) + ". " + temiz(v.liste[i]) + "</div>";
+    el("gundem").innerHTML = h;
+    gundemVar = true;
+  }, function(){ if (!gundemVar) el("gundem").innerHTML = "Gündem alınamadı, tekrar denenecek"; });
+}
+function saatAyarla(){
+  var once = new Date().getTime();
+  getir("veri:saat", function(v){
+    var sonra = new Date().getTime();
+    if (v > 0) saatFarki = v - (once + sonra) / 2;
+  }, function(){});
+}
+saatAyarla(); setInterval(saatAyarla, 3600000);
+haber(); borsaAl(); gundem();
+setInterval(gundem, 60000);
 setInterval(haber, 60000);
 setInterval(borsaAl, 60000);
 saatYaz(); hava(); piyasa(); yedek(); mac();
