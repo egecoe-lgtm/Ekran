@@ -175,11 +175,10 @@ function piyasa(){
   al("https://api.coinbase.com/v2/prices/BTC-USD/spot", function(v){
     el("btc").innerHTML = satir("Bitcoin ($)", v.data.amount); zaman();
   }, "btc");
-  al("https://api.gold-api.com/price/XAU", function(v){
-    el("altin").innerHTML = satir("Altın ons ($)", v.price); zaman();
-  }, "altin");
   al("https://api.coinbase.com/v2/exchange-rates?currency=USD", function(v){
     el("doviz").innerHTML = satir("Dolar (TL)", v.data.rates.TRY); zaman();
+    var xau = Number(v.data.rates.XAU);
+    el("altin").innerHTML = xau > 0 ? satir("Altın ons ($)", 1 / xau) : "Altın verisi yok";
   }, "doviz");
 }
 var ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/";
