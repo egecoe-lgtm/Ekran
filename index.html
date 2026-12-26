@@ -63,8 +63,8 @@ h2{font-size:26px}
 /* araç takımı görünümü */
 #ekran{padding-top:8px}
 #ust,#gunler,#moto,#mac{background:#1c1c1e;border-radius:22px}
-#ust{padding:2px 0 8px}
-#saat{font-size:132px}
+#ust{padding:0 0 4px}
+#saat{font-size:150px}
 #orta{border-collapse:separate;border-spacing:8px 0;margin:8px -8px 0;width:1000px}
 #orta>tbody>tr>td{background:#1c1c1e;border-radius:22px;padding:12px 18px}
 #orta>tbody>tr>td:first-child{background:#1f4e8c;background-image:-webkit-linear-gradient(top,#1f4e8c,#3b7bc4);color:#fff}
@@ -74,9 +74,11 @@ h2{border-bottom:0;margin-bottom:4px}
 #gunler{margin-top:8px;padding:4px 0}
 #moto{margin-top:8px}
 #mac{margin-top:8px;border-top:0;padding-bottom:6px}
+#mac img{width:36px;height:36px;margin:0 8px;vertical-align:middle}
+#mac small img{width:22px;height:22px;margin:0 4px}
 @media (orientation: portrait){
 #ekran{padding-top:20px}
-#saat{font-size:210px}
+#saat{font-size:236px}
 #orta{display:block;width:auto;margin:16px 0 0}
 #orta>tbody>tr{-webkit-justify-content:space-between;justify-content:space-between}
 #orta>tbody>tr>td{width:486px}
@@ -272,9 +274,19 @@ function takimlar(e){
   var l = e.competitions[0].competitors;
   return l[0].homeAway === "home" ? [l[0], l[1]] : [l[1], l[0]];
 }
-function logo(k){
-  return '<img alt="" src="https://a.espncdn.com/i/teamlogos/soccer/500/' + k.team.id + '.png">';
+// Logo: varsa ESPN, yüklenmezse kulüp sitesinin simgesi (Google üzerinden)
+var SITELER = { fener: "fenerbahce.org", trabzon: "trabzonspor.org.tr", amed: "amedsk.com",
+  villarreal: "villarrealcf.es", "gen": "genclerbirligi.org.tr", atl: "atleticodemadrid.com",
+  konya: "konyaspor.org.tr", samsun: "samsunspor.org.tr", galatasaray: "galatasaray.org", "be": "bjk.com.tr" };
+function amblem(ad, id){
+  var yedekAdres = "", k, kucuk = ad.toLowerCase();
+  for (k in SITELER) if (kucuk.indexOf(k) === 0) yedekAdres = "https://www.google.com/s2/favicons?sz=128&domain=" + SITELER[k];
+  var adres = id ? "https://a.espncdn.com/i/teamlogos/soccer/500/" + id + ".png" : yedekAdres;
+  if (!adres) return "";
+  return '<img alt="" src="' + adres + '" data-y="' + yedekAdres +
+    '" onerror="if(this.getAttribute(\'data-y\')&&this.src!==this.getAttribute(\'data-y\')){this.src=this.getAttribute(\'data-y\')}else{this.style.display=\'none\'}">';
 }
+function logo(k){ return amblem(k.team.displayName, k.team.id); }
 function macCiz(e){
   var t = takimlar(e), durum = e.competitions[0].status || e.status;
   var tip = durum ? durum.type : { state: "pre" };
@@ -317,9 +329,12 @@ function yedek(){
   var l = YEDEK.filter(function(m){ return Date.UTC(m[0], m[1] - 1, m[2], m[3] - 3, m[4]) + 2 * 3600000 > simdi; });
   if (!l.length) { el("mac").innerHTML = "Maç bilgisi alınamadı"; return; }
   var m = l[0], n = l[1];
-  el("mac").innerHTML = '<table><tr><td><img alt="" src="https://a.espncdn.com/i/teamlogos/soccer/500/436.png" onerror="this.style.display=\'none\'">' +
-    '<span class="takim">' + m[5] + " - " + m[6] + "</span><br><small>" + adi(m) +
-    (n ? " &nbsp;|&nbsp; Sonraki: " + n[5] + " - " + n[6] + ", " + adi(n) : "") +
+  function cift(x){
+    function id(ad){ return ad === "Fenerbahçe" ? "436" : ""; }
+    return amblem(x[5], id(x[5])) + x[5] + " - " + x[6] + amblem(x[6], id(x[6]));
+  }
+  el("mac").innerHTML = '<table><tr><td><span class="takim">' + cift(m) + "</span><br><small>" + adi(m) +
+    (n ? " &nbsp;|&nbsp; Sonraki: " + cift(n) + " " + adi(n) : "") +
     "<br>Kayıtlı fikstür, canlı skor alınamıyor</small></td></tr></table>";
 }
 function mac(){
@@ -340,7 +355,7 @@ function mac(){
     sonrakiYazi = "";
     if (l[1]) {
       var t = takimlar(l[1]);
-      sonrakiYazi = " &nbsp;|&nbsp; Sonraki: " + t[0].team.displayName + " - " + t[1].team.displayName + ", " + zamanYaz(l[1]);
+      sonrakiYazi = " &nbsp;|&nbsp; Sonraki: " + logo(t[0]) + t[0].team.displayName + " - " + t[1].team.displayName + logo(t[1]) + " " + zamanYaz(l[1]);
     }
     macCiz(l[0]);
   }
