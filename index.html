@@ -67,6 +67,11 @@ small{font-size:14px;color:#7d8a87}
 .duz small{font-size:.7em}
 .duz #derece{font-size:2.3em;line-height:1}.duz #durum{font-size:1em}
 #kMoto .duz{padding:0 8px;white-space:nowrap}#kMoto #moto{font-size:1em}
+#depakis b,#soz b{font-size:20px !important}
+#ay{font-size:30px}
+#gunler td,.yatay #gunler td{font-size:1em;line-height:1.25}
+#gunler small{font-size:.9em}
+.gi{font-size:0;line-height:0;margin-right:2px}.gi svg{width:60px;height:60px}
 .gece{opacity:.4}
 </style>
 </head>
@@ -238,11 +243,11 @@ function hava(){
       var h = "<tr>";
       for (var i = 0; i < g.time.length; i++) {
         var p = g.time[i].split("-"), t = new Date(p[0], p[1] - 1, p[2]);
-        h += '<td><span class="gi">' + simge(g.weather_code[i]) + '</span><span class="gy">' + KISA[t.getDay()] + "<br>" +
+        h += '<td><span class="gi">' + ikon(g.weather_code[i]) + '</span><span class="gy">' + KISA[t.getDay()] + "<br>" +
           Math.round(g.temperature_2m_max[i]) + "°/" + Math.round(g.temperature_2m_min[i]) + "°<br><small>💧%" +
           g.precipitation_probability_max[i] + "</small></span></td>";
       }
-      el("gunler").innerHTML = h + "</tr>";
+      el("gunler").innerHTML = h + "</tr>"; sigdir();
       moto(v);
     }, "durum");
 }
@@ -530,9 +535,9 @@ function sigdir(){
   el("ekran").setAttribute("data-yon", dik ? "dik" : "yatay");
   document.body.className = dik ? "" : "yatay";
   // [kutu, sol, üst, genişlik, yükseklik] (yüzde)
-  var P = dik ? [["kSaat",0,0,100,12],["kMot",0,12,100,6],["kDep",0,18,100,4.5],["kSoz",0,22.5,100,5],["kMoto",0,27.5,100,3.5],
-    ["kHava",0,31,50,15],["kPiyasa",50,31,50,15],["kMac",0,46,50,14],["kTakvim",50,46,50,14],
-    ["kX",0,60,50,23],["kTr",50,60,50,23],["kHaber",0,83,100,5],["kOlay",0,88,100,4.5],["kGun",0,92.5,100,7.5]]
+  var P = dik ? [["kSaat",0,0,100,12],["kMot",0,12,100,5.5],["kDep",0,17.5,100,4.5],["kSoz",0,22,100,5],["kMoto",0,27,100,3.5],
+    ["kHava",0,30.5,50,14.5],["kPiyasa",50,30.5,50,14.5],["kMac",0,45,50,13.5],["kTakvim",50,45,50,13.5],
+    ["kX",0,58.5,50,22.5],["kTr",50,58.5,50,22.5],["kHaber",0,81,100,4.5],["kOlay",0,85.5,100,4.5],["kGun",0,90,100,10]]
   : [["kSaat",0,0,45,27],["kMot",45,0,55,9],["kDep",45,9,55,6],["kSoz",45,15,55,6],["kMoto",45,21,55,6],
     ["kHava",0,27,25,29],["kPiyasa",25,27,25,29],["kMac",50,27,25,29],["kTakvim",75,27,25,29],
     ["kX",0,56,50,21],["kTr",50,56,50,21],["kHaber",0,77,100,6],["kOlay",0,83,100,6],["kGun",0,89,100,11]];
@@ -554,6 +559,8 @@ function sigdir(){
       sigYazi("olay", w, h);
     } else if (/^k(Hava|Piyasa|X|Tr|Moto)$/.test(p[0])) {
       yay(p[0], k.firstChild, w, h);
+    } else if (p[0] === "kGun") {
+      gunYay(k.firstChild, w, h);
     } else doldur(k.firstChild, w, h);
   }
 }
@@ -664,7 +671,7 @@ radyoAl(); setInterval(radyoAl, 6 * 3600000);
 // ---- günün sözü ve tarihte bugün ----
 // yazıyı ölçeklemeden, satırları kutuya eşit yayarak yerleştir
 function yay(ad, ic, w, h){
-  var satir = { kHava: 6.4, kPiyasa: 6.7, kMoto: 1 }[ad] || (document.body.className ? 6.2 : 11.1);
+  var satir = { kHava: 6.4, kPiyasa: 7.1, kMoto: 1 }[ad] || (document.body.className ? 6.2 : 11.1);
   var bos = ad === "kMoto" ? 0 : 12, r = Math.floor((h - bos) / satir);
   var f = Math.floor(r * (ad === "kMoto" ? 0.6 : 0.84));
   ic.className = "ic duz";
@@ -674,7 +681,41 @@ function yay(ad, ic, w, h){
   ic.style.height = h + "px";
   ic.style.lineHeight = (ad === "kMoto" ? h : r) + "px";
   ic.style.fontSize = f + "px";
-  while (f > 12 && (ic.scrollHeight > h + 1 || ic.scrollWidth > w + 1)) ic.style.fontSize = (--f) + "px";
+  while (f > 16 && (ic.scrollHeight > h + 1 || ic.scrollWidth > w + 1)) {
+    ic.style.fontSize = (--f) + "px";
+    if (ad !== "kMoto") ic.style.lineHeight = (--r) + "px";
+  }
+}
+// her boyutta net çizim simgeler
+function ikon(k){
+  var gunes = '<circle cx="32" cy="32" r="13" fill="#ffc933"/><path d="M32 6v9M32 49v9M6 32h9M49 32h9M14 14l6 6M44 44l6 6M14 50l6-6M44 20l6-6" stroke="#ffc933" stroke-width="5" stroke-linecap="round"/>';
+  var bulut = '<path d="M17 44a11 11 0 0 1 2-22a15 15 0 0 1 28 3a10 10 0 0 1-1 19z" fill="#e8eef5"/>';
+  function cizgi(d, renk){ return '<path d="' + d + '" stroke="' + renk + '" stroke-width="5" stroke-linecap="round"/>'; }
+  var yagmur = cizgi("M22 49l-4 10M34 49l-4 10M46 49l-4 10", "#4fb0ff");
+  var ic;
+  if (k === 0) ic = gunes;
+  else if (k <= 2) ic = '<g transform="translate(14 -4) scale(.8)">' + gunes + "</g>" + bulut;
+  else if (k === 3) ic = bulut;
+  else if (k <= 48) ic = bulut + cizgi("M12 51h40M18 60h30", "#b8c2cc");
+  else if (k <= 67 || (k >= 80 && k <= 82)) ic = bulut + yagmur;
+  else if (k <= 86) ic = bulut + cizgi("M20 52h.1M32 58h.1M44 52h.1", "#ffffff");
+  else ic = bulut + '<path d="M34 40l-12 14h8l-4 10l16-16h-9l5-8z" fill="#ffc933"/>';
+  return '<svg viewBox="0 0 64 64" fill="none">' + ic + "</svg>";
+}
+// alttaki 5 gün: ölçekleme yok, simge kutu yüksekliğine göre
+function gunYay(ic, w, h){
+  ic.className = "ic duz";
+  ic.style.webkitTransform = ic.style.transform = "none";
+  ic.style.marginTop = "0";
+  ic.style.width = w + "px";
+  ic.style.padding = "4px 0";
+  var boy = Math.floor(Math.min(h - 8, w / 5 * 0.5));
+  var yazi = Math.floor(Math.min((h - 8) / 3.4, w / 5 * 0.125));
+  var t = el("gunler");
+  t.style.fontSize = yazi + "px";
+  var l = t.querySelectorAll ? t.querySelectorAll("svg") : [];
+  for (var i = 0; i < l.length; i++) { l[i].style.width = boy + "px"; l[i].style.height = boy + "px"; }
+  ic.style.marginTop = Math.max(0, Math.floor((h - ic.offsetHeight) / 2)) + "px";
 }
 function sigYazi(id, w, h){
   var a = el(id), boy = 30;
