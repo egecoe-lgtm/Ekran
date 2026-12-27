@@ -57,6 +57,9 @@ small{font-size:14px;color:#7d8a87}
 #play i{position:absolute;left:24px;top:17px;width:0;height:0;border-style:solid;border-width:15px 0 15px 24px;border-color:transparent transparent transparent #000}
 #play.caliyor i{left:20px;top:20px;width:24px;height:24px;border:0;background:#000}
 #radyoAd{position:absolute;left:14px;bottom:10px;max-width:22%;font-size:15px;line-height:18px;color:#8fa6a0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.yazi{box-sizing:border-box;padding:0 12px;text-align:center;line-height:1.2;overflow:hidden}
+.yazi b{color:#f2c66d;margin-right:8px}
+.imza{position:absolute;right:14px;bottom:0;font-family:"Snell Roundhand","Dancing Script","Bradley Hand",cursive;font-weight:700;font-size:17px;line-height:18px;color:#ff453a}
 .gece{opacity:.4}
 </style>
 </head>
@@ -65,6 +68,7 @@ small{font-size:14px;color:#7d8a87}
 <div class="k" id="kSaat"><div class="ic"><div id="saat">--:--:--</div><div id="tarih"></div></div><div id="play"><i></i></div><div id="radyoAd"></div></div>
 <div class="k" id="kMot"><div class="ic"><div id="motivasyon">Günün yazısı hazırlanıyor</div></div></div>
 <div class="k" id="kDep"><div id="deprem"><div id="depakis">Deprem verisi yükleniyor</div></div><div id="imza">by Kayhan Kalelioğlu</div></div>
+<div class="k" id="kSoz"><div id="soz" class="yazi">Günün sözü</div><div class="imza">by Barlas Kalelioğlu</div></div>
 <div class="k" id="kMoto"><div class="ic"><div id="moto">Motosiklet durumu hesaplanıyor</div></div></div>
 <div class="k" id="kHava"><div class="ic"><h2>Bursa Nilüfer</h2><span id="derece">--°</span> <span id="durum">Yükleniyor</span><div id="detay" class="satir"></div></div></div>
 <div class="k" id="kPiyasa"><div class="ic"><h2>Piyasalar</h2><div id="btc" class="satir">Bitcoin</div><div id="altin" class="satir">Altın</div><div id="doviz" class="satir">Dolar</div><div id="brent" class="satir">Brent</div><div id="bist" class="satir">BIST 100</div><small id="bilgi"></small></div></div>
@@ -73,6 +77,7 @@ small{font-size:14px;color:#7d8a87}
 <div class="k" id="kX"><div class="ic"><div id="gundem">X gündemi yükleniyor</div></div></div>
 <div class="k" id="kTr"><div class="ic"><div id="trend">Google Trends yükleniyor</div></div></div>
 <div class="k" id="kHaber"><div id="haber"><div id="akis">Haberler yükleniyor</div></div></div>
+<div class="k" id="kOlay"><div id="olay" class="yazi">Tarihte bugün yükleniyor</div></div>
 <div class="k" id="kGun"><div class="ic"><table id="gunler"></table></div></div>
 </div>
 <script>
@@ -518,12 +523,12 @@ function sigdir(){
   el("ekran").setAttribute("data-yon", dik ? "dik" : "yatay");
   document.body.className = dik ? "" : "yatay";
   // [kutu, sol, üst, genişlik, yükseklik] (yüzde)
-  var P = dik ? [["kSaat",0,0,100,14],["kMot",0,14,100,6],["kDep",0,20,100,5],["kMoto",0,25,100,4],
-    ["kHava",0,29,50,16],["kPiyasa",50,29,50,16],["kMac",0,45,50,17],["kTakvim",50,45,50,17],
-    ["kX",0,62,50,21],["kTr",50,62,50,21],["kHaber",0,83,100,5],["kGun",0,88,100,12]]
-  : [["kSaat",0,0,45,25],["kMot",45,0,55,11],["kDep",45,11,55,7],["kMoto",45,18,55,7],
-    ["kHava",0,25,25,32],["kPiyasa",25,25,25,32],["kMac",50,25,25,32],["kTakvim",75,25,25,32],
-    ["kX",0,57,50,23],["kTr",50,57,50,23],["kHaber",0,80,100,7],["kGun",0,87,100,13]];
+  var P = dik ? [["kSaat",0,0,100,13],["kMot",0,13,100,6],["kDep",0,19,100,5],["kSoz",0,24,100,6],["kMoto",0,30,100,4],
+    ["kHava",0,34,50,14],["kPiyasa",50,34,50,14],["kMac",0,48,50,15],["kTakvim",50,48,50,15],
+    ["kX",0,63,50,18],["kTr",50,63,50,18],["kHaber",0,81,100,5],["kOlay",0,86,100,5],["kGun",0,91,100,9]]
+  : [["kSaat",0,0,45,27],["kMot",45,0,55,9],["kDep",45,9,55,6],["kSoz",45,15,55,6],["kMoto",45,21,55,6],
+    ["kHava",0,27,25,29],["kPiyasa",25,27,25,29],["kMac",50,27,25,29],["kTakvim",75,27,25,29],
+    ["kX",0,56,50,21],["kTr",50,56,50,21],["kHaber",0,77,100,6],["kOlay",0,83,100,6],["kGun",0,89,100,11]];
   for (var i = 0; i < P.length; i++) {
     var p = P[i], k = el(p[0]), w = Math.floor(W * p[3] / 100) - B, h = Math.floor(H * p[4] / 100) - B;
     k.style.left = (Math.floor(W * p[1] / 100) + B / 2) + "px";
@@ -536,6 +541,10 @@ function sigdir(){
     } else if (p[0] === "kDep") {
       el("deprem").style.fontSize = Math.floor(h * 0.42) + "px";
       el("deprem").style.lineHeight = Math.floor(h * 0.66) + "px";
+    } else if (p[0] === "kSoz") {
+      sigYazi("soz", w, h - 14);
+    } else if (p[0] === "kOlay") {
+      sigYazi("olay", w, h);
     } else doldur(k.firstChild, w, h);
   }
 }
@@ -642,6 +651,38 @@ function radyoTus(){
 }
 el("play").addEventListener("click", radyoTus);
 radyoAl(); setInterval(radyoAl, 6 * 3600000);
+
+// ---- günün sözü ve tarihte bugün ----
+function sigYazi(id, w, h){
+  var a = el(id), boy = 30;
+  a.style.height = "auto";
+  a.style.paddingTop = "0";
+  a.style.fontSize = boy + "px";
+  while (a.offsetHeight > h && boy > 13) a.style.fontSize = (--boy) + "px";
+  a.style.paddingTop = Math.max(0, Math.floor((h - a.offsetHeight) / 2)) + "px";
+}
+var GUNUN_SOZLERI = ["Hayatta en hakiki mürşit ilimdir. — Atatürk","Yurtta sulh, cihanda sulh. — Atatürk",
+"Sanatsız kalan bir milletin hayat damarlarından biri kopmuş demektir. — Atatürk","Damlaya damlaya göl olur.","Sakla samanı, gelir zamanı.",
+"Ağaç yaşken eğilir.","İşleyen demir pas tutmaz.","Bir elin nesi var, iki elin sesi var.","Sabreden derviş muradına ermiş.","Tatlı dil yılanı deliğinden çıkarır.",
+"Ne ekersen onu biçersin.","Acele işe şeytan karışır.","Dost kara günde belli olur.","Ayağını yorganına göre uzat.","Bugünün işini yarına bırakma.",
+"Güneş balçıkla sıvanmaz.","Görünen köy kılavuz istemez.","Akıl akıldan üstündür.","Emek olmadan yemek olmaz.","Azim ile aşılmayacak dağ yoktur.",
+"Komşu komşunun külüne muhtaçtır.","Taşıma suyla değirmen dönmez.","Önce düşün, sonra söyle.","Bin bilsen de bir bilene danış.","Yuvarlanan taş yosun tutmaz.",
+"Her yokuşun bir inişi vardır.","Sütten ağzı yanan yoğurdu üfleyerek yer.","Kervan yolda düzülür.","Can çıkmayınca huy çıkmaz.","Üzüm üzüme baka baka kararır."];
+function sozYaz(){
+  var yeni = "<b>GÜNÜN SÖZÜ</b>" + GUNUN_SOZLERI[Math.floor((gercek() + 3 * 3600000) / 86400000) % GUNUN_SOZLERI.length];
+  if (el("soz").innerHTML !== yeni) { el("soz").innerHTML = yeni; sigdir(); }
+}
+var olayGun = "";
+function olayAl(){
+  var d = trSaat(gercek()), bugun = d.getDate() + "_" + AYLAR[d.getMonth()];
+  if (olayGun === bugun) return;
+  getir("veri:tarih", function(v){
+    el("olay").innerHTML = "<b>TARİHTE BUGÜN</b>" + temiz(v.olay);
+    olayGun = v.gun; sigdir();
+  }, function(){ el("olay").innerHTML = "Tarihte bugün alınamadı, tekrar denenecek"; });
+}
+setTimeout(sozYaz, 1500); setInterval(sozYaz, 60000);
+setTimeout(olayAl, 2500); setInterval(olayAl, 10 * 60000);
 </script>
 </body>
 </html>
