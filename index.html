@@ -99,17 +99,42 @@ small{font-size:14px;color:#7d8a87}
 #depakis b,#soz b{display:inline-block;font-size:28px !important;line-height:36px;vertical-align:middle;background:#f2c66d;color:#1c1c1e;border-radius:9px;padding:0 10px;margin-right:12px;font-weight:700}
 .yatay #depakis b,.yatay #soz b{font-size:19px !important;line-height:24px}
 #kDep.alarm #depakis b{background:#fff;color:#c0180c}
-.gece{opacity:.4}
+.gece{opacity:1}
+/* deprem ve söz: üstte başlık, altında yazı, imza sağ üstte */
+#deprem,#soz{line-height:36px !important;text-align:center;padding-top:4px !important;height:auto !important}
+#depakis,#soz{display:block;left:0 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}
+#depakis b,#soz b{display:block !important;width:230px;margin:0 auto 2px !important;font-size:19px !important;line-height:26px !important;padding:0 !important}
+#kDep #imza,#kSoz .imza{top:6px;bottom:auto;right:14px}
+.yatay #deprem,.yatay #soz{line-height:25px !important;padding-top:2px !important}
+.yatay #depakis b,.yatay #soz b{width:160px;margin:0 0 0 12px !important;font-size:14px !important;line-height:19px !important}
+.mr{line-height:1.55}
+#kMac #lig{position:absolute;left:6px;right:6px;bottom:3px;margin:0}
+#kSaat .ic{padding:4px 90px !important}
+#kSaat .k,#saat{opacity:1}
+#pil{position:absolute;right:14px;top:10px;display:none;font-size:17px;line-height:22px;color:#d8d4c8}
+#pil i{display:inline-block;position:relative;width:30px;height:14px;border:2px solid #d8d4c8;border-radius:3px;margin-right:5px;vertical-align:-2px}
+#pil i:after{content:"";position:absolute;right:-5px;top:3px;width:3px;height:8px;background:#d8d4c8}
+#pil u{display:block;height:100%;background:#d8d4c8}
+#pil.sarj{color:#32d74b}#pil.sarj i{border-color:#32d74b}#pil.sarj i:after,#pil.sarj u{background:#32d74b}
+/* yatay: tek satır, çakışmasın */
+.yatay #deprem,.yatay #soz{line-height:30px !important;padding:2px 110px 0 6px !important}
+.yatay #depakis{padding:0}
+.yatay #depakis b,.yatay #soz b{display:inline-block !important;width:auto;margin:0 8px 0 0 !important;padding:0 6px !important;font-size:13px !important;line-height:19px !important}
+.yatay #kDep #imza,.yatay #kSoz .imza{top:auto;bottom:1px;right:8px;font-size:13px}
+.yatay #agac svg{width:48px;height:56px}.yatay #agac{font-size:11px;left:6px}
+.yatay #radyoAd{font-size:12px;max-width:20%}
+.yatay #kSaat .ic{padding:4px 62px !important}
+.yatay #play{right:8px;bottom:6px}.yatay #pil{right:8px;top:6px;font-size:13px}
 </style>
 </head>
 <body>
 <div id="ekran">
-<div class="k" id="kSaat"><div class="ic"><div id="saat">--:--:--</div><div id="tarih"></div></div><div id="play"><i></i></div><div id="radyoAd"></div></div>
+<div class="k" id="kSaat"><div class="ic"><div id="saat">--:--:--</div><div id="tarih"></div></div><div id="play"><i></i></div><div id="radyoAd"></div><div id="pil"></div></div>
 <div class="k" id="kMot"><div class="ic"><div id="motivasyon">Günün yazısı hazırlanıyor</div></div></div>
 <div class="k" id="kDep"><div id="deprem"><div id="depakis">Deprem verisi yükleniyor</div></div><div id="imza">by Kayhan Kalelioğlu</div></div>
 <div class="k" id="kSoz"><div id="soz" class="yazi">Günün sözü</div><div class="imza">by Barlas Kalelioğlu</div></div>
 <div class="k" id="kMoto"><div class="ic"><div id="moto">Motosiklet durumu hesaplanıyor</div></div></div>
-<div class="k" id="kHava"><div class="ic"><h2>Bursa Nilüfer</h2><span id="derece">--°</span> <span id="durum">Yükleniyor</span><div id="detay" class="satir"></div></div></div>
+<div class="k" id="kHava"><div class="ic"><h2>Bursa Nilüfer</h2><span id="derece">--°</span> <span id="durum">Yükleniyor</span><div id="detay" class="satir"></div><div id="rakim" class="satir">⛰ Rakım …</div></div></div>
 <div class="k" id="kPiyasa"><div class="ic"><h2>Piyasalar</h2><div id="btc" class="satir">Bitcoin</div><div id="altin" class="satir">Altın</div><div id="ata" class="satir">Ata lira</div><div id="doviz" class="satir">Dolar</div><div id="brent" class="satir">Brent</div><div id="bist" class="satir">BIST 100</div><small id="bilgi"></small></div></div>
 <div class="k" id="kMac"><div class="ic"><div id="mac">Maç yükleniyor</div><div id="lig"><div id="ligakis">Sonuçlar yükleniyor</div></div></div></div>
 <div class="k" id="kTakvim"><div class="ic"><h2 id="ay"></h2><table id="takvim"></table></div></div>
@@ -261,6 +286,7 @@ function hava(){
     "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max&timezone=auto&forecast_days=5",
     function(v){
       var c = v.current, g = v.daily;
+      rakimHarita = v.elevation; rakimYaz();
       havaZamani = new Date().getTime();
       el("derece").innerHTML = Math.round(c.temperature_2m) + "°";
       el("durum").innerHTML = simge(c.weather_code) + " " + havaAdi(c.weather_code);
@@ -562,12 +588,12 @@ function sigdir(){
   el("ekran").setAttribute("data-yon", dik ? "dik" : "yatay");
   document.body.className = dik ? "" : "yatay";
   // [kutu, sol, üst, genişlik, yükseklik] (yüzde)
-  var P = dik ? [["kSaat",0,0,100,12],["kMot",0,12,100,5.5],["kDep",0,17.5,100,4.5],["kSoz",0,22,100,5],["kMoto",0,27,100,3.5],
-    ["kHava",0,30.5,50,14.5],["kPiyasa",50,30.5,50,14.5],["kMac",0,45,50,13.5],["kTakvim",50,45,50,13.5],
-    ["kX",0,58.5,50,22.5],["kTr",50,58.5,50,22.5],["kHaber",0,81,100,4.5],["kOlay",0,85.5,100,4.5],["kGun",0,90,100,10]]
-  : [["kSaat",0,0,45,27],["kMot",45,0,55,9],["kDep",45,9,55,6],["kSoz",45,15,55,6],["kMoto",45,21,55,6],
-    ["kHava",0,27,25,29],["kPiyasa",25,27,25,29],["kMac",50,27,25,29],["kTakvim",75,27,25,29],
-    ["kX",0,56,50,21],["kTr",50,56,50,21],["kHaber",0,77,100,6],["kOlay",0,83,100,6],["kGun",0,89,100,11]];
+  var P = dik ? [["kSaat",0,0,100,12],["kMot",0,12,100,5],["kDep",0,17,100,6.5],["kSoz",0,23.5,100,6.5],["kMoto",0,30,100,3.5],
+    ["kHava",0,33.5,50,13.5],["kPiyasa",50,33.5,50,13.5],["kMac",0,47,50,14.5],["kTakvim",50,47,50,14.5],
+    ["kX",0,61.5,50,20.5],["kTr",50,61.5,50,20.5],["kHaber",0,82,100,4.5],["kOlay",0,86.5,100,4.5],["kGun",0,91,100,9]]
+  : [["kSaat",0,0,45,30],["kMot",45,0,55,9],["kDep",45,9,55,7.5],["kSoz",45,16.5,55,7.5],["kMoto",45,24,55,6],
+    ["kHava",0,30,25,27],["kPiyasa",25,30,25,27],["kMac",50,30,25,27],["kTakvim",75,30,25,27],
+    ["kX",0,57,50,21],["kTr",50,57,50,21],["kHaber",0,78,100,6],["kOlay",0,84,100,5],["kGun",0,89,100,11]];
   for (var i = 0; i < P.length; i++) {
     var p = P[i], k = el(p[0]), w = Math.floor(W * p[3] / 100) - B, h = Math.floor(H * p[4] / 100) - B;
     k.style.left = (Math.floor(W * p[1] / 100) + B / 2) + "px";
@@ -706,7 +732,7 @@ radyoAl(); setInterval(radyoAl, 6 * 3600000);
 // ---- günün sözü ve tarihte bugün ----
 // yazıyı ölçeklemeden, satırları kutuya eşit yayarak yerleştir
 function yay(ad, ic, w, h){
-  var satir = { kHava: 6.4, kPiyasa: 8.1, kMoto: 1 }[ad] || (document.body.className ? 6.2 : 11.1);
+  var satir = { kHava: 7.5, kPiyasa: 8.1, kMoto: 1 }[ad] || (document.body.className ? 6.2 : 11.1);
   var bos = ad === "kMoto" ? 0 : 12, r = Math.floor((h - bos) / satir);
   var f = Math.floor(r * (ad === "kMoto" ? 0.6 : 0.84));
   ic.className = "ic duz";
@@ -1006,6 +1032,62 @@ function radyoTus(){
   d.innerHTML = '<svg width="76" height="88" viewBox="0 0 64 76"><path d="M32 8L48 30H40L54 48H44L60 66H4L20 48H10L24 30H16Z" fill="#2ea85a"/><rect x="27" y="66" width="10" height="9" fill="#8a5a2b"/><path d="M32 0l3 6h6l-5 4 2 7-6-4-6 4 2-7-5-4h6z" fill="#ffd60a"/><g fill="#ff453a"><circle cx="27" cy="27" r="3"/><circle cx="39" cy="44" r="3"/><circle cx="20" cy="59" r="3"/><circle cx="44" cy="60" r="3"/></g><circle cx="24" cy="44" r="3" fill="#ffd60a"/></svg><br>Mutlu Yıllar';
   el("kSaat").appendChild(d);
 })();
+
+// ---- maç kutusu: skor en altta, maçlar aralıklı ----
+function macYay(ic, w, h){
+  var f = Math.floor((h - 8) / 8.6);
+  ic.style.webkitTransform = ic.style.transform = "none";
+  ic.style.marginTop = "0"; ic.style.width = w + "px"; ic.style.padding = "2px 4px";
+  ic.style.fontSize = f + "px";
+  while (f > 14 && (el("mac").offsetHeight + el("lig").offsetHeight + 8 > h || ic.scrollWidth > w + 1)) ic.style.fontSize = (--f) + "px";
+}
+function buyut(id){
+  var a = el(id), f = document.body.className ? 21 : 30;
+  if (!a.style.setProperty) return;
+  a.style.setProperty("font-size", f + "px", "important");
+  while (f > 16 && a.scrollWidth > a.offsetWidth + 1) a.style.setProperty("font-size", (--f) + "px", "important");
+}
+// ---- kanal listesi: haber, spor, türkü, caz, hip hop, klasik ----
+function trt(ad){
+  return ["https://rd-" + ad + ".medya.trt.com.tr/master.m3u8", "https://radio-" + ad + ".medya.trt.com.tr/master.m3u8",
+    "https://radio-" + ad + ".live.trt.com.tr/master_128.m3u8", "https://radio-" + ad + ".live.trt.com.tr/master.m3u8"];
+}
+KANALLAR = [
+  ["TRT Radyo Haber", trt("trtradyohaber").concat(["http://nmicenotrt.mediatriple.net/trt_haber.aac"])],
+  ["NTV Radyo", ["http://ntvrdfms.radyotvonline.com/smil/smil:ntvradyo.smil/playlist.m3u8"]],
+  ["Habertürk Radyo", []], ["CNN Türk Radyo", []], ["Radyospor", []],
+  ["TRT Türkü", trt("trtturku").concat(["http://nmicenotrt.mediatriple.net/trt_turku.aac",
+    "https://ssl4.radyotvonline.com/radyohome/trtturku.stream_aac/playlist.m3u8"])],
+  ["Modern Jazz", [SOMA + "sonicuniverse-128-mp3"]],
+  ["Hip Hop", []],
+  ["Klasik Müzik", trt("trtradyo3")]
+];
+
+// ---- pil: yalnızca tarayıcı bildirirse görünür ----
+if (window.navigator && navigator.getBattery) navigator.getBattery().then(function(b){
+  function yaz(){
+    var p = el("pil"), y = b.level * 100;
+    p.style.display = "block";
+    p.className = b.charging ? "sarj" : "";
+    p.innerHTML = '<i><u style="width:' + Math.round(y) + '%"></u></i>%' + y.toFixed(1).replace(".", ",");
+  }
+  b.addEventListener("levelchange", yaz); b.addEventListener("chargingchange", yaz);
+  yaz(); setInterval(yaz, 30000);
+});
+// ---- rakım: GPS varsa canlı, yoksa Nilüfer harita değeri ----
+var rakimHarita = null, rakimGps = null;
+function rakimYaz(){
+  var t = rakimGps !== null ? Math.round(rakimGps) + " m (GPS)" : (rakimHarita !== null ? Math.round(rakimHarita) + " m (harita)" : "…");
+  el("rakim").innerHTML = "⛰ Rakım " + t;
+}
+function rakimOlc(){
+  if (!window.navigator || !navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(function(k){
+    rakimGps = k.coords.altitude === null || k.coords.altitude === undefined ? null : k.coords.altitude;
+    rakimYaz();
+  }, function(){ rakimGps = null; rakimYaz(); }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 25000 });
+}
+rakimOlc(); setInterval(rakimOlc, 30000);
 </script>
 </body>
 </html>
