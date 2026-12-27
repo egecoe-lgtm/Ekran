@@ -6,6 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>Bilgi Ekranı</title>
+<link href="https://fonts.googleapis.com/css?family=Dancing+Script:700" rel="stylesheet">
 <style>
 html,body{margin:0;padding:0;overflow:hidden;background:#000;color:#d8d4c8;font-family:"Avenir Next",Roboto,Helvetica,sans-serif;font-weight:500}
 .k{position:absolute;overflow:hidden;background:#1c1c1e;border-radius:18px}
@@ -48,14 +49,22 @@ small{font-size:14px;color:#7d8a87}
 .gi{font-size:70px;line-height:82px;margin-right:4px}
 #mac{font-size:15px}#mac .takim{font-size:17px}#mac small{font-size:13px}
 #mac img{width:26px;height:26px;margin:0 3px}#mac small img{width:16px;height:16px;margin:0 2px}#skor{font-size:28px}
+#mac table{table-layout:auto}#mac td{white-space:nowrap}#mac .takim{white-space:nowrap}
+#depakis b{font-size:75%;margin-right:8px}
+#imza{position:absolute;right:14px;bottom:0;font-family:"Snell Roundhand","Dancing Script","Bradley Hand",cursive;font-weight:700;font-size:17px;line-height:20px;color:#ff453a}
+#kDep.alarm #imza{color:#fff}
+#play{position:absolute;right:14px;bottom:10px;width:64px;height:64px;border-radius:32px;background:#f2c66d;cursor:pointer}
+#play i{position:absolute;left:24px;top:17px;width:0;height:0;border-style:solid;border-width:15px 0 15px 24px;border-color:transparent transparent transparent #000}
+#play.caliyor i{left:20px;top:20px;width:24px;height:24px;border:0;background:#000}
+#radyoAd{position:absolute;left:14px;bottom:10px;max-width:22%;font-size:15px;line-height:18px;color:#8fa6a0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .gece{opacity:.4}
 </style>
 </head>
 <body>
 <div id="ekran">
-<div class="k" id="kSaat"><div class="ic"><div id="saat">--:--:--</div><div id="tarih"></div></div></div>
+<div class="k" id="kSaat"><div class="ic"><div id="saat">--:--:--</div><div id="tarih"></div></div><div id="play"><i></i></div><div id="radyoAd"></div></div>
 <div class="k" id="kMot"><div class="ic"><div id="motivasyon">Günün yazısı hazırlanıyor</div></div></div>
-<div class="k" id="kDep"><div id="deprem"><div id="depakis">Deprem verisi yükleniyor</div></div></div>
+<div class="k" id="kDep"><div id="deprem"><div id="depakis">Deprem verisi yükleniyor</div></div><div id="imza">by Kayhan Kalelioğlu</div></div>
 <div class="k" id="kMoto"><div class="ic"><div id="moto">Motosiklet durumu hesaplanıyor</div></div></div>
 <div class="k" id="kHava"><div class="ic"><h2>Bursa Nilüfer</h2><span id="derece">--°</span> <span id="durum">Yükleniyor</span><div id="detay" class="satir"></div></div></div>
 <div class="k" id="kPiyasa"><div class="ic"><h2>Piyasalar</h2><div id="btc" class="satir">Bitcoin</div><div id="altin" class="satir">Altın</div><div id="doviz" class="satir">Dolar</div><div id="brent" class="satir">Brent</div><div id="bist" class="satir">BIST 100</div><small id="bilgi"></small></div></div>
@@ -323,7 +332,7 @@ function yedek(){
     return amblem(x[5], id(x[5])) + x[5] + " - " + x[6] + amblem(x[6], id(x[6]));
   }
   el("mac").innerHTML = '<table><tr><td><span class="takim">' + cift(m) + "</span><br><small>" + adi(m) +
-    (n ? " &nbsp;|&nbsp; Sonraki: " + cift(n) + " " + adi(n) : "") +
+    (n ? "<br>Sonraki: " + cift(n) + " " + adi(n) : "") +
     "<br>Kayıtlı fikstür</small></td></tr></table>";
 }
 function mac(){
@@ -344,7 +353,7 @@ function mac(){
     sonrakiYazi = "";
     if (l[1]) {
       var t = takimlar(l[1]);
-      sonrakiYazi = " &nbsp;|&nbsp; Sonraki: " + logo(t[0]) + t[0].team.displayName + " - " + t[1].team.displayName + logo(t[1]) + " " + zamanYaz(l[1]);
+      sonrakiYazi = "<br>Sonraki: " + logo(t[0]) + t[0].team.displayName + " - " + t[1].team.displayName + logo(t[1]) + " " + zamanYaz(l[1]);
     }
     macCiz(l[0]);
   }
@@ -480,7 +489,7 @@ function depremCiz(){
   var h, acil = "", son = "", i, d, t, satir;
   for (i = 0; i < depremListe.length; i++) {
     d = depremListe[i]; t = trSaat(d[0]);
-    satir = d[1].toFixed(1) + " " + temiz(d[2]) + " · " + iki(t.getHours()) + ":" + iki(t.getMinutes());
+    satir = d[1].toFixed(1) + " " + temiz(d[2]) + " · " + iki(t.getDate()) + "." + iki(t.getMonth() + 1) + "." + t.getFullYear() + " " + iki(t.getHours()) + ":" + iki(t.getMinutes());
     if (i === 0) son = satir;
     // uyarı: son 30 dakika; 4+ ya da 100 km içinde 3+
     if (!acil && gercek() - d[0] < 30 * 60000 && (d[1] >= 4 || (d[1] >= 3 && uzaklik(d[3], d[4]) <= 100))) acil = satir;
@@ -502,14 +511,14 @@ function depremAl(){
     else depremCiz();
   });
 }
-setTimeout(depremAl, 1000); setInterval(depremAl, 60000);
+setTimeout(depremAl, 1000); setInterval(depremAl, 30000);
 function yerlestir(){ sigdir(); }
 function sigdir(){
   var W = window.innerWidth, H = window.innerHeight, B = 6, dik = H > W;
   el("ekran").setAttribute("data-yon", dik ? "dik" : "yatay");
   document.body.className = dik ? "" : "yatay";
   // [kutu, sol, üst, genişlik, yükseklik] (yüzde)
-  var P = dik ? [["kSaat",0,0,100,14],["kMot",0,14,100,7],["kDep",0,21,100,4],["kMoto",0,25,100,4],
+  var P = dik ? [["kSaat",0,0,100,14],["kMot",0,14,100,6],["kDep",0,20,100,5],["kMoto",0,25,100,4],
     ["kHava",0,29,50,16],["kPiyasa",50,29,50,16],["kMac",0,45,50,17],["kTakvim",50,45,50,17],
     ["kX",0,62,50,21],["kTr",50,62,50,21],["kHaber",0,83,100,5],["kGun",0,88,100,12]]
   : [["kSaat",0,0,45,25],["kMot",45,0,55,11],["kDep",45,11,55,7],["kMoto",45,18,55,7],
@@ -525,8 +534,8 @@ function sigdir(){
       el("haber").style.fontSize = Math.floor(h * 0.55) + "px";
       el("haber").style.lineHeight = h + "px";
     } else if (p[0] === "kDep") {
-      el("deprem").style.fontSize = Math.floor(h * 0.52) + "px";
-      el("deprem").style.lineHeight = h + "px";
+      el("deprem").style.fontSize = Math.floor(h * 0.42) + "px";
+      el("deprem").style.lineHeight = Math.floor(h * 0.66) + "px";
     } else doldur(k.firstChild, w, h);
   }
 }
@@ -588,6 +597,51 @@ function motivasyon(){
 }
 setTimeout(motivasyon, 2000); setInterval(motivasyon, 5 * 60000);
 setTimeout(sigdir, 3000); setTimeout(sigdir, 10000);
+
+// ---- radyo: açılmazsa sıradaki yedeğe geçer ----
+var radyoListe = [], ses = null, radyoSira = 0, calmali = false, radyoSure = 0, deneme = 0;
+try { radyoListe = JSON.parse(localStorage.getItem("radyolar")) || []; } catch (e) {}
+function radyoAl(){
+  getir("veri:radyo", function(v){
+    radyoListe = v;
+    try { localStorage.setItem("radyolar", JSON.stringify(v)); } catch (e) {}
+  }, function(){ if (!radyoListe.length) setTimeout(radyoAl, 60000); });
+}
+function radyoDurum(t){ el("radyoAd").innerHTML = t; }
+function radyoDur(yazi){
+  calmali = false; clearTimeout(radyoSure);
+  if (ses) ses.pause();
+  el("play").className = ""; radyoDurum(yazi || "");
+}
+function radyoCal(){
+  clearTimeout(radyoSure);
+  var r = radyoListe[radyoSira];
+  radyoDurum("Bağlanıyor…");
+  ses.src = r[1];
+  var p = ses.play();
+  if (p && p["catch"]) p["catch"](function(){});
+  radyoSure = setTimeout(siradaki, 15000);
+}
+function siradaki(){
+  if (!calmali) return;
+  if (++deneme >= radyoListe.length) { radyoDur("Radyo açılamadı"); return; }
+  radyoSira = (radyoSira + 1) % radyoListe.length;
+  radyoCal();
+}
+function radyoTus(){
+  if (calmali) { radyoDur(); return; }
+  if (!radyoListe.length) { radyoDurum("Liste yükleniyor"); radyoAl(); return; }
+  if (!ses) {
+    ses = new Audio();
+    ses.addEventListener("playing", function(){ clearTimeout(radyoSure); deneme = 0; radyoDurum(temiz(radyoListe[radyoSira][0])); });
+    ses.addEventListener("error", function(){ clearTimeout(radyoSure); siradaki(); });
+  }
+  calmali = true; deneme = 0; radyoSira = 0;
+  el("play").className = "caliyor";
+  radyoCal();
+}
+el("play").addEventListener("click", radyoTus);
+radyoAl(); setInterval(radyoAl, 6 * 3600000);
 </script>
 </body>
 </html>
