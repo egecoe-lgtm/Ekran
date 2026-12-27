@@ -84,6 +84,18 @@ small{font-size:14px;color:#7d8a87}
 #mac table.m{table-layout:fixed;width:100%}#mac .m td{padding:1px 0;white-space:nowrap;overflow:hidden;vertical-align:middle;text-align:center}
 #mac .m td.l{width:34px}#mac .m img{width:24px;height:24px;margin:0}#mac .ust td{font-size:19px}#mac .ust img{width:32px;height:32px}
 #ligakis{display:block;left:0 !important;text-align:center;overflow:hidden;text-overflow:ellipsis}
+.mr{white-space:nowrap;text-align:center;line-height:1.3}
+.mr img,#mac .mr img{width:1.2em !important;height:1.2em !important;margin:0 .2em !important;vertical-align:middle}
+.mr.ust{font-size:1.15em;font-weight:600}.mr small{font-size:.7em;margin-left:.3em}
+#kMac #mac,#kMac #mac small{font-size:1em}#kMac #mac>small{font-size:.75em}#kMac #lig{font-size:1em;line-height:1.5}
+#soz,#depakis{white-space:nowrap;overflow:hidden}
+#agac{position:absolute;left:12px;top:6px;text-align:center;font-size:15px;line-height:18px;color:#ff6b5e}
+.isik{position:fixed;top:0;width:9px;height:9px;border-radius:5px;z-index:8;pointer-events:none;-webkit-animation:yan 1.6s ease-in-out infinite alternate;animation:yan 1.6s ease-in-out infinite alternate}
+.kar{position:fixed;top:-12px;width:6px;height:6px;border-radius:3px;background:#fff;opacity:.55;z-index:9;pointer-events:none;-webkit-animation:yag 20s linear infinite;animation:yag 20s linear infinite}
+#kSaat{background:#14301f}#kMot{background:#4a1620}
+@-webkit-keyframes yan{from{opacity:.25}to{opacity:1}}@keyframes yan{from{opacity:.25}to{opacity:1}}
+@-webkit-keyframes yag{from{-webkit-transform:translate3d(0,0,0)}to{-webkit-transform:translate3d(30px,1420px,0)}}
+@keyframes yag{from{transform:translate3d(0,0,0)}to{transform:translate3d(30px,1420px,0)}}
 .gece{opacity:.4}
 </style>
 </head>
@@ -581,6 +593,8 @@ function sigdir(){
       m.style.lineHeight = "1.12"; m.style.fontSize = f + "px";
       while (f > 14 && m.offsetHeight > h) m.style.fontSize = (--f) + "px";
       ic.style.marginTop = Math.max(0, Math.floor((h - m.offsetHeight) / 2)) + "px";
+    } else if (p[0] === "kMac") {
+      macYay(k.firstChild, w, h);
     } else doldur(k.firstChild, w, h);
   }
 }
@@ -879,6 +893,116 @@ setInterval(function(){
   if (skorListe.length) el("ligakis").innerHTML = temiz(skorListe[skorSira++ % skorListe.length]);
 }, 3000);
 setTimeout(yedek, 100);
+
+// ---- maç: logolar adların yanında ----
+function satirMac(ev, evId, orta, dep, depId, sinif, ek){
+  return '<div class="mr ' + sinif + '">' + amblem(ev, evId) + temiz(ev) + " " + orta + " " + temiz(dep) + amblem(dep, depId) + (ek || "") + "</div>";
+}
+function sonrakiler(sonra){
+  var h = "", n = 0, i, m, t;
+  for (i = 0; i < YEDEK.length && n < 3; i++) {
+    m = YEDEK[i];
+    t = Date.UTC(m[0], m[1] - 1, m[2], m[3] - 3, m[4]);
+    if (t <= sonra + 86400000) continue;
+    t = trSaat(t);
+    h += satirMac(m[5], takimId(m[5]), "-", m[6], takimId(m[6]), "", "<small>" + t.getDate() + " " + AYLAR[t.getMonth()].slice(0, 3) + "</small>");
+    n++;
+  }
+  return h;
+}
+function macYay(ic, w, h){
+  var f = Math.floor((h - 8) / 7.4);
+  ic.style.webkitTransform = ic.style.transform = "none";
+  ic.style.marginTop = "0"; ic.style.width = w + "px"; ic.style.padding = "2px 4px";
+  ic.style.fontSize = f + "px";
+  while (f > 14 && (ic.offsetHeight > h || ic.scrollWidth > w + 1)) ic.style.fontSize = (--f) + "px";
+  ic.style.marginTop = Math.max(0, Math.floor((h - ic.offsetHeight) / 2)) + "px";
+}
+// ---- haberler: kaynak ve bölge adı yok ----
+function haber(){
+  getir("veri:haber", function(v){
+    var h = "", i;
+    for (i = 0; i < v.length; i++) h += "<span>• " + temiz(v[i][1].replace(/\s+[-–|]\s+[^-–|]{2,40}$/, "")) + "</span>";
+    yeniHaber = h; haberYerlestir();
+  }, function(){ if (!haberVar) el("akis").innerHTML = "Haber alınamadı, tekrar denenecek"; });
+}
+// ---- deprem ve söz yazısı: sığan en büyük boyut ----
+function buyut(id){
+  var a = el(id), f = document.body.className ? 24 : 34;
+  if (!a.style.setProperty) return;
+  a.style.setProperty("font-size", f + "px", "important");
+  while (f > 16 && a.scrollWidth > a.offsetWidth + 1) a.style.setProperty("font-size", (--f) + "px", "important");
+}
+setInterval(function(){ buyut("depakis"); buyut("soz"); }, 2000);
+// ---- radyo: her kanalın birkaç adresi sırayla denenir ----
+var SOMA = "https://ice1.somafm.com/";
+var KANALLAR = [
+  ["NTV Radyo", ["http://ntvrdfms.radyotvonline.com/smil/smil:ntvradyo.smil/playlist.m3u8"]],
+  ["Sözcü Radyo", []], ["CNN Türk Radyo", []], ["Habertürk Radyo", []],
+  ["TRT Haber", ["https://nmicenotrt.mediatriple.net/trt_haber.aac", "https://tv-trthaber.medya.trt.com.tr/master.m3u8"]],
+  ["TRT Türkü", ["https://radio-trtturku.medya.trt.com.tr/master.m3u8", "https://nmicenotrt.mediatriple.net/trt_turku.aac",
+    "https://ssl4.radyotvonline.com/radyohome/trtturku.stream_aac/playlist.m3u8"]],
+  ["Modern Jazz", [SOMA + "sonicuniverse-128-mp3"]],
+  ["Hip Hop", []]
+];
+var adaylar = [], adaySira = 0;
+function radyoHazirla(){
+  var i, j, a;
+  for (i = 0; i < KANALLAR.length; i++) {
+    a = KANALLAR[i][1].slice(0);
+    for (j = 0; j < radyoListe.length; j++) if (radyoListe[j][0] === KANALLAR[i][0] && radyoListe[j][1]) a.push(radyoListe[j][1]);
+    KANALLAR[i][2] = a;
+  }
+}
+function adayCal(){
+  clearTimeout(radyoSure);
+  var k = KANALLAR[radyoSira];
+  if (adaySira >= adaylar.length) { radyoDurum(k[0] + " açılamadı"); return; }
+  radyoDurum(k[0] + " bağlanıyor…");
+  ses.src = adaylar[adaySira];
+  ses.load();
+  var p = ses.play();
+  if (p && p["catch"]) p["catch"](function(){});
+  radyoSure = setTimeout(siradaki, 12000);
+}
+function siradaki(){
+  if (!calmali) return;
+  adaySira++; adayCal();
+}
+function radyoTus(){
+  if (uzunBasildi) { uzunBasildi = false; return; }
+  if (!ses) {
+    ses = new Audio();
+    ses.addEventListener("playing", function(){ clearTimeout(radyoSure); radyoDurum(KANALLAR[radyoSira][0]); });
+    ses.addEventListener("error", function(){ clearTimeout(radyoSure); siradaki(); });
+  }
+  radyoSira = calmali ? radyoSira + 1 : 0;
+  if (radyoSira >= KANALLAR.length) { radyoDur("Radyo kapalı"); return; }
+  radyoHazirla();
+  calmali = true; el("play").className = "caliyor";
+  adaylar = KANALLAR[radyoSira][2]; adaySira = 0;
+  adayCal();
+}
+// ---- yılbaşı ----
+(function(){
+  if (!document.createElement("div").style || !el("kSaat").appendChild) return;
+  var i, d, renk = ["#ff453a", "#ffd60a", "#32d74b", "#0a84ff"];
+  for (i = 0; i < 28; i++) {
+    d = document.createElement("div"); d.className = "isik";
+    d.style.left = (i * 3.6 + 0.5) + "%"; d.style.background = renk[i % 4];
+    d.style.webkitAnimationDelay = d.style.animationDelay = (i % 4) * 0.4 + "s";
+    document.body.appendChild(d);
+  }
+  for (i = 0; i < 18; i++) {
+    d = document.createElement("div"); d.className = "kar";
+    d.style.left = (i * 5.6) + "%";
+    d.style.webkitAnimationDelay = d.style.animationDelay = "-" + (i * 7 % 20) + "s";
+    document.body.appendChild(d);
+  }
+  d = document.createElement("div"); d.id = "agac";
+  d.innerHTML = '<svg width="76" height="88" viewBox="0 0 64 76"><path d="M32 8L48 30H40L54 48H44L60 66H4L20 48H10L24 30H16Z" fill="#2ea85a"/><rect x="27" y="66" width="10" height="9" fill="#8a5a2b"/><path d="M32 0l3 6h6l-5 4 2 7-6-4-6 4 2-7-5-4h6z" fill="#ffd60a"/><g fill="#ff453a"><circle cx="27" cy="27" r="3"/><circle cx="39" cy="44" r="3"/><circle cx="20" cy="59" r="3"/><circle cx="44" cy="60" r="3"/></g><circle cx="24" cy="44" r="3" fill="#ffd60a"/></svg><br>Mutlu Yıllar';
+  el("kSaat").appendChild(d);
+})();
 </script>
 </body>
 </html>
