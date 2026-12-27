@@ -7,192 +7,50 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>Bilgi Ekranı</title>
 <style>
-html,body{margin:0;background:#000;color:#d8d4c8;font-family:"Avenir Next",Helvetica,sans-serif}
-#ekran{width:984px;margin:0 auto;padding:14px 0 0}
+html,body{margin:0;padding:0;overflow:hidden;background:#000;color:#d8d4c8;font-family:"Avenir Next",Roboto,Helvetica,sans-serif;font-weight:500}
+.k{position:absolute;overflow:hidden;background:#1c1c1e;border-radius:18px}
+.ic{-webkit-transform-origin:0 0;transform-origin:0 0;padding:6px 12px;box-sizing:border-box}
 table{width:100%;border-collapse:collapse;table-layout:fixed}
-td{vertical-align:top}
-#ust{text-align:center}
-#saat{font-variant-numeric:tabular-nums;font-size:170px;font-weight:200;line-height:1;color:#f2c66d}
-#tarih{font-size:28px}
-#orta{margin-top:14px}
-#orta>tbody>tr>td{padding:0 16px}
-h2{font-size:19px;font-weight:500;color:#8fa6a0;margin:0 0 8px;border-bottom:1px solid #2a3331;padding-bottom:5px}
-#derece{font-size:76px;font-weight:200}
-#durum{font-size:22px}
-.satir{font-size:21px;line-height:1.5}
-.satir b{float:right;font-weight:500}
-#piyasa .satir{font-size:23px;padding:10px 0}
-#takvim td,#takvim th{text-align:center;font-size:19px;padding:3px 0;font-weight:400}
-#takvim th{color:#8fa6a0}
-.bugun{background:#f2c66d;color:#000;border-radius:6px}
-#gunler{margin-top:6px}
-#gunler td{text-align:center;font-size:20px}
-#moto{font-size:23px;padding:8px 16px;margin-top:6px;border-left:10px solid #555;background:#111716}
+h2{font-size:20px;margin:0 0 4px;color:#8fa6a0;font-weight:600}
+small{font-size:14px;color:#7d8a87}
+.e{font-size:1.15em;line-height:1}
+#kSaat{text-align:center}#saat{font-size:150px;line-height:1.05;color:#f2c66d;white-space:nowrap}#tarih{font-size:32px}
+#kMot{background:#2a2438}#motivasyon{font-size:24px;line-height:1.35}
+#moto{font-size:26px;border-left:10px solid #555;padding-left:12px;text-align:left}
 #moto.iyi{border-color:#5fbf77}#moto.dikkat{border-color:#e8b23a}#moto.kotu{border-color:#e0584c}
-small{color:#6d7a77;font-size:14px}
-.gece{opacity:.4}
-#mac{margin-top:8px;border-top:1px solid #2a3331;text-align:center}
-#mac td{vertical-align:middle;padding-top:6px}
-#mac img{width:64px;height:64px;vertical-align:middle;margin:0 12px}
-#skor{font-size:46px;color:#f2c66d;vertical-align:middle}
-.takim{font-size:21px;vertical-align:middle}
-body{font-weight:500}
-#saat{font-weight:300}#derece{font-weight:400}
-h2,#takvim td,#takvim th,.takim,small{font-weight:600}
-.e{font-size:1.4em;line-height:1;vertical-align:-.06em}
-#haber{margin-top:8px;background:#1c1c1e;border-radius:18px;overflow:hidden;white-space:nowrap;font-size:22px;line-height:36px}
-#akis{display:inline-block;position:relative;left:984px}
-#akis b{color:#f2c66d;margin-right:10px}#akis span{margin-right:60px}
-#gunler td{font-size:17px}#gunler .e{font-size:1.1em}
-#lig{overflow:hidden;white-space:nowrap;font-size:20px;line-height:32px;border-top:1px solid #333;margin-top:4px;text-align:left}
-#ligakis{display:inline-block;position:relative;left:600px}
-#ligakis b{color:#f2c66d;margin-right:10px}#ligakis span{margin-right:28px}
-#alt{border-collapse:separate;border-spacing:8px 0;width:1000px;margin:8px -8px 0}
-#alt>tbody>tr>td{background:#1c1c1e;border-radius:22px;padding:4px 10px}
-#alt #mac{background:none;margin:0}
-#gundem{font-size:17px;line-height:20px;text-align:left}
-#gundem div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#gundem .bas{color:#f2c66d;font-weight:600}
-@media (orientation: landscape){
-#takvim td,#takvim th{padding:0;font-size:18px}
-#piyasa .satir{font-size:21px;padding:2px 0}
-#derece{font-size:62px}
-#moto{padding:4px 16px}
-#gunler{padding:0}
-}
-@media (orientation: portrait){
-#gundem{font-size:25px;line-height:34px}
-#gunler td{font-size:19px}
-#lig{font-size:28px;line-height:46px}
-#haber{font-size:30px;line-height:54px;margin-top:14px}
-#ekran{padding-top:24px}
-#saat{font-size:220px}
-#tarih{font-size:42px}
-#orta,#orta>tbody{display:block}
-#orta{margin-top:30px}
-#orta>tbody>tr{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap}
-#orta>tbody>tr>td{display:block;width:50%;box-sizing:border-box}
-#orta>tbody>tr>td:nth-child(2){-webkit-order:3;order:3;width:100%;margin-top:26px}
-h2{font-size:26px}
-#derece{font-size:100px}
-#durum{font-size:28px}
-.satir,#piyasa .satir{font-size:29px}
-#takvim td,#takvim th{font-size:28px;padding:8px 0}
-#gunler{margin-top:26px}#gunler td{font-size:25px}
-#moto{font-size:30px;padding:18px;margin-top:24px}
-#mac{margin-top:24px}
-.takim{font-size:27px}
-#mac small{font-size:20px}
-}
-/* araç takımı görünümü */
-#ekran{padding-top:8px}
-#ust,#gunler,#moto,#mac{background:#1c1c1e;border-radius:22px}
-#ust{padding:0 0 4px}
-#saat{font-size:150px}
-#orta{border-collapse:separate;border-spacing:8px 0;margin:8px -8px 0;width:1000px}
-#orta>tbody>tr>td{background:#1c1c1e;border-radius:22px;padding:12px 18px}
-#orta>tbody>tr>td:first-child{background:#1f4e8c;background-image:-webkit-linear-gradient(top,#1f4e8c,#3b7bc4);color:#fff}
-#orta>tbody>tr>td:first-child h2{color:#dbe8f7;border-color:#6f9bd0}
-h2{border-bottom:0;margin-bottom:4px}
+#kHava{background:-webkit-linear-gradient(top,#1f4e8c,#3b7bc4);color:#fff}#kHava h2{color:#dbe8f7}
+#derece{font-size:64px}#durum{font-size:22px}
+.satir{font-size:21px;line-height:1.45}.satir b{float:right}
+#takvim td,#takvim th{text-align:center;font-size:19px;padding:2px 0}#takvim th{color:#8fa6a0}
 .bugun{background:#ff453a;color:#fff;border-radius:50%}
-#gunler{margin-top:8px;padding:4px 0}
-#moto{margin-top:8px}
-#mac{margin-top:8px;border-top:0;padding-bottom:6px}
-#mac img{width:36px;height:36px;margin:0 8px;vertical-align:middle}
-#mac small img{width:22px;height:22px;margin:0 4px}
-@media (orientation: portrait){
-#ekran{padding-top:20px}
-#saat{font-size:236px}
-#orta{display:block;width:auto;margin:16px 0 0}
-#orta>tbody>tr{-webkit-justify-content:space-between;justify-content:space-between}
-#orta>tbody>tr>td{width:486px}
-#orta>tbody>tr>td:nth-child(2){width:100%;margin-top:14px}
-#gunler,#moto,#mac{margin-top:14px}
-#gunler{padding:10px 0}
-}
-#gserit,#tdMac{display:none}
-@media (orientation: portrait){
-#ekran{padding-top:8px}
-#saat{font-size:200px}
-#tarih{font-size:34px}
-#orta{margin-top:12px}
-#derece{font-size:86px}
-.satir,#piyasa .satir{font-size:26px;line-height:1.4}
-#piyasa .satir{padding:6px 0}
-#orta>tbody>tr>td:nth-child(1){-webkit-order:1;order:1}
-#orta>tbody>tr>td#piyasa{-webkit-order:2;order:2}
-#orta>tbody>tr>td#tdMac{display:block;-webkit-order:3;order:3;margin-top:12px;width:486px;text-align:center}
-#orta>tbody>tr>td:nth-child(2){-webkit-order:4;order:4;width:486px;margin-top:12px}
-#takvim td,#takvim th{font-size:24px;padding:4px 0}
-#tdMac #mac{border:0;padding:0}
-#tdMac .takim{font-size:23px}
-#tdMac #mac img{width:40px;height:40px;margin:0 4px}
-#tdMac #mac small img{width:24px;height:24px}
-#tdMac #lig{font-size:25px;line-height:44px}
-#alt{display:none}
-#haber,#gserit{margin-top:12px;background:#1c1c1e;border-radius:18px;overflow:hidden;white-space:nowrap;font-size:30px;line-height:54px}
-#gserit{display:block;text-align:left}
-#gakis{display:inline-block;position:relative;left:984px}
-#gakis b{color:#f2c66d;margin-right:10px}#gakis span{margin-right:48px}
-#gunler{margin-top:12px}#gunler td{font-size:18px}
-#moto{margin-top:12px}
-}
-@media (orientation: portrait){
-#saat{font-size:160px}
-#tarih{font-size:28px}
-#derece{font-size:70px}
-#piyasa .satir{padding:1px 0}
-#takvim td,#takvim th{font-size:22px;padding:1px 0}
-#orta,#orta>tbody>tr>td#tdMac,#orta>tbody>tr>td:nth-child(2){margin-top:8px}
-#haber,#gserit{margin-top:8px;line-height:44px;font-size:27px}
-#gunler{margin-top:8px;padding:4px 0}
-#moto{margin-top:8px;padding:8px 16px;font-size:26px}
-}
-#saat{font-weight:500}
-#trserit{display:none}
-@media (orientation: portrait){
-#ekran{padding-top:8px}
-#saat{font-size:180px;font-weight:500}
-#tarih{font-size:34px}
-.satir,#piyasa .satir{font-size:27px}
-#takvim td,#takvim th{font-size:24px;padding:3px 0}
-#haber,#gserit,#trserit{display:block;margin-top:8px;background:#1c1c1e;border-radius:18px;overflow:hidden;white-space:nowrap;text-align:left;font-size:36px;line-height:62px}
-#trakis{display:inline-block;position:relative;left:984px}
-#trakis b{color:#f2c66d;margin-right:10px}#trakis span{margin-right:48px}
+#mac{text-align:center;font-size:18px}#mac td{padding:0}#mac .takim{font-size:21px}
+#mac img{width:30px;height:30px;margin:0 4px;vertical-align:middle}#mac small img{width:20px;height:20px}#skor{font-size:34px;color:#f2c66d}
+#lig{overflow:hidden;white-space:nowrap;font-size:21px;line-height:32px;border-top:1px solid #333}
+#ligakis,#akis{display:inline-block;position:relative;left:600px}
+#ligakis b,#akis b{color:#f2c66d;margin-right:10px}#ligakis span{margin-right:28px}#akis span{margin-right:50px}
+#haber{overflow:hidden;white-space:nowrap}
+.bas{color:#f2c66d;font-size:21px;font-weight:600}
+.madde{font-size:20px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yatay .madde{float:left;width:50%}
 #gunler,#gunler tbody,#gunler tr{display:block}
-#gunler td{display:inline-block;width:20%;box-sizing:border-box;font-size:30px;line-height:36px;padding:4px 0}
-#gunler small{font-size:22px}
-#gunler .e{font-size:1em}
-}
+#gunler td{display:inline-block;width:20%;text-align:center;vertical-align:top;font-size:25px;line-height:30px;white-space:nowrap}
+.yatay #gunler td{width:10%;font-size:18px;line-height:22px}
+.gece{opacity:.4}
 </style>
 </head>
 <body>
 <div id="ekran">
-<div id="ust"><div id="saat">--:--:--</div><div id="tarih"></div></div>
-<table id="orta"><tr>
-<td>
-<h2>Bursa Nilüfer</h2>
-<span id="derece">--°</span> <span id="durum">Yükleniyor</span>
-<div id="detay" class="satir"></div>
-</td>
-<td><h2 id="ay"></h2><table id="takvim"></table></td>
-<td id="tdMac"></td>
-<td id="piyasa">
-<h2>Piyasalar</h2>
-<div id="btc" class="satir">Bitcoin yükleniyor</div>
-<div id="altin" class="satir">Altın yükleniyor</div>
-<div id="doviz" class="satir">Dolar yükleniyor</div>
-<div id="brent" class="satir">Brent yükleniyor</div>
-<div id="bist" class="satir">BIST 100 yükleniyor</div>
-<small id="bilgi"></small>
-</td>
-</tr></table>
-<div id="haber"><div id="akis">Haberler yükleniyor</div></div>
-<div id="gserit"><div id="gakis">X gündemi yükleniyor</div></div>
-<div id="trserit"><div id="trakis">Google Trends yükleniyor</div></div>
-<table id="gunler"></table>
-<div id="moto"><span class=e>🏍</span> Motosiklet durumu hesaplanıyor</div>
-<table id="alt"><tr><td id="tdAlt" style="width:62%"><div id="mac">Fenerbahçe maçı yükleniyor</div><div id="lig"><div id="ligakis">Puan durumu yükleniyor</div></div></td><td><div id="gundem">Gündem yükleniyor</div></td></tr></table>
+<div class="k" id="kSaat"><div class="ic"><div id="saat">--:--:--</div><div id="tarih"></div></div></div>
+<div class="k" id="kMot"><div class="ic"><div id="motivasyon">Günün yazısı hazırlanıyor</div></div></div>
+<div class="k" id="kMoto"><div class="ic"><div id="moto">Motosiklet durumu hesaplanıyor</div></div></div>
+<div class="k" id="kHava"><div class="ic"><h2>Bursa Nilüfer</h2><span id="derece">--°</span> <span id="durum">Yükleniyor</span><div id="detay" class="satir"></div></div></div>
+<div class="k" id="kPiyasa"><div class="ic"><h2>Piyasalar</h2><div id="btc" class="satir">Bitcoin</div><div id="altin" class="satir">Altın</div><div id="doviz" class="satir">Dolar</div><div id="brent" class="satir">Brent</div><div id="bist" class="satir">BIST 100</div><small id="bilgi"></small></div></div>
+<div class="k" id="kMac"><div class="ic"><div id="mac">Maç yükleniyor</div><div id="lig"><div id="ligakis">Puan durumu yükleniyor</div></div></div></div>
+<div class="k" id="kTakvim"><div class="ic"><h2 id="ay"></h2><table id="takvim"></table></div></div>
+<div class="k" id="kX"><div class="ic"><div id="gundem">X gündemi yükleniyor</div></div></div>
+<div class="k" id="kTr"><div class="ic"><div id="trend">Google Trends yükleniyor</div></div></div>
+<div class="k" id="kHaber"><div id="haber"><div id="akis">Haberler yükleniyor</div></div></div>
+<div class="k" id="kGun"><div class="ic"><table id="gunler"></table></div></div>
 </div>
 <script>
 var ENLEM = 40.21, BOYLAM = 28.98; // Bursa Nilüfer
@@ -583,7 +441,7 @@ function trendAl(){
 }
 trendAl(); setInterval(trendAl, 60000);
 // veriler geldikçe yükseklik değişir
-sigdir(); setInterval(sigdir, 5000);
+sigdir(); setInterval(sigdir, 20000);
 saatAyarla(); setInterval(saatAyarla, 3600000);
 haber(); borsaAl(); gundem();
 setInterval(gundem, 60000);
@@ -595,6 +453,94 @@ setInterval(saatYaz, 250);
 setInterval(bayatMi, 60000);
 setInterval(hava, 15 * 60000);
 setInterval(piyasa, 5000);
+
+// ---- yeni düzen (aynı adlı eski işlevlerin yerine geçer) ----
+function kaydir(){
+  haberX = yurut("akis", haberX, 3);
+  ligX = yurut("ligakis", ligX, 2);
+}
+function yerlestir(){ sigdir(); }
+function sigdir(){
+  var W = window.innerWidth, H = window.innerHeight, B = 6, dik = H > W;
+  el("ekran").setAttribute("data-yon", dik ? "dik" : "yatay");
+  document.body.className = dik ? "" : "yatay";
+  // [kutu, sol, üst, genişlik, yükseklik] (yüzde)
+  var P = dik ? [["kSaat",0,0,100,14],["kMot",0,14,100,11],["kMoto",0,25,100,4],
+    ["kHava",0,29,50,16],["kPiyasa",50,29,50,16],["kMac",0,45,50,17],["kTakvim",50,45,50,17],
+    ["kX",0,62,50,21],["kTr",50,62,50,21],["kHaber",0,83,100,5],["kGun",0,88,100,12]]
+  : [["kSaat",0,0,45,25],["kMot",45,0,55,18],["kMoto",45,18,55,7],
+    ["kHava",0,25,25,32],["kPiyasa",25,25,25,32],["kMac",50,25,25,32],["kTakvim",75,25,25,32],
+    ["kX",0,57,50,23],["kTr",50,57,50,23],["kHaber",0,80,100,7],["kGun",0,87,100,13]];
+  for (var i = 0; i < P.length; i++) {
+    var p = P[i], k = el(p[0]), w = Math.floor(W * p[3] / 100) - B, h = Math.floor(H * p[4] / 100) - B;
+    k.style.left = (Math.floor(W * p[1] / 100) + B / 2) + "px";
+    k.style.top = (Math.floor(H * p[2] / 100) + B / 2) + "px";
+    k.style.width = w + "px";
+    k.style.height = h + "px";
+    if (p[0] === "kHaber") {
+      el("haber").style.fontSize = Math.floor(h * 0.55) + "px";
+      el("haber").style.lineHeight = h + "px";
+    } else doldur(k.firstChild, w, h);
+  }
+}
+// içeriği kutuya sığacak en büyük boyuta getir
+function doldur(ic, w, h){
+  var o = 2.2, y;
+  ic.style.marginTop = "0";
+  while (true) {
+    ic.style.width = Math.floor(w / o) + "px";
+    y = ic.offsetHeight;
+    if ((y * o <= h && ic.scrollWidth <= ic.offsetWidth + 1) || o <= 0.5) break;
+    o -= 0.05;
+  }
+  ic.style.webkitTransform = ic.style.transform = "scale(" + o + ")";
+  ic.style.marginTop = Math.max(0, Math.floor((h - y * o) / 2)) + "px";
+}
+function tablo(baslik, l){
+  var h = '<div class="bas">' + temiz(baslik) + "</div>";
+  for (var i = 0; i < l.length && i < 10; i++) h += '<div class="madde">' + (i + 1) + ". " + temiz(l[i]) + "</div>";
+  return h + '<div style="clear:both"></div>';
+}
+function gundem(){
+  getir("veri:gundem", function(v){ el("gundem").innerHTML = tablo(v.kaynak, v.liste); gundemVar = true; sigdir(); },
+    function(){ if (!gundemVar) el("gundem").innerHTML = "Gündem alınamadı"; });
+}
+function trendAl(){
+  getir("veri:trend", function(v){ el("trend").innerHTML = tablo("Google Trends", v); trendVar = true; sigdir(); },
+    function(){ if (!trendVar) el("trend").innerHTML = "Google Trends alınamadı"; });
+}
+// ---- günün yazısı: her sabah 9'da bir kez ----
+var SOZLER = ["Küçük bir adım, hiç atılmayan büyük adımdan iyidir.","Bugün kendine iyi davran, gerisi gelir.","Acele etme ama durma.","Güne gülümseyerek başlamak yolun yarısıdır.","Dün geçti, bugün senin.","Sabır ve emek er geç karşılığını verir.","Zor görünen iş, başlayınca küçülür.","Sevdiklerine zaman ayırmayı unutma."];
+var yaziHafiza = null;
+function gunKodla(d){ return d.getFullYear() + "-" + iki(d.getMonth() + 1) + "-" + iki(d.getDate()); }
+function yaziYaz(t){ el("motivasyon").innerHTML = t; sigdir(); }
+function motivasyon(){
+  var simdi = trSaat(gercek()), anahtar = gunKodla(trSaat(gercek() - 9 * 3600000)), kayit = yaziHafiza;
+  try { kayit = JSON.parse(localStorage.getItem("gununYazisi")) || kayit; } catch (e) {}
+  if (kayit && kayit.gun === anahtar) { if (el("motivasyon").innerHTML !== kayit.yazi) yaziYaz(kayit.yazi); return; }
+  al("https://api.open-meteo.com/v1/forecast?latitude=" + ENLEM + "&longitude=" + BOYLAM +
+    "&hourly=temperature_2m,weather_code,precipitation_probability&timezone=auto&forecast_days=1", function(v){
+    var s = v.hourly, gun = s.time[0].slice(0, 10), yagis = 0;
+    function dilim(a, b){
+      var kod = 0, top = 0, i;
+      for (i = a; i < b; i++) {
+        kod = Math.max(kod, s.weather_code[i]); top += s.temperature_2m[i];
+        yagis = Math.max(yagis, s.precipitation_probability[i]);
+      }
+      return havaAdi(kod).toLocaleLowerCase("tr-TR") + ", ortalama " + Math.round(top / (b - a)) + " derece";
+    }
+    var sabah = dilim(7, 12), oglen = dilim(12, 17), aksam = dilim(17, 23);
+    var yazi = "Günaydın! Bugün Nilüfer’de sabah hava " + sabah + ". Öğlen " + oglen + ", akşam ise " + aksam + ". " +
+      (yagis >= 50 ? "Şemsiyeni yanına al. " : "") + SOZLER[Math.floor(gercek() / 86400000) % SOZLER.length];
+    if (simdi.getHours() >= 9 && gun === anahtar) {
+      yaziHafiza = { gun: anahtar, yazi: yazi };
+      try { localStorage.setItem("gununYazisi", JSON.stringify(yaziHafiza)); } catch (e) {}
+    }
+    yaziYaz(yazi);
+  }, "motivasyon");
+}
+setTimeout(motivasyon, 2000); setInterval(motivasyon, 5 * 60000);
+setTimeout(sigdir, 3000); setTimeout(sigdir, 10000);
 </script>
 </body>
 </html>
