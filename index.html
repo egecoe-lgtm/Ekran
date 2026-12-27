@@ -96,6 +96,9 @@ small{font-size:14px;color:#7d8a87}
 @-webkit-keyframes yan{from{opacity:.25}to{opacity:1}}@keyframes yan{from{opacity:.25}to{opacity:1}}
 @-webkit-keyframes yag{from{-webkit-transform:translate3d(0,0,0)}to{-webkit-transform:translate3d(30px,1420px,0)}}
 @keyframes yag{from{transform:translate3d(0,0,0)}to{transform:translate3d(30px,1420px,0)}}
+#depakis b,#soz b{display:inline-block;font-size:28px !important;line-height:36px;vertical-align:middle;background:#f2c66d;color:#1c1c1e;border-radius:9px;padding:0 10px;margin-right:12px;font-weight:700}
+.yatay #depakis b,.yatay #soz b{font-size:19px !important;line-height:24px}
+#kDep.alarm #depakis b{background:#fff;color:#c0180c}
 .gece{opacity:.4}
 </style>
 </head>
@@ -935,12 +938,12 @@ function buyut(id){
 }
 setInterval(function(){ buyut("depakis"); buyut("soz"); }, 2000);
 // ---- radyo: her kanalın birkaç adresi sırayla denenir ----
-var SOMA = "https://ice1.somafm.com/";
+var SOMA = "http://ice1.somafm.com/";
 var KANALLAR = [
   ["NTV Radyo", ["http://ntvrdfms.radyotvonline.com/smil/smil:ntvradyo.smil/playlist.m3u8"]],
   ["Sözcü Radyo", []], ["CNN Türk Radyo", []], ["Habertürk Radyo", []],
-  ["TRT Haber", ["https://nmicenotrt.mediatriple.net/trt_haber.aac", "https://tv-trthaber.medya.trt.com.tr/master.m3u8"]],
-  ["TRT Türkü", ["https://radio-trtturku.medya.trt.com.tr/master.m3u8", "https://nmicenotrt.mediatriple.net/trt_turku.aac",
+  ["TRT Haber", ["http://nmicenotrt.mediatriple.net/trt_haber.aac", "https://nmicenotrt.mediatriple.net/trt_haber.aac", "https://tv-trthaber.medya.trt.com.tr/master.m3u8"]],
+  ["TRT Türkü", ["http://nmicenotrt.mediatriple.net/trt_turku.aac", "https://radio-trtturku.medya.trt.com.tr/master.m3u8", "https://nmicenotrt.mediatriple.net/trt_turku.aac",
     "https://ssl4.radyotvonline.com/radyohome/trtturku.stream_aac/playlist.m3u8"]],
   ["Modern Jazz", [SOMA + "sonicuniverse-128-mp3"]],
   ["Hip Hop", []]
@@ -957,7 +960,7 @@ function radyoHazirla(){
 function adayCal(){
   clearTimeout(radyoSure);
   var k = KANALLAR[radyoSira];
-  if (adaySira >= adaylar.length) { radyoDurum(k[0] + " açılamadı"); return; }
+  if (adaySira >= adaylar.length) { radyoDurum(k[0] + (adaylar.length ? " açılamadı (kod " + (ses.error ? ses.error.code : 0) + ")" : ": adres yok")); return; }
   radyoDurum(k[0] + " bağlanıyor…");
   ses.src = adaylar[adaySira];
   ses.load();
