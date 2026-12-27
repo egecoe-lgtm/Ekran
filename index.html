@@ -72,6 +72,18 @@ small{font-size:14px;color:#7d8a87}
 #gunler td,.yatay #gunler td{font-size:1em;line-height:1.25}
 #gunler small{font-size:.9em}
 .gi{font-size:0;line-height:0;margin-right:2px}.gi svg{width:60px;height:60px}
+#play.caliyor i{left:24px;top:17px;width:0;height:0;border-style:solid;border-width:15px 0 15px 24px;border-color:transparent transparent transparent #000;background:none}
+#play{-webkit-user-select:none;-webkit-touch-callout:none}#play.caliyor{background:#5fbf77}
+#radyoAd{max-width:24%;white-space:normal;font-size:17px}
+#depakis,#soz{font-size:24px !important}.yatay #depakis,.yatay #soz{font-size:18px !important}
+#play{width:46px;height:46px;border-radius:23px}
+#play i,#play.caliyor i{left:17px;top:12px;border-width:11px 0 11px 17px}
+.madde.yeni{color:#f2c66d;-webkit-animation:gel .7s ease-in-out 8 alternate;animation:gel .7s ease-in-out 8 alternate}
+@-webkit-keyframes gel{from{-webkit-transform:translate(0,0)}to{-webkit-transform:translate(18px,0)}}
+@keyframes gel{from{transform:translate(0,0)}to{transform:translate(18px,0)}}
+#mac table.m{table-layout:fixed;width:100%}#mac .m td{padding:1px 0;white-space:nowrap;overflow:hidden;vertical-align:middle;text-align:center}
+#mac .m td.l{width:34px}#mac .m img{width:24px;height:24px;margin:0}#mac .ust td{font-size:19px}#mac .ust img{width:32px;height:32px}
+#ligakis{display:block;left:0 !important;text-align:center;overflow:hidden;text-overflow:ellipsis}
 .gece{opacity:.4}
 </style>
 </head>
@@ -83,7 +95,7 @@ small{font-size:14px;color:#7d8a87}
 <div class="k" id="kSoz"><div id="soz" class="yazi">Günün sözü</div><div class="imza">by Barlas Kalelioğlu</div></div>
 <div class="k" id="kMoto"><div class="ic"><div id="moto">Motosiklet durumu hesaplanıyor</div></div></div>
 <div class="k" id="kHava"><div class="ic"><h2>Bursa Nilüfer</h2><span id="derece">--°</span> <span id="durum">Yükleniyor</span><div id="detay" class="satir"></div></div></div>
-<div class="k" id="kPiyasa"><div class="ic"><h2>Piyasalar</h2><div id="btc" class="satir">Bitcoin</div><div id="altin" class="satir">Altın</div><div id="doviz" class="satir">Dolar</div><div id="brent" class="satir">Brent</div><div id="bist" class="satir">BIST 100</div><small id="bilgi"></small></div></div>
+<div class="k" id="kPiyasa"><div class="ic"><h2>Piyasalar</h2><div id="btc" class="satir">Bitcoin</div><div id="altin" class="satir">Altın</div><div id="ata" class="satir">Ata lira</div><div id="doviz" class="satir">Dolar</div><div id="brent" class="satir">Brent</div><div id="bist" class="satir">BIST 100</div><small id="bilgi"></small></div></div>
 <div class="k" id="kMac"><div class="ic"><div id="mac">Maç yükleniyor</div><div id="lig"><div id="ligakis">Sonuçlar yükleniyor</div></div></div></div>
 <div class="k" id="kTakvim"><div class="ic"><h2 id="ay"></h2><table id="takvim"></table></div></div>
 <div class="k" id="kX"><div class="ic"><div id="gundem">X gündemi yükleniyor</div></div></div>
@@ -482,7 +494,7 @@ sigdir(); setInterval(sigdir, 20000);
 saatAyarla(); setInterval(saatAyarla, 3600000);
 haber(); borsaAl(); gundem();
 setInterval(gundem, 60000);
-setInterval(haber, 60000);
+setInterval(haber, 30000);
 setInterval(borsaAl, 60000);
 saatYaz(); hava(); piyasa(); yedek(); mac();
 setInterval(macKontrol, 15000);
@@ -561,6 +573,14 @@ function sigdir(){
       yay(p[0], k.firstChild, w, h);
     } else if (p[0] === "kGun") {
       gunYay(k.firstChild, w, h);
+    } else if (p[0] === "kMot") {
+      var ic = k.firstChild;
+      ic.style.webkitTransform = ic.style.transform = "none";
+      ic.style.marginTop = "0"; ic.style.padding = "0 10px"; ic.style.width = w + "px";
+      var m = el("motivasyon"), f = 36;
+      m.style.lineHeight = "1.12"; m.style.fontSize = f + "px";
+      while (f > 14 && m.offsetHeight > h) m.style.fontSize = (--f) + "px";
+      ic.style.marginTop = Math.max(0, Math.floor((h - m.offsetHeight) / 2)) + "px";
     } else doldur(k.firstChild, w, h);
   }
 }
@@ -594,28 +614,23 @@ function trendAl(){
 var SOZLER = ["Küçük bir adım, hiç atılmayan büyük adımdan iyidir.","Bugün kendine iyi davran, gerisi gelir.","Acele etme ama durma.","Güne gülümseyerek başlamak yolun yarısıdır.","Dün geçti, bugün senin.","Sabır ve emek er geç karşılığını verir.","Zor görünen iş, başlayınca küçülür.","Sevdiklerine zaman ayırmayı unutma."];
 var yaziHafiza = null;
 function gunKodla(d){ return d.getFullYear() + "-" + iki(d.getMonth() + 1) + "-" + iki(d.getDate()); }
-function yaziYaz(t){ el("motivasyon").innerHTML = t; sigdir(); }
+function yaziYaz(t){ if (trSaat(gercek()).getHours() >= 11) t = t.replace("Günaydın!", "Merhaba!"); el("motivasyon").innerHTML = t; sigdir(); }
 function motivasyon(){
   var simdi = trSaat(gercek()), anahtar = gunKodla(trSaat(gercek() - 9 * 3600000)), kayit = yaziHafiza;
-  try { kayit = JSON.parse(localStorage.getItem("gununYazisi")) || kayit; } catch (e) {}
+  try { kayit = JSON.parse(localStorage.getItem("gununYazisi2")) || kayit; } catch (e) {}
   if (kayit && kayit.gun === anahtar) { if (el("motivasyon").innerHTML !== kayit.yazi) yaziYaz(kayit.yazi); return; }
   al("https://api.open-meteo.com/v1/forecast?latitude=" + ENLEM + "&longitude=" + BOYLAM +
     "&hourly=temperature_2m,weather_code,precipitation_probability&timezone=auto&forecast_days=1", function(v){
     var s = v.hourly, gun = s.time[0].slice(0, 10), yagis = 0;
-    function dilim(a, b){
-      var kod = 0, top = 0, i;
-      for (i = a; i < b; i++) {
-        kod = Math.max(kod, s.weather_code[i]); top += s.temperature_2m[i];
-        yagis = Math.max(yagis, s.precipitation_probability[i]);
-      }
-      return havaAdi(kod).toLocaleLowerCase("tr-TR") + ", ortalama " + Math.round(top / (b - a)) + " derece";
+    function an(i){
+      yagis = Math.max(yagis, s.precipitation_probability[i]);
+      return havaAdi(s.weather_code[i]).toLocaleLowerCase("tr-TR") + " " + Math.round(s.temperature_2m[i]) + "°";
     }
-    var sabah = dilim(7, 12), oglen = dilim(12, 17), aksam = dilim(17, 23);
-    var yazi = "Günaydın! Bugün Nilüfer’de sabah hava " + sabah + ". Öğlen " + oglen + ", akşam ise " + aksam + ". " +
-      (yagis >= 50 ? "Şemsiyeni yanına al. " : "") + SOZLER[Math.floor(gercek() / 86400000) % SOZLER.length];
+    var yazi = "Günaydın! Nilüfer’de sabah " + an(9) + ", öğlen " + an(13) + ", akşam " + an(20) + ". " +
+      (yagis >= 50 ? "Şemsiyeni al. " : "") + SOZLER[Math.floor(gercek() / 86400000) % SOZLER.length];
     if (simdi.getHours() >= 9 && gun === anahtar) {
       yaziHafiza = { gun: anahtar, yazi: yazi };
-      try { localStorage.setItem("gununYazisi", JSON.stringify(yaziHafiza)); } catch (e) {}
+      try { localStorage.setItem("gununYazisi2", JSON.stringify(yaziHafiza)); } catch (e) {}
     }
     yaziYaz(yazi);
   }, "motivasyon");
@@ -625,7 +640,7 @@ setTimeout(sigdir, 3000); setTimeout(sigdir, 10000);
 
 // ---- radyo: açılmazsa sıradaki yedeğe geçer ----
 var radyoListe = [], ses = null, radyoSira = 0, calmali = false, radyoSure = 0, deneme = 0;
-try { radyoListe = JSON.parse(localStorage.getItem("radyolar")) || []; } catch (e) {}
+try { radyoListe = JSON.parse(localStorage.getItem("kanallar")) || []; } catch (e) {}
 function radyoAl(){
   getir("veri:radyo", function(v){
     radyoListe = v;
@@ -666,12 +681,15 @@ function radyoTus(){
   radyoCal();
 }
 el("play").addEventListener("click", radyoTus);
+// basılı tutunca kapat
+el("play").addEventListener("touchstart", function(){ uzunBasildi = false; uzunSure = setTimeout(function(){ uzunBasildi = true; radyoSira = -1; radyoDur("Radyo kapalı"); }, 800); });
+el("play").addEventListener("touchend", function(){ clearTimeout(uzunSure); });
 radyoAl(); setInterval(radyoAl, 6 * 3600000);
 
 // ---- günün sözü ve tarihte bugün ----
 // yazıyı ölçeklemeden, satırları kutuya eşit yayarak yerleştir
 function yay(ad, ic, w, h){
-  var satir = { kHava: 6.4, kPiyasa: 7.1, kMoto: 1 }[ad] || (document.body.className ? 6.2 : 11.1);
+  var satir = { kHava: 6.4, kPiyasa: 8.1, kMoto: 1 }[ad] || (document.body.className ? 6.2 : 11.1);
   var bos = ad === "kMoto" ? 0 : 12, r = Math.floor((h - bos) / satir);
   var f = Math.floor(r * (ad === "kMoto" ? 0.6 : 0.84));
   ic.className = "ic duz";
@@ -747,6 +765,120 @@ function olayAl(){
 }
 setTimeout(sozYaz, 1500); setInterval(sozYaz, 60000);
 setTimeout(olayAl, 2500); setInterval(olayAl, 10 * 60000);
+
+// ---- her basışta sıradaki kanal (eski radyo işlevlerinin yerine) ----
+var uzunSure = 0, uzunBasildi = false, kanalSira = -1;
+function radyoAl(){
+  getir("veri:radyo", function(v){
+    radyoListe = v;
+    try { localStorage.setItem("kanallar", JSON.stringify(v)); } catch (e) {}
+  }, function(){
+    try { radyoListe = JSON.parse(localStorage.getItem("kanallar")) || []; } catch (e) {}
+    if (!radyoListe.length) setTimeout(radyoAl, 60000);
+  });
+}
+function radyoCal(){
+  clearTimeout(radyoSure);
+  var r = radyoListe[radyoSira];
+  if (!r[1]) { ses.pause(); radyoDurum(temiz(r[0]) + ": yayın bulunamadı"); return; }
+  radyoDurum(temiz(r[0]) + " bağlanıyor…");
+  ses.src = r[1];
+  var p = ses.play();
+  if (p && p["catch"]) p["catch"](function(){});
+  radyoSure = setTimeout(siradaki, 15000);
+}
+function siradaki(){
+  if (calmali && radyoSira >= 0) radyoDurum(temiz(radyoListe[radyoSira][0]) + " açılamadı");
+}
+function radyoTus(){
+  if (uzunBasildi) { uzunBasildi = false; return; }
+  if (!radyoListe.length) { radyoDurum("Liste yükleniyor"); radyoAl(); return; }
+  if (!ses) {
+    ses = new Audio();
+    ses.addEventListener("playing", function(){ clearTimeout(radyoSure); radyoDurum(temiz(radyoListe[radyoSira][0])); });
+    ses.addEventListener("error", function(){ clearTimeout(radyoSure); siradaki(); });
+  }
+  radyoSira = calmali ? radyoSira + 1 : 0;
+  if (radyoSira >= radyoListe.length) { radyoDur("Radyo kapalı"); return; }
+  calmali = true;
+  el("play").className = "caliyor";
+  radyoCal();
+}
+
+// ---- son istekler (aynı adlı eski işlevlerin yerine) ----
+function kaydir(){
+  haberX = yurut("akis", haberX, 6);
+}
+var oncekiler = {};
+function tablo(baslik, l){
+  var eski = oncekiler[baslik], h = '<div class="bas">' + temiz(baslik) + "</div>";
+  for (var i = 0; i < l.length && i < 10; i++)
+    h += '<div class="madde' + (eski && eski[i] !== l[i] ? " yeni" : "") + '">' + (i + 1) + ". " + temiz(l[i]) + "</div>";
+  oncekiler[baslik] = l.slice(0);
+  return h + '<div style="clear:both"></div>';
+}
+function borsaAl(){
+  getir("veri:borsa", function(v){
+    if (v.brent) el("brent").innerHTML = satir("Brent ($)", v.brent);
+    if (v.bist) el("bist").innerHTML = satir("BIST 100", v.bist);
+    el("ata").innerHTML = v.ata ? satir("Ata lira (TL)", v.ata) : "Ata lira alınamadı";
+  }, function(){});
+}
+// maç kutusu: üstte sıradaki maç, altında üç maç
+function takimId(ad){ return /^Fenerbah/.test(ad) ? "436" : ""; }
+function satirMac(ev, evId, orta, dep, depId, sinif){
+  return '<table class="m ' + sinif + '"><tr><td class="l">' + amblem(ev, evId) + "</td><td>" + temiz(ev) + " " + orta + " " + temiz(dep) +
+    '</td><td class="l">' + amblem(dep, depId) + "</td></tr></table>";
+}
+function sonrakiler(sonra){
+  var h = "", n = 0, i, m, t;
+  for (i = 0; i < YEDEK.length && n < 3; i++) {
+    m = YEDEK[i];
+    t = Date.UTC(m[0], m[1] - 1, m[2], m[3] - 3, m[4]);
+    if (t <= sonra + 86400000) continue;
+    t = trSaat(t);
+    h += satirMac(m[5], takimId(m[5]), "-", m[6], takimId(m[6]), "") +
+      "<small>" + t.getDate() + " " + AYLAR[t.getMonth()] + " " + iki(t.getHours()) + ":" + iki(t.getMinutes()) + "</small>";
+    n++;
+  }
+  return h;
+}
+function yedek(){
+  var i, m, t, simdi = gercek();
+  for (i = 0; i < YEDEK.length; i++) {
+    m = YEDEK[i];
+    t = Date.UTC(m[0], m[1] - 1, m[2], m[3] - 3, m[4]);
+    if (t + 2 * 3600000 > simdi) {
+      var d = trSaat(t);
+      el("mac").innerHTML = satirMac(m[5], takimId(m[5]), "-", m[6], takimId(m[6]), "ust") +
+        "<small>" + d.getDate() + " " + AYLAR[d.getMonth()] + " " + iki(d.getHours()) + ":" + iki(d.getMinutes()) +
+        (t < simdi ? " · canlı skor alınamıyor" : "") + "</small>" + sonrakiler(t);
+      return;
+    }
+  }
+  el("mac").innerHTML = "Maç bilgisi alınamadı";
+}
+function macCiz(e){
+  var t = takimlar(e), tip = (e.competitions[0].status || e.status).type;
+  var durum = e.competitions[0].status || e.status, canli = tip.state === "in";
+  macBitti = tip.state === "post";
+  el("mac").innerHTML = satirMac(t[0].team.displayName, t[0].team.id,
+      tip.state === "pre" ? "-" : skorOku(t[0]) + "-" + skorOku(t[1]), t[1].team.displayName, t[1].team.id, "ust") +
+    "<small>" + (canli ? "🔴 CANLI " + durum.displayClock : macBitti ? "Maç bitti" : zamanYaz(e)) + "</small>" +
+    sonrakiler(tarihCoz(e.date).getTime());
+}
+// skorlar kaymaz, 3 saniyede bir değişir
+var skorListe = [], skorSira = 0;
+function ligAl(){
+  getir("veri:lig", function(v){
+    skorListe = (v.bursa ? [v.bursa] : ["Bursaspor sonucu alınamadı"]).concat(v.skor || []);
+    ligVar = true;
+  }, function(){ if (!ligVar) el("ligakis").innerHTML = "Skorlar alınamadı"; });
+}
+setInterval(function(){
+  if (skorListe.length) el("ligakis").innerHTML = temiz(skorListe[skorSira++ % skorListe.length]);
+}, 3000);
+setTimeout(yedek, 100);
 </script>
 </body>
 </html>
