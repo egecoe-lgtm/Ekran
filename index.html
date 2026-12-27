@@ -148,6 +148,22 @@ h2{border-bottom:0;margin-bottom:4px}
 #gunler{margin-top:8px;padding:4px 0}
 #moto{margin-top:8px;padding:8px 16px;font-size:26px}
 }
+#saat{font-weight:500}
+#trserit{display:none}
+@media (orientation: portrait){
+#ekran{padding-top:8px}
+#saat{font-size:180px;font-weight:500}
+#tarih{font-size:34px}
+.satir,#piyasa .satir{font-size:27px}
+#takvim td,#takvim th{font-size:24px;padding:3px 0}
+#haber,#gserit,#trserit{display:block;margin-top:8px;background:#1c1c1e;border-radius:18px;overflow:hidden;white-space:nowrap;text-align:left;font-size:36px;line-height:62px}
+#trakis{display:inline-block;position:relative;left:984px}
+#trakis b{color:#f2c66d;margin-right:10px}#trakis span{margin-right:48px}
+#gunler,#gunler tbody,#gunler tr{display:block}
+#gunler td{display:inline-block;width:20%;box-sizing:border-box;font-size:30px;line-height:36px;padding:4px 0}
+#gunler small{font-size:22px}
+#gunler .e{font-size:1em}
+}
 </style>
 </head>
 <body>
@@ -173,6 +189,7 @@ h2{border-bottom:0;margin-bottom:4px}
 </tr></table>
 <div id="haber"><div id="akis">Haberler yükleniyor</div></div>
 <div id="gserit"><div id="gakis">X gündemi yükleniyor</div></div>
+<div id="trserit"><div id="trakis">Google Trends yükleniyor</div></div>
 <table id="gunler"></table>
 <div id="moto"><span class=e>🏍</span> Motosiklet durumu hesaplanıyor</div>
 <table id="alt"><tr><td id="tdAlt" style="width:62%"><div id="mac">Fenerbahçe maçı yükleniyor</div><div id="lig"><div id="ligakis">Puan durumu yükleniyor</div></div></td><td><div id="gundem">Gündem yükleniyor</div></td></tr></table>
@@ -248,8 +265,25 @@ var dikMi = false;
 function yerlestir(){
   dikMi = window.innerHeight > window.innerWidth;
   var mac = el("mac"), lig = el("lig");
+  var ekran = el("ekran"), gunler = el("gunler"), moto = el("moto");
+  ekran.insertBefore(dikMi ? moto : gunler, dikMi ? gunler : moto);
   var hedef = el(dikMi ? "tdMac" : "tdAlt");
   if (mac.parentNode !== hedef) { hedef.appendChild(mac); hedef.appendChild(lig); }
+}
+// dik ekranda artan boşluğu kutular arasına paylaştır
+var BLOKLAR = ["orta", "haber", "gserit", "trserit", "moto", "gunler"];
+function sigdir(){
+  var ekran = el("ekran"), i;
+  ekran.style.webkitTransform = "";
+  for (i = 0; i < BLOKLAR.length; i++) el(BLOKLAR[i]).style.marginTop = "";
+  if (!dikMi) return;
+  var bos = window.innerHeight - ekran.offsetHeight - 6;
+  if (bos > 0) {
+    for (i = 0; i < BLOKLAR.length; i++) el(BLOKLAR[i]).style.marginTop = (8 + Math.floor(bos / BLOKLAR.length)) + "px";
+  } else if (bos < -6) {
+    ekran.style.webkitTransformOrigin = "50% 0";
+    ekran.style.webkitTransform = "scale(" + (window.innerHeight - 6) / ekran.offsetHeight + ")";
+  }
 }
 function al(url, tamam, hataId){
   getir(url, tamam, function(){ el(hataId).innerHTML = "Bağlanılamadı, tekrar denenecek"; });
@@ -467,7 +501,7 @@ function haberYerlestir(){
   yeniHaber = "";
   haberVar = true;
 }
-var haberX = 984, ligX = 600, gundemX = 984;
+var haberX = 984, ligX = 600, gundemX = 984, trendX = 984;
 function yurut(id, x, adim){
   var a = el(id);
   x -= adim;
@@ -479,7 +513,7 @@ function yurut(id, x, adim){
 function kaydir(){
   haberX = yurut("akis", haberX, 3);
   ligX = yurut("ligakis", ligX, 2);
-  if (dikMi) gundemX = yurut("gakis", gundemX, 3);
+  if (dikMi) { gundemX = yurut("gakis", gundemX, 3); trendX = yurut("trakis", trendX, 3); }
 }
 setInterval(kaydir, 40);
 function haber(){
@@ -538,6 +572,18 @@ function saatAyarla(){
 yerlestir();
 window.addEventListener("resize", yerlestir);
 window.addEventListener("orientationchange", function(){ setTimeout(yerlestir, 300); });
+var trendVar = false;
+function trendAl(){
+  getir("veri:trend", function(v){
+    var h = "<b>GOOGLE TRENDS</b>";
+    for (var i = 0; i < v.length; i++) h += "<span>" + (i + 1) + ". " + temiz(v[i]) + "</span>";
+    el("trakis").innerHTML = h;
+    trendVar = true;
+  }, function(){ if (!trendVar) el("trakis").innerHTML = "Google Trends alınamadı, tekrar denenecek"; });
+}
+trendAl(); setInterval(trendAl, 60000);
+// veriler geldikçe yükseklik değişir
+sigdir(); setInterval(sigdir, 5000);
 saatAyarla(); setInterval(saatAyarla, 3600000);
 haber(); borsaAl(); gundem();
 setInterval(gundem, 60000);
