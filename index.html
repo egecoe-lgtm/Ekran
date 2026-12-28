@@ -133,6 +133,31 @@ small{font-size:14px;color:#7d8a87}
 .bilgiler b{font-weight:700}
 #rakim{border-top:1px solid rgba(255,255,255,.22);white-space:nowrap}
 #derece{font-weight:600}
+/* modern hava kartı */
+#kHava .ic{position:relative;z-index:2;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+#kHava h2{font-weight:600;color:#fff}
+#derece{font-weight:200 !important}
+.bilgiler{border-collapse:separate !important;border-spacing:0 3px;width:100%}
+.bilgiler td{border:0 !important;background:rgba(0,0,0,.22);padding:0 8px !important;white-space:nowrap}
+.bilgiler td:first-child{border-radius:10px 0 0 10px}.bilgiler td:last-child{border-radius:0 10px 10px 0}
+#sahne{position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;z-index:1;pointer-events:none}
+#sahne i{position:absolute;display:block}
+.gunes{right:22px;top:14px;width:54px;height:54px;border-radius:27px;background:#ffd23f;box-shadow:0 0 30px 14px rgba(255,210,63,.55);-webkit-animation:nabiz 3s ease-in-out infinite alternate;animation:nabiz 3s ease-in-out infinite alternate}
+.ay{right:28px;top:16px;width:46px;height:46px;border-radius:23px;box-shadow:-12px 8px 0 0 #f4f1d0}
+.bulut{width:96px;height:32px;border-radius:16px;background:#fff;opacity:.85;-webkit-animation:suzul 9s ease-in-out infinite alternate;animation:suzul 9s ease-in-out infinite alternate}
+.bulut:before,.bulut:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.bulut:before{width:44px;height:44px;left:16px;top:-20px}.bulut:after{width:32px;height:32px;right:16px;top:-13px}
+.damla{top:40px;width:2px;height:14px;background:#bfe3ff;-webkit-animation:dus .9s linear infinite;animation:dus .9s linear infinite}
+.tane{top:40px;width:6px;height:6px;border-radius:3px;background:#fff;-webkit-animation:dus 3.5s linear infinite;animation:dus 3.5s linear infinite}
+.sis{left:-30px;right:-30px;height:8px;border-radius:4px;background:rgba(255,255,255,.35);-webkit-animation:suzul 6s ease-in-out infinite alternate;animation:suzul 6s ease-in-out infinite alternate}
+.simsek{left:0;top:0;right:0;bottom:0;background:#fff;opacity:0;-webkit-animation:cak 4s linear infinite;animation:cak 4s linear infinite}
+@-webkit-keyframes nabiz{to{-webkit-transform:scale(1.15)}}@keyframes nabiz{to{transform:scale(1.15)}}
+@-webkit-keyframes suzul{from{-webkit-transform:translate3d(-24px,0,0)}to{-webkit-transform:translate3d(24px,0,0)}}@keyframes suzul{from{transform:translate3d(-24px,0,0)}to{transform:translate3d(24px,0,0)}}
+@-webkit-keyframes dus{from{-webkit-transform:translate3d(0,0,0);opacity:.9}to{-webkit-transform:translate3d(-12px,150px,0);opacity:0}}@keyframes dus{from{transform:translate3d(0,0,0);opacity:.9}to{transform:translate3d(-12px,150px,0);opacity:0}}
+@-webkit-keyframes cak{0%,92%,96%{opacity:0}94%,98%{opacity:.7}100%{opacity:0}}@keyframes cak{0%,92%,96%{opacity:0}94%,98%{opacity:.7}100%{opacity:0}}
+#gunler{border-collapse:collapse}
+#kGun .ic::-webkit-scrollbar{display:none}
+#kGun .imza{font-size:14px;line-height:15px;right:8px;bottom:1px}
 </style>
 </head>
 <body>
@@ -143,7 +168,7 @@ small{font-size:14px;color:#7d8a87}
 <div class="k" id="kDep"><div id="deprem"><div id="depakis">Deprem verisi yükleniyor</div></div><div id="imza">by Kayhan Kalelioğlu</div></div>
 <div class="k" id="kSoz"><div id="soz" class="yazi">Günün sözü</div><div class="imza">by Barlas Kalelioğlu</div></div>
 <div class="k" id="kMoto"><div class="ic"><div id="moto">Motosiklet durumu hesaplanıyor</div></div></div>
-<div class="k" id="kHava"><div class="ic"><h2 id="yerAd">Bursa Nilüfer</h2><span id="derece">--°</span> <span id="durum">Yükleniyor</span><div id="detay" class="satir"></div><div id="rakim" class="satir">⛰ Rakım …</div></div></div>
+<div class="k" id="kHava"><div class="ic"><h2 id="yerAd">Bursa Nilüfer</h2><span id="derece">--°</span> <span id="durum">Yükleniyor</span><div id="detay" class="satir"></div></div></div>
 <div class="k" id="kPiyasa"><div class="ic"><h2>Piyasalar</h2><div id="btc" class="satir">Bitcoin</div><div id="altin" class="satir">Altın</div><div id="ata" class="satir">Ata lira</div><div id="doviz" class="satir">Dolar</div><div id="brent" class="satir">Brent</div><div id="bist" class="satir">BIST 100</div><small id="bilgi"></small></div></div>
 <div class="k" id="kMac"><div class="ic"><div id="mac">Maç yükleniyor</div><div id="lig"><div id="ligakis">Sonuçlar yükleniyor</div></div></div></div>
 <div class="k" id="kTakvim"><div class="ic"><h2 id="ay"></h2><table id="takvim"></table></div></div>
@@ -151,7 +176,7 @@ small{font-size:14px;color:#7d8a87}
 <div class="k" id="kTr"><div class="ic"><div id="trend">Google Trends yükleniyor</div></div></div>
 <div class="k" id="kHaber"><div id="haber"><div id="akis">Haberler yükleniyor</div></div></div>
 <div class="k" id="kOlay"><div id="olay" class="yazi">Tarihte bugün yükleniyor</div></div>
-<div class="k" id="kGun"><div class="ic"><table id="gunler"></table></div></div>
+<div class="k" id="kGun"><div class="ic"><table id="gunler"></table></div><div class="imza">by Oz</div></div>
 </div>
 <script>
 var ENLEM = 40.21, BOYLAM = 28.98; // Bursa Nilüfer
@@ -290,19 +315,20 @@ function simge(k){
 }
 function hava(){
   al("https://api.open-meteo.com/v1/forecast?latitude=" + ENLEM + "&longitude=" + BOYLAM +
-    "&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_gusts_10m" +
+    "&current=is_day,temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_gusts_10m" +
     "&hourly=precipitation_probability&forecast_hours=6" +
-    "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max&timezone=auto&forecast_days=5",
+    "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max&timezone=auto&forecast_days=10",
     function(v){
       var c = v.current, g = v.daily;
-      rakimHarita = v.elevation; rakimYaz();
+      rakimHarita = v.elevation; sahne(c.weather_code, c.is_day);
       havaZamani = new Date().getTime();
       el("derece").innerHTML = Math.round(c.temperature_2m) + "°";
       el("durum").innerHTML = simge(c.weather_code) + " " + havaAdi(c.weather_code);
       el("detay").innerHTML = '<table class="bilgiler">' +
-        "<tr><td>💧 Nem <b>%" + c.relative_humidity_2m + "</b></td><td>💨 <b>" + Math.round(c.wind_speed_10m) + " km/s</b></td></tr>" +
-        "<tr><td>🌅 <b>" + g.sunrise[0].slice(11) + "</b></td><td>🌇 <b>" + g.sunset[0].slice(11) + "</b></td></tr>" +
-        '<tr><td colspan="2">☔️ Yağış (6 saat) <b>%' + Math.max.apply(null, v.hourly.precipitation_probability) + "</b></td></tr></table>";
+        "<tr><td>💧 %" + c.relative_humidity_2m + " nem</td><td>💨 " + Math.round(c.wind_speed_10m) + " km/s</td></tr>" +
+        "<tr><td>☔️ %" + Math.max.apply(null, v.hourly.precipitation_probability) + " yağış</td><td id=\"rakim\"></td></tr>" +
+        "<tr><td>🌅 " + g.sunrise[0].slice(11) + "</td><td>🌇 " + g.sunset[0].slice(11) + "</td></tr></table>";
+      rakimYaz();
       var h = "<tr>";
       for (var i = 0; i < g.time.length; i++) {
         var p = g.time[i].split("-"), t = new Date(p[0], p[1] - 1, p[2]);
@@ -742,7 +768,7 @@ radyoAl(); setInterval(radyoAl, 6 * 3600000);
 // ---- günün sözü ve tarihte bugün ----
 // yazıyı ölçeklemeden, satırları kutuya eşit yayarak yerleştir
 function yay(ad, ic, w, h){
-  var satir = { kHava: 7.5, kPiyasa: 8.1, kMoto: 1 }[ad] || (document.body.className ? 6.2 : 11.1);
+  var satir = { kHava: 6.9, kPiyasa: 8.1, kMoto: 1 }[ad] || (document.body.className ? 6.2 : 11.1);
   var bos = ad === "kMoto" ? 0 : 12, r = Math.floor((h - bos) / satir);
   var f = Math.floor(r * (ad === "kMoto" ? 0.6 : 0.84));
   ic.className = "ic duz";
@@ -783,6 +809,8 @@ function gunYay(ic, w, h){
   var boy = Math.floor(Math.min(h - 8, w / 5 * 0.5));
   var yazi = Math.floor(Math.min((h - 8) / 3.4, w / 5 * 0.125));
   var t = el("gunler");
+  ic.style.overflowX = "auto"; ic.style.overflowY = "hidden"; ic.style.webkitOverflowScrolling = "touch";
+  t.style.width = (2 * w) + "px";
   t.style.fontSize = yazi + "px";
   var l = t.querySelectorAll ? t.querySelectorAll("svg") : [];
   for (var i = 0; i < l.length; i++) { l[i].style.width = boy + "px"; l[i].style.height = boy + "px"; }
@@ -1077,7 +1105,7 @@ KANALLAR = [
 var rakimHarita = null, rakimGps = null;
 function rakimYaz(){
   var t = rakimGps !== null ? Math.round(rakimGps) + " m (GPS)" : (rakimHarita !== null ? Math.round(rakimHarita) + " m (harita)" : "…");
-  el("rakim").innerHTML = "⛰ Rakım " + t;
+  if (el("rakim")) el("rakim").innerHTML = "⛰ " + t.replace(" (harita)", "").replace(" (GPS)", "");
 }
 function rakimOlc(){
   if (!window.navigator || !navigator.geolocation) return;
@@ -1175,6 +1203,29 @@ function rakimOlc(){
 }
 el("kHava").addEventListener("click", rakimOlc);
 setTimeout(rakimOlc, 4000);
+
+// ---- hava durumuna göre hareketli gökyüzü ----
+var sahneTur = "";
+function sahne(kod, gunduz){
+  var kar = (kod >= 71 && kod <= 77) || kod === 85 || kod === 86;
+  var yagmur = (kod >= 51 && kod <= 67) || (kod >= 80 && kod <= 82) || kod >= 95;
+  var tur = kod + "_" + gunduz;
+  if (tur === sahneTur || !el("kHava").appendChild) return;
+  sahneTur = tur;
+  var d = el("sahne");
+  if (!d) { d = document.createElement("div"); d.id = "sahne"; el("kHava").appendChild(d); }
+  var h = "", i;
+  if (kod <= 2) h += '<i class="' + (gunduz ? "gunes" : "ay") + '"></i>';
+  if (kod >= 1) h += '<i class="bulut" style="right:36px;top:34px"></i>';
+  if (kod >= 3) h += '<i class="bulut" style="right:130px;top:18px;opacity:.45;-webkit-animation-delay:-5s"></i>';
+  if (yagmur || kar) for (i = 0; i < 16; i++)
+    h += '<i class="' + (kar ? "tane" : "damla") + '" style="left:' + (38 + i * 4) + "%;-webkit-animation-delay:-" + (i * 37 % 100) / (kar ? 28 : 100) + 's"></i>';
+  if (kod === 45 || kod === 48) for (i = 0; i < 4; i++) h += '<i class="sis" style="top:' + (30 + i * 30) + "px;-webkit-animation-delay:-" + i * 2 + 's"></i>';
+  if (kod >= 95) h += '<i class="simsek"></i>';
+  d.innerHTML = h;
+  var renk = !gunduz ? ["#0b1638", "#2b3a67"] : yagmur ? ["#2f4257", "#587492"] : kar ? ["#6c86a6", "#a9bdd4"] : kod >= 3 ? ["#4a6584", "#7f9bb8"] : ["#1565c0", "#56b4f0"];
+  el("kHava").style.background = "-webkit-linear-gradient(top," + renk[0] + "," + renk[1] + ")";
+}
 </script>
 </body>
 </html>
