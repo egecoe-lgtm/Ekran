@@ -158,6 +158,17 @@ small{font-size:14px;color:#7d8a87}
 #gunler{border-collapse:collapse}
 #kGun .ic::-webkit-scrollbar{display:none}
 #kGun .imza{font-size:14px;line-height:15px;right:8px;bottom:1px}
+/* modern piyasa kartı: kutucuk ızgarası */
+#kPiyasa{background:#0c0d12}
+#kPiyasa h2,#kPiyasa #bilgi{display:none !important}
+#kPiyasa .ic{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;padding:0 !important}
+#kPiyasa .satir{display:block;box-sizing:border-box;width:50%;height:33.333%;padding:2px !important;border:0;overflow:hidden;line-height:1.15;font-size:1em;color:#b9bfd0;font-weight:600;white-space:nowrap}
+#kPiyasa .satir{border-radius:14px;border:3px solid #0c0d12;padding:3px 8px !important;background:#1d1f2a;background-image:-webkit-linear-gradient(left,rgba(255,255,255,.07),rgba(255,255,255,0))}
+#kPiyasa .satir b{display:block;float:none;font-size:1.55em;font-weight:700;color:#fff;letter-spacing:-.3px}
+#kPiyasa .satir b.yukari{color:#3ddc84}#kPiyasa .satir b.asagi{color:#ff5a52}
+#btc{box-shadow:inset 4px 0 0 #f7931a}#altin,#ata{box-shadow:inset 4px 0 0 #ffd23f}#doviz{box-shadow:inset 4px 0 0 #3ddc84}#brent{box-shadow:inset 4px 0 0 #8c9cb3}#bist{box-shadow:inset 4px 0 0 #e8453c}
+.yatay #kPiyasa .satir{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;width:100%;height:16.666%;border-width:2px}
+.yatay #kPiyasa .satir b{font-size:1.15em}
 </style>
 </head>
 <body>
@@ -646,6 +657,8 @@ function sigdir(){
       sigYazi("soz", w, h - 14);
     } else if (p[0] === "kOlay") {
       sigYazi("olay", w, h);
+    } else if (p[0] === "kPiyasa") {
+      piyasaYay(k.firstChild, w, h);
     } else if (/^k(Hava|Piyasa|X|Tr|Moto)$/.test(p[0])) {
       yay(p[0], k.firstChild, w, h);
     } else if (p[0] === "kGun") {
@@ -1225,6 +1238,25 @@ function sahne(kod, gunduz){
   d.innerHTML = h;
   var renk = !gunduz ? ["#0b1638", "#2b3a67"] : yagmur ? ["#2f4257", "#587492"] : kar ? ["#6c86a6", "#a9bdd4"] : kod >= 3 ? ["#4a6584", "#7f9bb8"] : ["#1565c0", "#56b4f0"];
   el("kHava").style.background = "-webkit-linear-gradient(top," + renk[0] + "," + renk[1] + ")";
+}
+
+// ---- modern piyasa kartı ----
+function piyasaYay(ic, w, h){
+  ic.className = "ic";
+  ic.style.webkitTransform = ic.style.transform = "none";
+  ic.style.marginTop = "0";
+  ic.style.width = w + "px"; ic.style.height = h + "px";
+  var f = document.body.className ? Math.floor(Math.min(h / 6 * 0.48, w * 0.062))
+    : Math.floor(Math.min(h / 3 * 0.3, w / 2 * 0.075));
+  ic.style.fontSize = f + "px";
+}
+// yükselen yeşil, düşen kırmızı
+var fiyatlar = {};
+function satir(ad, deger){
+  var v = Number(deger), o = fiyatlar[ad], yon = o ? o.yon : "";
+  if (o && v !== o.v) yon = v > o.v ? "yukari" : "asagi";
+  fiyatlar[ad] = { v: v, yon: yon };
+  return ad.replace(" ≈", "") + '<b class="' + yon + '">' + v.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "</b>";
 }
 </script>
 </body>
