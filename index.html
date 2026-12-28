@@ -134,7 +134,7 @@ small{font-size:14px;color:#7d8a87}
 <div class="k" id="kDep"><div id="deprem"><div id="depakis">Deprem verisi yükleniyor</div></div><div id="imza">by Kayhan Kalelioğlu</div></div>
 <div class="k" id="kSoz"><div id="soz" class="yazi">Günün sözü</div><div class="imza">by Barlas Kalelioğlu</div></div>
 <div class="k" id="kMoto"><div class="ic"><div id="moto">Motosiklet durumu hesaplanıyor</div></div></div>
-<div class="k" id="kHava"><div class="ic"><h2>Bursa Nilüfer</h2><span id="derece">--°</span> <span id="durum">Yükleniyor</span><div id="detay" class="satir"></div><div id="rakim" class="satir">⛰ Rakım …</div></div></div>
+<div class="k" id="kHava"><div class="ic"><h2 id="yerAd">Bursa Nilüfer</h2><span id="derece">--°</span> <span id="durum">Yükleniyor</span><div id="detay" class="satir"></div><div id="rakim" class="satir">⛰ Rakım …</div></div></div>
 <div class="k" id="kPiyasa"><div class="ic"><h2>Piyasalar</h2><div id="btc" class="satir">Bitcoin</div><div id="altin" class="satir">Altın</div><div id="ata" class="satir">Ata lira</div><div id="doviz" class="satir">Dolar</div><div id="brent" class="satir">Brent</div><div id="bist" class="satir">BIST 100</div><small id="bilgi"></small></div></div>
 <div class="k" id="kMac"><div class="ic"><div id="mac">Maç yükleniyor</div><div id="lig"><div id="ligakis">Sonuçlar yükleniyor</div></div></div></div>
 <div class="k" id="kTakvim"><div class="ic"><h2 id="ay"></h2><table id="takvim"></table></div></div>
@@ -669,7 +669,7 @@ function motivasyon(){
       yagis = Math.max(yagis, s.precipitation_probability[i]);
       return havaAdi(s.weather_code[i]).toLocaleLowerCase("tr-TR") + " " + Math.round(s.temperature_2m[i]) + "°";
     }
-    var yazi = "Günaydın! Nilüfer’de sabah " + an(9) + ", öğlen " + an(13) + ", akşam " + an(20) + ". " +
+    var yazi = "Günaydın! " + yerKisa + ": sabah " + an(9) + ", öğlen " + an(13) + ", akşam " + an(20) + ". " +
       (yagis >= 50 ? "Şemsiyeni al. " : "") + SOZLER[Math.floor(gercek() / 86400000) % SOZLER.length];
     if (simdi.getHours() >= 9 && gun === anahtar) {
       yaziHafiza = { gun: anahtar, yazi: yazi };
@@ -1083,11 +1083,44 @@ function rakimYaz(){
 function rakimOlc(){
   if (!window.navigator || !navigator.geolocation) return;
   navigator.geolocation.getCurrentPosition(function(k){
+    konumGeldi(k.coords.latitude, k.coords.longitude);
     rakimGps = k.coords.altitude === null || k.coords.altitude === undefined ? null : k.coords.altitude;
     rakimYaz();
   }, function(){ rakimGps = null; rakimYaz(); }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 25000 });
 }
 rakimOlc(); setInterval(rakimOlc, 30000);
+
+// ---- konuma göre hava; izin yoksa Bursa Nilüfer ----
+var yerKisa = "Nilüfer", yerBekliyor = false;
+function yerYaz(v){
+  yerKisa = v.ilce || v.il;
+  el("yerAd").innerHTML = temiz(v.ilce && v.il ? v.il + " " + v.ilce : yerKisa);
+}
+function yaziYenile(){
+  yaziHafiza = null;
+  try { localStorage.removeItem("gununYazisi2"); } catch (e) {}
+  motivasyon();
+}
+function yerSor(){
+  if (yerBekliyor) return;
+  yerBekliyor = true;
+  getir("veri:yer&lat=" + ENLEM.toFixed(4) + "&lon=" + BOYLAM.toFixed(4), function(v){
+    yerBekliyor = false; yerYaz(v);
+    try { localStorage.setItem("konum", JSON.stringify({ e: ENLEM, b: BOYLAM, v: v })); } catch (e) {}
+    yaziYenile(); sigdir();
+  }, function(){ yerBekliyor = false; el("yerAd").innerHTML = "Bulunduğun konum"; yerKisa = "Konumun"; yaziYenile(); });
+}
+var konumAlindi = false;
+function konumGeldi(enlem, boylam){
+  // 2 km'den az oynadıysa yeniden sorma
+  if (konumAlindi && uzaklik(enlem, boylam) < 2) return;
+  konumAlindi = true; ENLEM = enlem; BOYLAM = boylam;
+  hava(); yerSor();
+}
+try {
+  var kk = JSON.parse(localStorage.getItem("konum"));
+  if (kk) { ENLEM = kk.e; BOYLAM = kk.b; yerYaz(kk.v); }
+} catch (e) {}
 </script>
 </body>
 </html>
