@@ -100,6 +100,9 @@ small{font-size:14px;color:#7d8a87}
 .yatay #depakis b,.yatay #soz b{font-size:19px !important;line-height:24px}
 #kDep.alarm #depakis b{background:#fff;color:#c0180c}
 .gece{opacity:1}
+#olay.gir{-webkit-animation:olaygir .7s ease-out;animation:olaygir .7s ease-out}
+@-webkit-keyframes olaygir{from{opacity:0;-webkit-transform:translate3d(0,30px,0)}to{opacity:1;-webkit-transform:translate3d(0,0,0)}}
+@keyframes olaygir{from{opacity:0;transform:translate3d(0,30px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 /* deprem ve söz: üstte başlık, altında yazı, imza sağ üstte */
 #deprem,#soz{line-height:36px !important;text-align:center;padding-top:4px !important;height:auto !important}
 #depakis,#soz{display:block;left:0 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}
@@ -1121,6 +1124,26 @@ try {
   var kk = JSON.parse(localStorage.getItem("konum"));
   if (kk) { ENLEM = kk.e; BOYLAM = kk.b; yerYaz(kk.v); }
 } catch (e) {}
+
+// ---- tarihte bugün: olaylar 8 saniyede bir animasyonla değişir ----
+var olaylar = [], olaySira = 0;
+function olayGoster(){
+  if (!olaylar.length) return;
+  var a = el("olay"), i = olaySira++ % olaylar.length;
+  a.className = "yazi";
+  a.innerHTML = "<b>TARİHTE BUGÜN " + (i + 1) + "/" + olaylar.length + "</b>" + temiz(olaylar[i]);
+  sigYazi("olay", a.parentNode.offsetWidth, a.parentNode.offsetHeight);
+  void a.offsetWidth; // animasyonu yeniden başlat
+  a.className = "yazi gir";
+}
+function olayAl(){
+  var d = trSaat(gercek()), bugun = d.getDate() + "_" + AYLAR[d.getMonth()];
+  if (olayGun === bugun) return;
+  getir("veri:tarih", function(v){
+    olaylar = v.olaylar || [v.olay]; olaySira = 0; olayGun = v.gun; olayGoster();
+  }, function(){ if (!olaylar.length) el("olay").innerHTML = "Tarihte bugün alınamadı, tekrar denenecek"; });
+}
+setInterval(olayGoster, 8000);
 </script>
 </body>
 </html>
