@@ -169,6 +169,22 @@ small{font-size:14px;color:#7d8a87}
 #btc{box-shadow:inset 4px 0 0 #f7931a}#altin,#ata{box-shadow:inset 4px 0 0 #ffd23f}#doviz{box-shadow:inset 4px 0 0 #3ddc84}#brent{box-shadow:inset 4px 0 0 #8c9cb3}#bist{box-shadow:inset 4px 0 0 #e8453c}
 .yatay #kPiyasa .satir{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;width:100%;height:16.666%;border-width:2px}
 .yatay #kPiyasa .satir b{font-size:1.15em}
+/* deprem ve söz: motor kutusuyla aynı ebat ve düzen */
+#kDep,#kSoz{box-sizing:border-box;border-left:10px solid #f2c66d}
+#kDep{border-left-color:#ff453a}
+#deprem,#soz{text-align:left !important;padding:0 135px 0 10px !important;height:100% !important}
+#depakis{padding:0 !important;text-align:left !important}
+#depakis b,#soz b,.yatay #depakis b,.yatay #soz b{display:inline-block !important;width:auto !important;background:none !important;color:#f2c66d !important;font-size:.75em !important;line-height:1.2 !important;margin:0 10px 0 0 !important;padding:0 !important}
+#kDep.alarm #depakis b{color:#fff !important}
+#kDep #imza,#kSoz .imza,.yatay #kDep #imza,.yatay #kSoz .imza{top:50% !important;bottom:auto !important;margin-top:-10px;right:10px;font-size:15px;line-height:20px}
+/* modern takvim */
+#kTakvim{background:#f7f7f9;color:#1c1c1e}
+#kTakvim h2#ay{color:#ff3b30;font-size:1.35em;font-weight:700;line-height:1.3;margin:0;padding-left:.3em}
+#kTakvim h2#ay span{color:#8e8e93;font-weight:500}
+#kTakvim #takvim td,#kTakvim #takvim th{font-size:1em;padding:0;height:1.28em;line-height:1.28em;font-weight:600}
+#kTakvim #takvim th{color:#8e8e93;font-size:.7em}
+#kTakvim #takvim td.hs{color:#ff3b30}#kTakvim #takvim td.diger{color:#c2c2c8}
+#kTakvim #takvim td b{display:inline-block;width:1.28em;border-radius:.4em;background:#ff3b30;color:#fff}
 </style>
 </head>
 <body>
@@ -635,10 +651,10 @@ function sigdir(){
   el("ekran").setAttribute("data-yon", dik ? "dik" : "yatay");
   document.body.className = dik ? "" : "yatay";
   // [kutu, sol, üst, genişlik, yükseklik] (yüzde)
-  var P = dik ? [["kSaat",0,0,100,12],["kMot",0,12,100,5],["kDep",0,17,100,6.5],["kSoz",0,23.5,100,6.5],["kMoto",0,30,100,3.5],
-    ["kHava",0,33.5,50,13.5],["kPiyasa",50,33.5,50,13.5],["kMac",0,47,50,14.5],["kTakvim",50,47,50,14.5],
-    ["kX",0,61.5,50,20.5],["kTr",50,61.5,50,20.5],["kHaber",0,82,100,4.5],["kOlay",0,86.5,100,4.5],["kGun",0,91,100,9]]
-  : [["kSaat",0,0,45,30],["kMot",45,0,55,9],["kDep",45,9,55,7.5],["kSoz",45,16.5,55,7.5],["kMoto",45,24,55,6],
+  var P = dik ? [["kSaat",0,0,100,12],["kMot",0,12,100,5],["kDep",0,17,100,3.5],["kSoz",0,20.5,100,3.5],["kMoto",0,24,100,3.5],
+    ["kHava",0,27.5,50,15.5],["kPiyasa",50,27.5,50,15.5],["kMac",0,43,50,16.5],["kTakvim",50,43,50,16.5],
+    ["kX",0,59.5,50,22.5],["kTr",50,59.5,50,22.5],["kHaber",0,82,100,4.5],["kOlay",0,86.5,100,4.5],["kGun",0,91,100,9]]
+  : [["kSaat",0,0,45,30],["kMot",45,0,55,12],["kDep",45,12,55,6],["kSoz",45,18,55,6],["kMoto",45,24,55,6],
     ["kHava",0,30,25,27],["kPiyasa",25,30,25,27],["kMac",50,30,25,27],["kTakvim",75,30,25,27],
     ["kX",0,57,50,21],["kTr",50,57,50,21],["kHaber",0,78,100,6],["kOlay",0,84,100,5],["kGun",0,89,100,11]];
   for (var i = 0; i < P.length; i++) {
@@ -673,6 +689,8 @@ function sigdir(){
       ic.style.marginTop = Math.max(0, Math.floor((h - m.offsetHeight) / 2)) + "px";
     } else if (p[0] === "kMac") {
       macYay(k.firstChild, w, h);
+    } else if (p[0] === "kTakvim") {
+      takvimYay(k.firstChild, w, h);
     } else doldur(k.firstChild, w, h);
   }
 }
@@ -1258,6 +1276,54 @@ function satir(ad, deger){
   fiyatlar[ad] = { v: v, yon: yon };
   return ad.replace(" ≈", "") + '<b class="' + yon + '">' + v.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "</b>";
 }
+
+// ---- deprem ve söz satır yüksekliği ----
+function satirYukseklik(){
+  ["kDep", "kSoz"].forEach(function(id){
+    var k = el(id), y = el(id === "kDep" ? "deprem" : "soz"), h = parseInt(k.style.height, 10);
+    if (h && y.style.setProperty) y.style.setProperty("line-height", h + "px", "important");
+  });
+}
+function buyut(id){
+  var a = el(id), f = document.body.className ? 19 : 25;
+  satirYukseklik();
+  if (!a.style.setProperty) return;
+  a.style.setProperty("font-size", f + "px", "important");
+  while (f > 14 && a.scrollWidth > a.offsetWidth + 1) a.style.setProperty("font-size", (--f) + "px", "important");
+}
+function sigYazi(id, w, h){
+  if (id === "soz") { buyut("soz"); return; }
+  var a = el(id), boy = 30;
+  a.style.height = "auto"; a.style.paddingTop = "0"; a.style.fontSize = boy + "px";
+  while (a.offsetHeight > h && boy > 13) a.style.fontSize = (--boy) + "px";
+  a.style.paddingTop = Math.max(0, Math.floor((h - a.offsetHeight) / 2)) + "px";
+}
+// ---- modern takvim ----
+function takvim(d){
+  var y = d.getFullYear(), m = d.getMonth();
+  var bas = (new Date(y, m, 1).getDay() + 6) % 7, son = new Date(y, m + 1, 0).getDate();
+  var onceki = new Date(y, m, 0).getDate(), toplam = Math.ceil((bas + son) / 7) * 7;
+  var h = "<tr><th>PZT</th><th>SAL</th><th>ÇAR</th><th>PER</th><th>CUM</th><th>CMT</th><th>PAZ</th></tr><tr>";
+  for (var i = 0; i < toplam; i++) {
+    var g = i - bas + 1, ic = g, sinif = i % 7 > 4 ? "hs" : "";
+    if (g < 1) { ic = onceki + g; sinif = "diger"; }
+    else if (g > son) { ic = g - son; sinif = "diger"; }
+    else if (g === d.getDate()) ic = "<b>" + g + "</b>";
+    h += '<td class="' + sinif + '">' + ic + "</td>";
+    if (i % 7 === 6 && i < toplam - 1) h += "</tr><tr>";
+  }
+  el("ay").innerHTML = AYLAR[m] + " <span>" + y + "</span>";
+  el("takvim").innerHTML = h + "</tr>";
+}
+function takvimYay(ic, w, h){
+  ic.className = "ic";
+  ic.style.webkitTransform = ic.style.transform = "none";
+  ic.style.marginTop = "0"; ic.style.width = w + "px"; ic.style.padding = "2px 6px";
+  var f = Math.floor(Math.min(h / 9.9, w / 17));
+  ic.style.fontSize = f + "px";
+  ic.style.marginTop = Math.max(0, Math.floor((h - ic.offsetHeight) / 2)) + "px";
+}
+takvim(trSaat(gercek())); sigdir();
 </script>
 </body>
 </html>
