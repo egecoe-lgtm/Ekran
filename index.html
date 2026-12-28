@@ -1144,6 +1144,25 @@ function radyoDur(yazi){
   sesBirak();
   el("play").className = ""; radyoDurum(yazi || "");
 }
+
+// ---- konum alınamazsa söyle; mavi kutuya dokununca tekrar iste ----
+function konumUyari(yazi){
+  if (konumAlindi) return;
+  el("yerAd").innerHTML = "📍 " + yazi;
+}
+function rakimOlc(){
+  if (!window.navigator || !navigator.geolocation) { konumUyari("Konum desteklenmiyor"); return; }
+  navigator.geolocation.getCurrentPosition(function(k){
+    konumGeldi(k.coords.latitude, k.coords.longitude);
+    rakimGps = k.coords.altitude === null || k.coords.altitude === undefined ? null : k.coords.altitude;
+    rakimYaz();
+  }, function(hata){
+    rakimGps = null; rakimYaz();
+    konumUyari(hata && hata.code === 1 ? "Konum izni kapalı · Nilüfer" : "Konum için dokun · Nilüfer");
+  }, { enableHighAccuracy: false, timeout: 20000, maximumAge: 60000 });
+}
+el("kHava").addEventListener("click", rakimOlc);
+setTimeout(rakimOlc, 4000);
 </script>
 </body>
 </html>
