@@ -114,11 +114,6 @@ small{font-size:14px;color:#7d8a87}
 #kMac #lig{position:absolute;left:6px;right:6px;bottom:3px;margin:0}
 #kSaat .ic{padding:4px 90px !important}
 #kSaat .k,#saat{opacity:1}
-#pil{position:absolute;right:14px;top:10px;display:none;font-size:17px;line-height:22px;color:#d8d4c8}
-#pil i{display:inline-block;position:relative;width:30px;height:14px;border:2px solid #d8d4c8;border-radius:3px;margin-right:5px;vertical-align:-2px}
-#pil i:after{content:"";position:absolute;right:-5px;top:3px;width:3px;height:8px;background:#d8d4c8}
-#pil u{display:block;height:100%;background:#d8d4c8}
-#pil.sarj{color:#32d74b}#pil.sarj i{border-color:#32d74b}#pil.sarj i:after,#pil.sarj u{background:#32d74b}
 /* yatay: tek satır, çakışmasın */
 .yatay #deprem,.yatay #soz{line-height:30px !important;padding:2px 110px 0 6px !important}
 .yatay #depakis{padding:0}
@@ -127,12 +122,12 @@ small{font-size:14px;color:#7d8a87}
 .yatay #agac svg{width:48px;height:56px}.yatay #agac{font-size:11px;left:6px}
 .yatay #radyoAd{font-size:12px;max-width:20%}
 .yatay #kSaat .ic{padding:4px 62px !important}
-.yatay #play{right:8px;bottom:6px}.yatay #pil{right:8px;top:6px;font-size:13px}
+.yatay #play{right:8px;bottom:6px}
 </style>
 </head>
 <body>
 <div id="ekran">
-<div class="k" id="kSaat"><div class="ic"><div id="saat">--:--:--</div><div id="tarih"></div></div><div id="play"><i></i></div><div id="radyoAd"></div><div id="pil"></div></div>
+<div class="k" id="kSaat"><div class="ic"><div id="saat">--:--:--</div><div id="tarih"></div></div><div id="play"><i></i></div><div id="radyoAd"></div></div>
 <div class="k" id="kMot"><div class="ic"><div id="motivasyon">Günün yazısı hazırlanıyor</div></div></div>
 <div class="k" id="kDep"><div id="deprem"><div id="depakis">Deprem verisi yükleniyor</div></div><div id="imza">by Kayhan Kalelioğlu</div></div>
 <div class="k" id="kSoz"><div id="soz" class="yazi">Günün sözü</div><div class="imza">by Barlas Kalelioğlu</div></div>
@@ -989,7 +984,7 @@ function radyoHazirla(){
 function adayCal(){
   clearTimeout(radyoSure);
   var k = KANALLAR[radyoSira];
-  if (adaySira >= adaylar.length) { radyoDurum(k[0] + (adaylar.length ? " açılamadı (kod " + (ses.error ? ses.error.code : 0) + ")" : ": adres yok")); return; }
+  if (adaySira >= adaylar.length) { radyoDurum(k[0] + (adaylar.length ? " açılamadı (kod " + (ses.error ? ses.error.code : 0) + ")" : ": adres yok")); sesBirak(); return; }
   radyoDurum(k[0] + " bağlanıyor…");
   ses.src = adaylar[adaySira];
   ses.load();
@@ -1066,17 +1061,6 @@ KANALLAR = [
   ["Klasik Müzik", trt("trtradyo3")]
 ];
 
-// ---- pil: yalnızca tarayıcı bildirirse görünür ----
-if (window.navigator && navigator.getBattery) navigator.getBattery().then(function(b){
-  function yaz(){
-    var p = el("pil"), y = b.level * 100;
-    p.style.display = "block";
-    p.className = b.charging ? "sarj" : "";
-    p.innerHTML = '<i><u style="width:' + Math.round(y) + '%"></u></i>%' + y.toFixed(1).replace(".", ",");
-  }
-  b.addEventListener("levelchange", yaz); b.addEventListener("chargingchange", yaz);
-  yaz(); setInterval(yaz, 30000);
-});
 // ---- rakım: GPS varsa canlı, yoksa Nilüfer harita değeri ----
 var rakimHarita = null, rakimGps = null;
 function rakimYaz(){
@@ -1144,6 +1128,22 @@ function olayAl(){
   }, function(){ if (!olaylar.length) el("olay").innerHTML = "Tarihte bugün alınamadı, tekrar denenecek"; });
 }
 setInterval(olayGoster, 8000);
+
+// ---- radyo durunca oynatıcıyı tamamen bırak (YouTube'un sesine karışmasın) ----
+function sesBirak(){
+  if (!ses) return;
+  var eski = ses; ses = null;
+  eski.pause(); eski.removeAttribute("src"); eski.load();
+}
+function siradaki(){
+  if (!calmali || !ses) return;
+  adaySira++; adayCal();
+}
+function radyoDur(yazi){
+  calmali = false; clearTimeout(radyoSure);
+  sesBirak();
+  el("play").className = ""; radyoDurum(yazi || "");
+}
 </script>
 </body>
 </html>
