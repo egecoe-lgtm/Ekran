@@ -124,6 +124,15 @@ small{font-size:14px;color:#7d8a87}
 .yatay #kSaat .ic{padding:4px 62px !important}
 .yatay #play{right:8px;bottom:6px}
 #telif{position:fixed;left:0;right:0;bottom:0;z-index:10;text-align:center;font-size:10px;line-height:11px;color:#8fa6a0;pointer-events:none}
+/* düzenli hava ve piyasa kutuları */
+#kPiyasa .satir{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;border-top:1px solid #34343a;white-space:nowrap}
+#kPiyasa .satir b{font-weight:700;color:#fff}
+#kPiyasa h2{color:#f2c66d}
+.bilgiler{width:100%;border-collapse:collapse;table-layout:fixed}
+.bilgiler td{padding:0;border-top:1px solid rgba(255,255,255,.22);white-space:nowrap}
+.bilgiler b{font-weight:700}
+#rakim{border-top:1px solid rgba(255,255,255,.22);white-space:nowrap}
+#derece{font-weight:600}
 </style>
 </head>
 <body>
@@ -290,9 +299,10 @@ function hava(){
       havaZamani = new Date().getTime();
       el("derece").innerHTML = Math.round(c.temperature_2m) + "°";
       el("durum").innerHTML = simge(c.weather_code) + " " + havaAdi(c.weather_code);
-      el("detay").innerHTML = "<span class=e>💧</span> Nem %" + c.relative_humidity_2m + ", <span class=e>💨</span> " + Math.round(c.wind_speed_10m) +
-        " km/s<br><span class=e>☔️</span> Yağış (6 saat) %" + Math.max.apply(null, v.hourly.precipitation_probability) +
-        "<br><span class=e>🌅</span> " + g.sunrise[0].slice(11) + " &nbsp; <span class=e>🌇</span> " + g.sunset[0].slice(11);
+      el("detay").innerHTML = '<table class="bilgiler">' +
+        "<tr><td>💧 Nem <b>%" + c.relative_humidity_2m + "</b></td><td>💨 <b>" + Math.round(c.wind_speed_10m) + " km/s</b></td></tr>" +
+        "<tr><td>🌅 <b>" + g.sunrise[0].slice(11) + "</b></td><td>🌇 <b>" + g.sunset[0].slice(11) + "</b></td></tr>" +
+        '<tr><td colspan="2">☔️ Yağış (6 saat) <b>%' + Math.max.apply(null, v.hourly.precipitation_probability) + "</b></td></tr></table>";
       var h = "<tr>";
       for (var i = 0; i < g.time.length; i++) {
         var p = g.time[i].split("-"), t = new Date(p[0], p[1] - 1, p[2]);
@@ -1117,7 +1127,7 @@ function olayGoster(){
   if (!olaylar.length) return;
   var a = el("olay"), i = olaySira++ % olaylar.length;
   a.className = "yazi";
-  a.innerHTML = "<b>TARİHTE BUGÜN " + (i + 1) + "/" + olaylar.length + "</b>" + temiz(olaylar[i]);
+  a.innerHTML = "<b>TARİHTE BUGÜN</b>" + temiz(olaylar[i]);
   sigYazi("olay", a.parentNode.offsetWidth, a.parentNode.offsetHeight);
   void a.offsetWidth; // animasyonu yeniden başlat
   a.className = "yazi gir";
