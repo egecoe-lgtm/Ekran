@@ -249,30 +249,49 @@ small{font-size:14px;color:#7d8a87}
 #kMac .mi{position:absolute;right:.7em;bottom:.15em;font-family:"Snell Roundhand","Dancing Script","Bradley Hand",cursive;font-style:normal;font-weight:700;font-size:.62em;line-height:1.1;color:#ff453a}
 #kMac .mi:after{content:"";position:absolute;left:-20px;right:-10px;top:-20px;bottom:-10px}
 #kMac .kisa #lig #ligakis{padding:0 5em 0 0}
-/* geri sayım kutusu: iki sütun; dikeyde ad üstte süre altta, yatayda tek satır */
-#sayim{height:100%;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
-#sayim .lb{-webkit-flex:1.3;flex:1.3}
-.sg{-webkit-flex:9.2;flex:9.2;min-height:0;display:-webkit-flex;display:flex}
-.sg>div{-webkit-flex:1;flex:1;width:0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
-.sr{-webkit-flex:1;flex:1;min-height:0;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:0 .5em;white-space:nowrap;line-height:1.15;color:#b9b6ac}
-.sr em{-webkit-flex:none;flex:none;width:1.25em;margin-right:.3em;font-style:normal;font-size:1.6em;line-height:1;text-align:center}
-.sr .sm{-webkit-flex:1;flex:1;min-width:0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
-.sr span{overflow:hidden;text-overflow:ellipsis;font-size:.9em}
-.sr b{font-weight:700;font-size:1.25em;color:#fff}
-.sr i{font-style:normal;font-weight:500;font-size:.7em;color:#8e8e93;margin:0 .45em 0 .15em}
-.yatay .sr i{margin-right:.3em}.yatay .sr i:last-child{margin-right:0}
-.sr i:last-child{margin-right:0}
-.sr.ilk b{color:#f2c66d}.sr.hs b{color:#3ddc84}
-.sy{-webkit-flex:1.3;flex:1.3;min-height:0;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin:0 .5em;border-top:1px solid #3a3a3e;color:#d8d4c8}
-.sy b{color:#fff}
-.sy div{-webkit-flex:1;flex:1;height:.5em;margin:0 .6em;border-radius:.25em;background:#3a3a3e;overflow:hidden}
-.sy div div{height:100%;margin:0;background:#f2c66d}
-.yatay #sayim .lb,.yatay .sy{-webkit-flex:1.1;flex:1.1}
-.yatay .sg{-webkit-flex:4;flex:4}
-.yatay .sr em{font-size:1em;width:1.3em;margin-right:.35em}
-.yatay .sr .sm{-webkit-flex-direction:row;flex-direction:row;-webkit-align-items:center;align-items:center}
-.yatay .sr span{-webkit-flex:1;flex:1;min-width:0;font-size:1em}
-.yatay .sr b{-webkit-flex:none;flex:none;font-size:1em}
+/* kafa oyunu kutusu */
+#oyun{position:relative;width:100%;height:100%;overflow:hidden;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+#oyun .ub{position:absolute;left:.3em;right:.5em;top:0;height:1.8em;line-height:1.75em;border-bottom:1px solid #3a3a3e;white-space:nowrap;font-weight:700}
+#oyun .ub b{position:absolute;right:0;top:0;color:#fff;font-weight:600}
+#oyun .ub b i{font-style:normal;color:#8e8e93;font-weight:500}
+.osk{position:relative;display:inline-block;height:100%;margin-right:.4em;padding:0 .4em;color:#8e8e93}
+.osk:after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}
+.osk.on{color:#f2c66d}
+.osk.on:before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#f2c66d}
+#oyun .oal{position:absolute;left:0;right:0;bottom:0;overflow:hidden}
+#oyun img{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.dlk{position:absolute}
+.dlk .cu{position:absolute;left:0;right:0;bottom:0;border-radius:50%;background:#050506;border:1px solid #3a3a3e;-webkit-box-sizing:border-box;box-sizing:border-box}
+.dlk .ma{position:absolute;overflow:hidden;left:0;right:0;top:0;bottom:1px}
+.dlk .kf{position:absolute;-webkit-transform:translate3d(0,110%,0);transform:translate3d(0,110%,0);-webkit-transition:-webkit-transform .2s ease-in;transition:transform .2s ease-in}
+.dlk.acik .kf{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);-webkit-transition:-webkit-transform .22s ease-out;transition:transform .22s ease-out}
+.dlk .pu{position:absolute;left:0;right:0;top:0;text-align:center;font-weight:800;font-size:1.5em;line-height:1.2em;color:#f2c66d;opacity:0}
+.dlk .pu.var{-webkit-animation:pucik .7s ease-out both;animation:pucik .7s ease-out both}
+@-webkit-keyframes pucik{0%{opacity:1;-webkit-transform:translate3d(0,60%,0)}100%{opacity:0;-webkit-transform:translate3d(0,-20%,0)}}
+@keyframes pucik{0%{opacity:1;transform:translate3d(0,60%,0)}100%{opacity:0;transform:translate3d(0,-20%,0)}}
+#oyun .ort{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+#oyun .ort span{display:inline-block;padding:.35em 1.1em;border-radius:2em;background:#f2c66d;color:#1c1c1e;font-weight:700;line-height:1.2}
+#oyun .ort.son span{background:#000;color:#fff;border:1px solid #f2c66d}
+/* çekiç iner, kafa ezilip deliğe girer */
+#oyun .dlk img{-webkit-transform-origin:50% 100%;transform-origin:50% 100%}
+#oyun .dlk.vur img{-webkit-animation:ezil .34s ease-out both;animation:ezil .34s ease-out both}
+.dlk .ck{position:absolute;line-height:1;opacity:0;-webkit-transform-origin:90% 90%;transform-origin:90% 90%;z-index:3}
+.dlk .ck.var{-webkit-animation:cekic .36s linear both;animation:cekic .36s linear both}
+.dlk .pu{z-index:4;white-space:nowrap;font-size:1.25em}
+@-webkit-keyframes ezil{0%{-webkit-transform:scale(1,1)}30%{-webkit-transform:scale(1.22,.55)}60%{-webkit-transform:scale(.95,.85)}100%{-webkit-transform:scale(1.08,.7)}}
+@keyframes ezil{0%{transform:scale(1,1)}30%{transform:scale(1.22,.55)}60%{transform:scale(.95,.85)}100%{transform:scale(1.08,.7)}}
+@-webkit-keyframes cekic{0%{opacity:1;-webkit-transform:rotate(55deg)}28%{opacity:1;-webkit-transform:rotate(-28deg)}75%{opacity:1;-webkit-transform:rotate(-18deg)}100%{opacity:0;-webkit-transform:rotate(15deg)}}
+@keyframes cekic{0%{opacity:1;transform:rotate(55deg)}28%{opacity:1;transform:rotate(-28deg)}75%{opacity:1;transform:rotate(-18deg)}100%{opacity:0;transform:rotate(15deg)}}
+.cyk{position:absolute;left:50%;top:0}
+.cyk u{position:absolute;left:0;right:0;text-align:center;text-decoration:none;white-space:nowrap;color:#8e8e93;font-weight:600}
+.cyk .zp{position:absolute;left:0;top:0;width:100%;height:100%}
+.cyk.sec .zp{-webkit-animation:cayzip .5s ease-out 4;animation:cayzip .5s ease-out 4}
+.cyk.sec u{color:#f2c66d}
+@-webkit-keyframes cayzip{0%,100%{-webkit-transform:translate3d(0,0,0) rotate(0deg)}30%{-webkit-transform:translate3d(0,-7%,0) rotate(-5deg)}65%{-webkit-transform:translate3d(0,-3%,0) rotate(5deg)}}
+@keyframes cayzip{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}30%{transform:translate3d(0,-7%,0) rotate(-5deg)}65%{transform:translate3d(0,-3%,0) rotate(5deg)}}
+#oyun .alt{position:absolute;left:0;right:0;bottom:0;text-align:center;white-space:nowrap;font-weight:700;color:#8e8e93}
+#oyun .alt.bul{color:#f2c66d}
+#oyun .alt.sor{color:#fff}
 </style>
 </head>
 <body>
@@ -289,7 +308,7 @@ small{font-size:14px;color:#7d8a87}
 <div class="k" id="kMac"><div class="ic"><div id="mac">Maç yükleniyor</div><div id="lig"><div id="ligakis">Sonuçlar yükleniyor</div><i class="mi bas-imza">by İlbey İkiz</i></div></div></div>
 <div class="k" id="kTakvim"><div class="ic"><h2 id="ay"></h2><table id="takvim"></table></div></div>
 <div class="k" id="kX"><div class="ic"><div id="gundem">X gündemi yükleniyor</div><div id="trend">Google Trends yükleniyor</div></div></div>
-<div class="k" id="kTr"><div class="ic"><div id="sayim"></div></div></div>
+<div class="k" id="kTr"><div class="ic"><div id="oyun"><div class="ub"><span class="osk on" data-o="kim">Kime Çıktı?</span><span class="osk" data-o="vur">Kafaya Vur</span><b id="oyust"></b></div><div class="oal" id="oy-kim"></div><div class="oal" id="oy-vur"></div></div></div></div>
 <div class="k" id="kHaber"><div id="haber"><div id="akis">Haberler yükleniyor</div></div></div>
 <div class="k" id="kOlay"><div id="olay" class="yazi">Tarihte bugün yükleniyor</div></div>
 <div class="k" id="kGun"><div class="ic"><table id="gunler"></table></div><div class="imza">by Oz</div></div>
@@ -767,7 +786,7 @@ function sigdir(){
     } else if (p[0] === "kPiyasa") {
       piyasaYay(k.firstChild, w, h);
     } else if (p[0] === "kTr") {
-      sayimYay(k.firstChild, w, h);
+      oyunYay(k.firstChild, w, h);
     } else if (p[0] === "kX") {
       listeYay(k.firstChild, w, h);
     } else if (/^k(Hava|Piyasa|Moto)$/.test(p[0])) {
@@ -1531,55 +1550,226 @@ function kafaGel(n){
     for (var n = 1; n <= 5; n++) { new Image().src = "kafalar/" + n + ".png"; new Image().src = "kafalar/" + n + "a.png"; }
   }, 5000);
 })();
-// ---- geri sayımlar ----
-// dini günler Diyanet takviminden; yeni yılın tarihleri açıklanınca buraya eklenir
-var DINI = [["Ramazan Başlangıcı", 2027, 2, 8], ["Ramazan Bayramı", 2027, 3, 9], ["Kurban Bayramı", 2027, 5, 16]];
-// her yıl aynı gün: [ad, ay, gün]
-var SABIT = [["Yılbaşı", 1, 1], ["Sevgililer Günü", 2, 14], ["Baharın İlk Günü", 3, 20]];
-var GUN = 86400000, sayimEski = "";
-function trAn(y, a, g){ return Date.UTC(y, a - 1, g, -3); }
-// ayın n. pazarı
-function pazar(y, a, n){ return (7 - new Date(Date.UTC(y, a - 1, 1)).getUTCDay()) % 7 + 1 + (n - 1) * 7; }
-function kalanGun(ms){ return Math.ceil(ms / GUN) + "<i>gün</i>"; }
-function kalanSaat(ms){
-  var dk = Math.max(0, Math.ceil(ms / 60000)), sa = Math.floor(dk / 60);
-  return (sa ? sa + "<i>saat</i>" : "") + dk % 60 + "<i>dk</i>";
-}
-var SAYIM_IKON = { "Yılbaşı": "🎄", "Ramazan Başlangıcı": "🌙", "Sevgililer Günü": "❤️", "Ramazan Bayramı": "🍬", "Baharın İlk Günü": "🌸",
-  "Anneler Günü": "💐", "Kurban Bayramı": "🐄", "Hafta sonuna": "😎", "Pazartesiye": "😩" };
-function sayimSatir(ad, deger, sinif){
-  return '<div class="sr ' + (sinif || "") + '"><em>' + (SAYIM_IKON[ad] || "📅") + '</em><div class="sm"><span>' + ad + "</span><b>" + deger + "</b></div></div>";
-}
-function sayimYaz(){
-  var simdi = gercek(), t = trSaat(simdi), y = t.getFullYear(), g = t.getDay(), l = [], satirlar = [], eklenen = {}, i, j;
-  for (i = y; i <= y + 1; i++) {
-    for (j = 0; j < SABIT.length; j++) l.push([SABIT[j][0], trAn(i, SABIT[j][1], SABIT[j][2])]);
-    l.push(["Anneler Günü", trAn(i, 5, pazar(i, 5, 2))]);
-  }
-  for (i = 0; i < DINI.length; i++) l.push([DINI[i][0], trAn(DINI[i][1], DINI[i][2], DINI[i][3])]);
-  l = l.filter(function(e){ return e[1] + GUN > simdi; }).sort(function(a, b){ return a[1] - b[1]; });
-  for (i = 0; i < l.length && satirlar.length < 7; i++) {
-    if (eklenen[l[i][0]]) continue;
-    eklenen[l[i][0]] = 1;
-    satirlar.push(sayimSatir(l[i][0], l[i][1] <= simdi ? "BUGÜN! 🎉" : kalanGun(l[i][1] - simdi), satirlar.length ? "" : "ilk"));
-  }
-  // hafta sonu cuma 18:00'de başlar, pazar gece biter
-  var bugun = trAn(y, t.getMonth() + 1, t.getDate()), cuma = bugun + ((12 - g) % 7) * GUN + 18 * 3600000;
-  if (g === 6 || g === 0 || (g === 5 && simdi >= cuma)) satirlar.push(sayimSatir("Pazartesiye", kalanSaat(bugun + ((8 - g) % 7) * GUN - simdi), "hs"));
-  else satirlar.push(sayimSatir("Hafta sonuna", kalanSaat(cuma - simdi), "hs"));
-  var yari = Math.ceil(satirlar.length / 2), oran = (simdi - trAn(y, 1, 1)) / (trAn(y + 1, 1, 1) - trAn(y, 1, 1)) * 100;
-  var h = '<div class="lb">Geri Sayım</div><div class="sg"><div>' + satirlar.slice(0, yari).join("") + "</div><div>" + satirlar.slice(yari).join("") + "</div></div>" +
-    '<div class="sy">' + y + '<div><div style="width:' + oran.toFixed(1) + '%"></div></div><b>%' + (Math.floor(oran * 10) / 10).toFixed(1).replace(".", ",") + "</b></div>";
-  if (h !== sayimEski) el("sayim").innerHTML = sayimEski = h;
-}
-function sayimYay(ic, w, h){
+// ---- kafa oyunu ----
+var oyunlar, oyunAcik = "kim", oyunOlcu, oyunBoy = "";
+function oyunYay(ic, w, h){
   ic.className = "ic";
   ic.style.webkitTransform = ic.style.transform = "none";
   ic.style.marginTop = "0"; ic.style.padding = "3px 4px 5px";
   ic.style.width = w + "px"; ic.style.height = h + "px";
-  ic.style.fontSize = Math.floor(document.body.className ? Math.min((h - 8) / 6.2 * 0.72, w / 32) : Math.min((h - 8) / 11.8 * 0.8, w / 25)) + "px";
+  ic.style.fontSize = Math.max(10, Math.min(22, Math.floor(h * 0.1))) + "px";
+  oyunOlcu = [w - 8, h - 8, parseInt(ic.style.fontSize, 10)];
+  if (oyunlar && oyunBoy !== w + "x" + h) { oyunBoy = w + "x" + h; oyunCiz(); }
 }
-sayimYaz(); setInterval(sayimYaz, 1000);
+function oyunKaydir(d, v){ d.style.webkitTransform = d.style.transform = v; }
+// iPad'de tıklama gecikmesin diye dokunma başlar başlamaz çalışır
+function oyunDokun(d, f){
+  var son = 0;
+  d.addEventListener("touchstart", function(e){ son = Date.now(); e.preventDefault(); f(e); }, false);
+  d.addEventListener("mousedown", function(e){ if (Date.now() - son > 800) f(e); }, false);
+}
+function oyunUst(ad, yazi){ if (ad === oyunAcik) el("oyust").innerHTML = yazi; }
+function oyunCiz(){
+  var yz = oyunOlcu[2], ub = Math.round(yz * 1.9), ad, i, s = document.querySelectorAll(".osk");
+  for (i = 0; i < s.length; i++) s[i].className = "osk" + (s[i].getAttribute("data-o") === oyunAcik ? " on" : "");
+  for (ad in oyunlar) { el("oy-" + ad).style.top = ub + "px"; el("oy-" + ad).style.display = ad === oyunAcik ? "block" : "none"; }
+  oyunlar[oyunAcik].kur(oyunOlcu[0], oyunOlcu[1] - ub, yz);
+}
+oyunlar = {};
+[].forEach.call(document.querySelectorAll(".osk"), function(s){
+  oyunDokun(s, function(){
+    var ad = s.getAttribute("data-o");
+    if (ad === oyunAcik) return;
+    oyunlar[oyunAcik].dur();
+    oyunAcik = ad; oyunCiz();
+  });
+});
+(function(){
+  var SURE = 30, o = el("oy-vur"), delikler = [], durum = "bos", puan = 0, bitis = 0, sonAn = 0, rekor = 0, SES = ["GÜM! 💫", "PAT! ⭐", "BONK! 💫", "TAK! ⭐"], sayac = 0, bosluk = 0;
+  try { rekor = parseInt(localStorage.getItem("kafaRekor"), 10) || 0; } catch (e) {}
+  function ust(){
+    var kalan = Math.max(0, Math.ceil((bitis - Date.now()) / 1000));
+    oyunUst("vur", durum === "oyun" ? "⏱ " + kalan + " &nbsp; ⭐ " + puan : "<i>Rekor</i> " + rekor);
+  }
+  function orta(yazi, son){
+    var d = el("oyort");
+    d.style.display = yazi ? "block" : "none";
+    d.className = "ort" + (son ? " son" : "");
+    d.innerHTML = "<span>" + yazi + "</span>";
+  }
+  function kapat(d){ clearTimeout(d.zaman); d.acik = false; d.kutu.className = "dlk"; d.bosAn = Date.now() + 260; }
+  function cikar(kalma){
+    var bos = delikler.filter(function(d, i){ return (durum === "oyun" || delikler.length !== 5 || i !== 2) && !d.acik && Date.now() > d.bosAn; }), disarda = {}, kafalar = [], n, d;
+    if (!bos.length) return;
+    delikler.forEach(function(x){ if (x.acik) disarda[x.n] = 1; });
+    for (n = 1; n <= 5; n++) if (!disarda[n]) kafalar.push(n);
+    if (!kafalar.length) return;
+    n = kafalar[Math.floor(Math.random() * kafalar.length)];
+    d = bos[Math.floor(Math.random() * bos.length)];
+    d.n = n; d.acik = true;
+    d.resim.src = "kafalar/" + n + ".png";
+    d.kafa.style.width = d.boy * KAFA_EN[n] + "px";
+    d.kafa.style.left = (d.en - d.boy * KAFA_EN[n]) / 2 + "px";
+    d.kutu.className = "dlk acik";
+    d.zaman = setTimeout(function(){ kapat(d); }, kalma);
+  }
+  function tur(){
+    clearTimeout(sayac);
+    if (durum !== "oyun") {
+      cikar(1700);
+      sayac = setTimeout(tur, 2200);
+      return;
+    }
+    var gecen = 1 - (bitis - Date.now()) / (SURE * 1000);
+    if (gecen >= 1) return bitir();
+    cikar(1150 - 450 * gecen);
+    sayac = setTimeout(tur, 780 - 330 * gecen);
+  }
+  function basla(){
+    clearTimeout(bosluk);
+    delikler.forEach(kapat);
+    durum = "oyun"; puan = 0; bitis = Date.now() + SURE * 1000;
+    orta(""); ust();
+    clearTimeout(sayac); sayac = setTimeout(tur, 400);
+  }
+  function bitir(){
+    var yeni = puan > rekor;
+    durum = "son"; sonAn = Date.now();
+    delikler.forEach(kapat);
+    if (yeni) { rekor = puan; try { localStorage.setItem("kafaRekor", rekor); } catch (e) {} }
+    ust();
+    orta(puan + " kafaya vurdun" + (yeni ? ", yeni rekor! 🏆" : "!"), true);
+    bosluk = setTimeout(function(){ durum = "bos"; orta("Başla"); tur(); }, 7000);
+  }
+  function oynat(e, ad){ e.className = ad; e.offsetWidth; e.className = ad + " var"; }
+  function vur(d){
+    if (durum !== "oyun") return;
+    oynat(d.cekic, "ck");
+    if (!d.acik) return;
+    clearTimeout(d.zaman);
+    d.acik = false; d.bosAn = Date.now() + 700;
+    d.kutu.className = "dlk acik vur";
+    puan++; ust();
+    d.puan.innerHTML = SES[Math.floor(Math.random() * SES.length)];
+    oynat(d.puan, "pu");
+    d.zaman = setTimeout(function(){ kapat(d); }, 340);
+  }
+  oyunDokun(o, function(){
+    if (durum === "bos" || (durum === "son" && Date.now() - sonAn > 1200)) basla();
+  });
+  oyunlar.vur = { dur: function(){
+    clearTimeout(sayac); clearTimeout(bosluk); delikler.forEach(kapat); durum = "bos";
+  }, kur: function(w, h, yz){
+    var ub = 0, a = h, sat = a / w > 0.38 ? 2 : 1, sut = sat === 2 ? 3 : 5, hu = w / sut, hb = a / sat, i, d, h2 = "";
+    delikler.forEach(function(x){ clearTimeout(x.zaman); });
+    delikler = [];
+    for (i = 0; i < sat * sut; i++) h2 += '<div class="dlk"><div class="cu"></div><div class="ma"><div class="kf"><img src="kafalar/1.png"></div></div><div class="ck">🔨</div><div class="pu"></div></div>';
+    o.innerHTML = h2 + '<div id="oyort" class="ort"></div>';
+    el("oyort").style.top = ub + a / 2 - yz * 1 + "px";
+    var kutular = o.querySelectorAll(".dlk");
+    for (i = 0; i < kutular.length; i++) (function(k, i){
+      var en = Math.min(hu * 0.9, hb * 1.15), cu = en * 0.24, boy = Math.min(hb * 0.93 - cu * 0.3, en * 1.05);
+      d = { kutu: k, en: en, boy: boy, acik: false, bosAn: 0, n: 0, zaman: 0, kafa: k.querySelector(".kf"), resim: k.querySelector("img"), puan: k.querySelector(".pu"), cekic: k.querySelector(".ck") };
+      k.style.width = en + "px"; k.style.height = hb * 0.96 + "px";
+      k.style.left = hu * (i % sut) + (hu - en) / 2 + "px";
+      k.style.top = ub + hb * Math.floor(i / sut) + "px";
+      k.querySelector(".cu").style.height = cu + "px";
+      var m = k.querySelector(".ma").style;
+      m.webkitBorderRadius = m.borderRadius = "0 0 50% 50% / 0 0 " + cu / 2 + "px " + cu / 2 + "px";
+      d.kafa.style.height = boy + "px"; d.kafa.style.bottom = -boy * 0.04 + "px";
+      d.cekic.style.fontSize = boy * 0.62 + "px"; d.cekic.style.left = en * 0.5 + "px"; d.cekic.style.top = hb * 0.08 + "px";
+      delikler.push(d);
+      (function(d){ oyunDokun(k, function(){ vur(d); }); })(d);
+    })(kutular[i], i);
+    if (durum === "bos") orta("Başla"); else if (durum === "oyun") orta(""); else { clearTimeout(bosluk); durum = "bos"; orta("Başla"); }
+    ust(); tur();
+  } };
+  setInterval(function(){ if (durum === "oyun") ust(); }, 250);
+})();
+(function(){
+  var o = el("oy-kim"), kafalar = [], yer = 0, donuyor = false, secili = 0, bosta = 0, adim = 0, kisa = false, cay = {}, no = 0, is = null, ISLER = [
+    ["☕ Çayı kim ısmarlıyor?", "☕ Çaylar senden!"],
+    ["☕ Kahveleri kim ısmarlıyor?", "☕ Kahveler senden!"],
+    ["🍰 Tatlıyı kim ısmarlıyor?", "🍰 Tatlılar senden!"]
+  ];
+  try { cay = JSON.parse(localStorage.getItem("kimPuan")) || {}; } catch (e) {}
+  // requestAnimationFrame yoksa zamanlayıcı
+  var kare = window.requestAnimationFrame || window.webkitRequestAnimationFrame || function(f){ setTimeout(f, 16); };
+  function ciz(){
+    for (var i = 0; i < kafalar.length; i++) {
+      var f = ((i - yer) % 5 + 7.5) % 5 - 2.5, u = Math.abs(f), b = 1 - Math.min(u, 2) * 0.2, k = kafalar[i];
+      oyunKaydir(k, "translate3d(" + f * adim + "px,0,0) scale(" + b.toFixed(3) + ")");
+      k.style.opacity = u > 2 ? Math.max(0, (2.5 - u) * 1.1).toFixed(2) : (1 - u * 0.225).toFixed(2);
+      k.style.zIndex = u < 0.5 ? 2 : 1;
+    }
+  }
+  function git(hedef, sure, bitince){
+    var bas = yer, t0 = Date.now(), benim = ++no;
+    (function don(){
+      if (benim !== no) return;
+      var p = Math.min(1, (Date.now() - t0) / sure), q = 1 - p;
+      yer = bas + (hedef - bas) * (1 - q * q * q);
+      ciz();
+      if (p < 1) kare(don); else { yer = ((Math.round(hedef) % 5) + 5) % 5; ciz(); bitince(); }
+    })();
+  }
+  function yaz(yazi, bul){
+    oyunUst("kim", kisa ? yazi : "");
+    el("oyalt").innerHTML = yazi; el("oyalt").className = "alt" + (bul ? " bul" : is ? " sor" : "");
+  }
+  function sayilar(){ for (var i = 0; i < 5; i++) kafalar[i].querySelector("u").innerHTML = (cay[i + 1] || 0) + " kez"; }
+  function bosBekle(sure){
+    clearTimeout(bosta);
+    bosta = setTimeout(function(){
+      if (donuyor) return;
+      if (secili) { kafalar[secili - 1].className = "cyk"; secili = 0; }
+      is = null; yaz("Dokun, kime çıkacak?");
+      donuyor = "bos";
+      git(yer + 1, 900, function(){ if (donuyor === "bos") donuyor = false; bosBekle(5000); });
+    }, sure);
+  }
+  function cevir(){
+    if (donuyor === true) return;
+    clearTimeout(bosta); donuyor = true;
+    if (secili) kafalar[secili - 1].className = "cyk";
+    secili = 0;
+    var eski = is;
+    do is = ISLER[Math.floor(Math.random() * ISLER.length)]; while (is === eski);
+    yaz(is[0]);
+    var s = Math.floor(Math.random() * 5), fark = ((s - yer) % 5 + 5) % 5;
+    git(yer + 40 + fark, 9000, function(){
+      donuyor = false; secili = s + 1;
+      cay[secili] = (cay[secili] || 0) + 1;
+      try { localStorage.setItem("kimPuan", JSON.stringify(cay)); } catch (e) {}
+      kafalar[s].className = "cyk sec"; sayilar();
+      yaz(is[1], true);
+      bosBekle(20000);
+    });
+  }
+  oyunDokun(o, cevir);
+  oyunlar.kim = { dur: function(){
+    no++; clearTimeout(bosta); donuyor = false; secili = 0; is = null; yer = ((Math.round(yer) % 5) + 5) % 5;
+  }, kur: function(w, h, yz){
+    var ub = 0, i, s = "", boy, alt;
+    kisa = h < 95; alt = kisa ? 0 : yz * 1.7;
+    boy = Math.min(h - ub - alt - yz * 1.5, w * 0.36);
+    adim = Math.min(w * 0.2, boy * 0.95);
+    for (i = 1; i <= 5; i++) s += '<div class="cyk"><div class="zp"><img src="kafalar/' + i + '.png"></div><u></u></div>';
+    o.innerHTML = s + '<div id="oyalt" class="alt"></div>';
+    kafalar = [].slice.call(o.querySelectorAll(".cyk"));
+    kafalar.forEach(function(k, i){
+      var en = boy * KAFA_EN[i + 1];
+      k.style.width = en + "px"; k.style.height = boy + "px"; k.style.marginLeft = -en / 2 + "px";
+      k.style.top = ub + (h - ub - alt - boy - yz * 1.3) / 2 + "px";
+      k.querySelector("u").style.top = boy + "px";
+    });
+    el("oyalt").style.display = kisa ? "none" : "block";
+    el("oyalt").style.fontSize = yz * 1.1 + "px";
+    if (secili) kafalar[secili - 1].className = "cyk sec";
+    sayilar(); yaz(secili ? is[1] : is ? is[0] : "Dokun, kime çıkacak?", !!secili); ciz();
+    if (!donuyor) bosBekle(secili ? 20000 : 5000);
+  } };
+})();
 takvim(trSaat(gercek())); sigdir();
 </script>
 </body>
