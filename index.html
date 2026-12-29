@@ -298,19 +298,19 @@ small{font-size:14px;color:#7d8a87}
 #oyunEkr{position:fixed;left:0;top:0;width:100%;height:100%;z-index:18;display:none;background:#1c1c1e;-webkit-box-sizing:border-box;box-sizing:border-box;padding:14px 12px 12px}
 #oykap{position:absolute;right:0;top:0;width:1.6em;text-align:right;font-style:normal;color:#fff;cursor:pointer}
 #oykap:after{content:"";position:absolute;left:-6px;right:-12px;top:-14px;bottom:-8px}
-/* canlı tv: dört küçük canlı ekran, dokununca tam ekran */
+/* canlı tv: tek ekran, kapalı başlar, dokununca kanal değiştirir */
 #tv{position:relative;width:100%;height:100%}
 .tbas{position:absolute;left:.5em;right:.5em;top:0;height:1.5em;line-height:1.45em;border-bottom:1px solid #3a3a3e;font-weight:700;color:#f2c66d;white-space:nowrap}
 .tbas b{position:absolute;right:0;top:0;color:#8e8e93;font-weight:600;cursor:pointer}
 .tbas b:after{content:"";position:absolute;left:-14px;right:-10px;top:-8px;bottom:-4px}
 #tvl{position:absolute;left:0;right:0;bottom:0;top:1.75em}
-.te{position:absolute;border-radius:.45em;overflow:hidden;white-space:nowrap;color:#fff;font-weight:700;background:#000;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.te video,.te canvas{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
-.te span{position:absolute;left:0;bottom:0;padding:.15em .5em;border-radius:0 .45em 0 0;background:rgba(0,0,0,.65);border-left:.25em solid #8e8e93;font-size:.75em;pointer-events:none}
+.te{position:relative;width:100%;height:100%;border-radius:.55em;overflow:hidden;white-space:nowrap;color:#fff;font-weight:700;background:#08090c;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.te video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.te span{position:absolute;left:0;bottom:0;padding:.18em .6em;border-radius:0 .5em 0 0;background:rgba(0,0,0,.72);border-left:.28em solid #8e8e93;font-size:.82em;pointer-events:none}
 .te.on span:after{content:" ●";color:#ff453a}
-.te em{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(0,0,0,.55);line-height:34px;font-size:15px;font-style:normal;text-align:center;text-indent:3px;pointer-events:none}
+.te em{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(0,0,0,.62);border:1px solid rgba(242,198,109,.45);line-height:52px;font-size:20px;font-style:normal;text-align:center;text-indent:3px;pointer-events:none}
 .te.on em{display:none}
-.te i{position:absolute;right:0;top:0;width:46px;height:42px;line-height:42px;font-size:22px;font-style:normal;text-align:center;background:rgba(0,0,0,.6);border-radius:0 0 0 .45em;display:none}
+.te i{position:absolute;right:0;top:0;width:48px;height:44px;line-height:44px;font-size:22px;font-style:normal;text-align:center;background:rgba(0,0,0,.65);border-radius:0 0 0 .5em;display:none}
 .te.on i{display:block}
 /* Kafaya Vur: babaya vurulursa tam ekran uyarı */
 #baba{position:fixed;left:0;top:0;width:100%;height:100%;z-index:30;display:none;overflow:hidden;text-align:center;background:#8f0f14;color:#fff;font-weight:800;white-space:nowrap;cursor:pointer;-webkit-user-select:none;user-select:none}
@@ -1834,156 +1834,198 @@ el("oyunEkr").addEventListener("mousedown", oyunSay, true);
     if (!donuyor) bosBekle(secili ? 20000 : 5000);
   } };
 })();
-// ---- canlı tv: TRT'nin kendi açık yayınları ----
-var TV = [["TRT 1", "trt1", "#ff5a52"], ["TRT Haber", "trthaber", "#4fc3f7"], ["TRT Spor", "trtspor1", "#3ddc84"], ["TRT Belgesel", "trtbelgesel", "#f2c66d"]];
-// tvSimdi: açık tek yayın (resim alınan ya da oynayan); tvZaman: kutuların son resim saati
-var tvSimdi = null, tvZaman = [0, 0, 0, 0], tvBekle = null, tvTel = Math.min(screen.width, screen.height) < 600;
+// ---- canlı tv: tek ekran, kapalı başlar, tek tıkla döner ----
+var TV = [
+  ["TRT 1", "trt1", "#ff5a52"],
+  ["TRT Haber", "trthaber", "#4fc3f7"],
+  ["TRT Spor", "trtspor1", "#3ddc84"],
+  ["TRT Belgesel", "trtbelgesel", "#f2c66d"]
+];
+var tvSimdi = null, tvKanal = -1, tvBekle = null, tvKurulu = false;
+
+function tvEkranKur(){
+  if (tvKurulu) return;
+  var d = document.createElement("div");
+  d.className = "te";
+  d.setAttribute("data-tv", "1");
+  d.innerHTML = "<em>▶</em><span>TV Kapalı</span><i>🔇</i>";
+  d.querySelector("span").style.borderLeftColor = "#8e8e93";
+  el("tvl").innerHTML = "";
+  el("tvl").appendChild(d);
+  tvKurulu = true;
+}
+
 function tvYay(k, w, h){
   if (!TV) return;
-  var ic = k.firstChild, yz = Math.max(10, Math.min(22, Math.floor(h * 0.1))), g = 5, i, d, s, sut, sat, e, b;
+  var ic = k.firstChild, yz = Math.max(10, Math.min(22, Math.floor(h * 0.1)));
   ic.className = "ic"; ic.style.webkitTransform = ic.style.transform = "none";
   ic.style.marginTop = "0"; ic.style.padding = "3px 4px 5px";
   ic.style.width = w + "px"; ic.style.height = h + "px"; ic.style.fontSize = yz + "px";
-  if (!el("tvl").firstChild) {
-    for (i = 0; i < TV.length; i++) {
-      d = document.createElement("div"); d.className = "te"; d.setAttribute("data-i", i);
-      d.innerHTML = "<canvas></canvas><em>▶</em><span>" + TV[i][0] + "</span><i>🔇</i>";
-      d.querySelector("span").style.borderLeftColor = TV[i][2];
-      el("tvl").appendChild(d);
-    }
-  }
-  // yüksek kutuda 2x2, alçakta 4 yan yana
-  sut = h > 220 ? 2 : 4; sat = TV.length / sut;
-  e = (w - 8 - g * (sut - 1)) / sut; b = (h - 8 - yz * 1.75 - g * (sat - 1)) / sat;
-  s = el("tvl").children;
-  for (i = 0; i < s.length; i++) {
-    s[i].style.left = (i % sut) * (e + g) + "px"; s[i].style.top = Math.floor(i / sut) * (b + g) + "px";
-    s[i].style.width = e + "px"; s[i].style.height = b + "px";
-  }
+  tvEkranKur();
   oyunBoyut();
 }
-// en düşük kalite
-function tvAdres(i){ return "https://tv-" + TV[i][1] + ".medya.trt.com.tr/master_360.m3u8"; }
+
+function tvAdres(i){
+  return "https://tv-" + TV[i][1] + ".medya.trt.com.tr/master_360.m3u8";
+}
+
 function tvVideo(sesli){
   var v = document.createElement("video");
-  v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
+  v.setAttribute("playsinline", "");
+  v.setAttribute("webkit-playsinline", "");
   if (!sesli) { v.setAttribute("muted", ""); v.muted = true; }
   return v;
 }
-// Safari yayını kendisi açar, diğer tarayıcılara hls.js gerekir (yalnızca ilk açılışta iner)
+
 function tvHlsAl(tamam, olmadi){
   if (window.Hls) return tamam();
   if (tvBekle) { tvBekle.push([tamam, olmadi]); return; }
   tvBekle = [[tamam, olmadi]];
   var s = document.createElement("script");
   function bitti(n){ var l = tvBekle; tvBekle = null; l.forEach(function(x){ x[n](); }); }
-  s.src = "hls.light.min.js"; s.onload = function(){ bitti(0); }; s.onerror = function(){ bitti(1); };
+  s.src = "hls.light.min.js";
+  s.onload = function(){ bitti(0); };
+  s.onerror = function(){ bitti(1); };
   document.body.appendChild(s);
 }
-// geri: yayını tamamen bırakan işlev
+
 function tvBagla(v, adres, ayar, olmadi){
   var hls = null, bitti = false;
   function hata(){ if (!bitti) olmadi(); }
   function oynat(){
     var p = v.play();
-    // tarayıcı sesli başlatmaya izin vermezse sessiz başlar
-    if (p && p["catch"]) p["catch"](function(e){ if (!bitti && !v.muted && e && e.name === "NotAllowedError") { v.muted = true; oynat(); } });
+    if (p && p["catch"]) p["catch"](function(e){
+      if (!bitti && !v.muted && e && e.name === "NotAllowedError") { v.muted = true; oynat(); }
+    });
   }
   if (/Apple/.test(navigator.vendor || "") && v.canPlayType("application/vnd.apple.mpegurl")) {
-    v.addEventListener("error", hata); v.src = adres; oynat();
+    v.addEventListener("error", hata);
+    v.src = adres;
+    oynat();
   } else tvHlsAl(function(){
     if (bitti) return;
     if (!Hls.isSupported()) return hata();
     hls = new Hls(ayar);
     hls.on(Hls.Events.ERROR, function(o, d){ if (d.fatal) hata(); });
-    hls.loadSource(adres); hls.attachMedia(v); oynat();
+    hls.loadSource(adres);
+    hls.attachMedia(v);
+    oynat();
   }, hata);
   return function(){
     bitti = true;
     if (hls) hls.destroy();
-    v.pause(); v.removeAttribute("src"); v.load();
+    v.pause();
+    v.removeAttribute("src");
+    v.load();
     if (v.parentNode) v.parentNode.removeChild(v);
   };
 }
-// ---- kutular: durunca resim, dokununca kendi kutusunda canlı yayın ----
-function tvKutu(i){ return el("tvl").children[i]; }
-function tvYaz(i, t){ tvKutu(i).querySelector("span").innerHTML = TV[i][0] + (t || ""); }
-// o anki kareyi kutuya resim olarak çizer
-function tvCiz(k){
-  var c = tvKutu(k.i).querySelector("canvas");
-  if (!k.v.videoWidth) return;
-  c.width = 640; c.height = Math.round(640 * k.v.videoHeight / k.v.videoWidth);
-  try { c.getContext("2d").drawImage(k.v, 0, 0, c.width, c.height); tvZaman[k.i] = Date.now(); } catch (e) {}
+
+function tvKutu(){
+  tvEkranKur();
+  return el("tvl").firstChild;
 }
-// yayını kapatır, bağlantı kalmaz; oynuyorsa son karesi kutuda kalır
+
 function tvDur(){
   var k = tvSimdi;
-  if (!k) return;
-  tvSimdi = null;
-  clearTimeout(k.sure); clearInterval(k.bak);
-  if (k.oynadi) tvCiz(k);
-  k.birak();
-  tvKutu(k.i).className = "te"; tvYaz(k.i);
+  tvKanal = -1;
+  if (k) {
+    tvSimdi = null;
+    clearTimeout(k.sure);
+    clearInterval(k.bak);
+    k.birak();
+  }
+  var kutu = tvKutu();
+  if (kutu) {
+    kutu.className = "te";
+    kutu.querySelector("span").innerHTML = "TV Kapalı";
+    kutu.querySelector("span").style.borderLeftColor = "#8e8e93";
+  }
   el("tvdur").innerHTML = "";
 }
+
 function tvAc(i, sesli, ayar, oynadi, olmadi){
-  var k = { i: i, v: tvVideo(sesli), oynadi: false, birak: function(){} }, kutu = tvKutu(i);
+  var k = { i: i, v: tvVideo(sesli), oynadi: false, canli: true, birak: function(){}, bak: 0 };
+  var kutu = tvKutu();
   function hata(){ if (k === tvSimdi) olmadi(k); }
   tvSimdi = k;
-  // görüntü gelene kadar resim üstte kalır
-  kutu.insertBefore(k.v, kutu.firstChild);
-  k.v.addEventListener("playing", function(){ if (k === tvSimdi && !k.oynadi) { k.oynadi = true; clearTimeout(k.sure); oynadi(k); } });
+  kutu.insertBefore(k.v, kutu.querySelector("em"));
+  k.v.addEventListener("playing", function(){
+    if (k === tvSimdi && !k.oynadi) {
+      k.oynadi = true;
+      clearTimeout(k.sure);
+      oynadi(k);
+    }
+  });
   k.sure = setTimeout(hata, 15000);
   k.birak = tvBagla(k.v, tvAdres(i), ayar, function(){ setTimeout(hata, 0); });
   return k;
 }
-// sırayla her kanaldan tek kare alır, 10 dakikada bir yeniler; telefonda yalnızca bir kez
-function tvResimBak(){
-  var i, simdi = Date.now();
-  if (tvSimdi || document.hidden || el("oyunEkr").style.display === "block") return;
-  for (i = 0; i < TV.length; i++) if (tvZaman[i] ? !tvTel && simdi - tvZaman[i] > 600000 : true) break;
-  if (i === TV.length) return;
-  tvAc(i, false, { maxBufferLength: 1, liveSyncDuration: 18 }, function(k){
-    // ilk kare siyah çıkmasın diye az bekler
-    k.sure = setTimeout(function(){ if (k === tvSimdi) { tvDur(); tvResimBak(); } }, 400);
-  }, function(){
-    // açılmayan kanal 1 dakika sonra yeniden denenir
-    tvDur(); tvZaman[i] = Date.now() - (tvTel ? 0 : 540000); tvResimBak();
-  });
-}
+
 function tvOynat(i){
-  var kutu = tvKutu(i), k;
-  tvDur();
-  if (calmali) radyoDur("");
-  kutu.className = "te on"; kutu.querySelector("i").innerHTML = "🔊"; tvYaz(i, " açılıyor…");
+  var kutu = tvKutu(), kanal = TV[i], k;
+  if (tvSimdi) {
+    tvSimdi.birak();
+    clearTimeout(tvSimdi.sure);
+    clearInterval(tvSimdi.bak);
+    tvSimdi = null;
+  }
+  if (typeof calmali !== "undefined" && calmali && typeof radyoDur === "function") radyoDur("");
+  tvKanal = i;
+  kutu.className = "te on";
+  kutu.querySelector("span").style.borderLeftColor = kanal[2];
+  kutu.querySelector("span").innerHTML = kanal[0] + " açılıyor…";
+  kutu.querySelector("i").innerHTML = "🔊";
   el("tvdur").innerHTML = "Durdur";
-  k = tvAc(i, true, { maxBufferLength: 6, backBufferLength: 5, liveSyncDuration: 18 }, function(k){
-    kutu.insertBefore(k.v, kutu.querySelector("em")); tvYaz(i);
+
+  k = tvAc(i, true, { maxBufferLength: 6, backBufferLength: 5, liveSyncDuration: 18 }, function(){
+    if (tvSimdi === k) kutu.querySelector("span").innerHTML = kanal[0];
   }, function(){
-    tvDur(); tvYaz(i, " açılamadı");
-    setTimeout(function(){ if (!tvSimdi || tvSimdi.i !== i) tvYaz(i); }, 5000);
+    if (tvSimdi !== k) return;
+    tvDur();
+    kutu.querySelector("span").innerHTML = kanal[0] + " açılamadı";
+    setTimeout(function(){ if (!tvSimdi) kutu.querySelector("span").innerHTML = "TV Kapalı"; }, 3000);
   });
-  k.canli = true;
-  // radyo başlarsa televizyon susar
-  k.bak = setInterval(function(){ if (calmali && !k.v.muted) k.v.muted = true; kutu.querySelector("i").innerHTML = k.v.muted ? "🔇" : "🔊"; }, 500);
+
+  k.bak = setInterval(function(){
+    if (!tvSimdi || tvSimdi !== k) return;
+    if (typeof calmali !== "undefined" && calmali && !k.v.muted) k.v.muted = true;
+    kutu.querySelector("i").innerHTML = k.v.muted ? "🔇" : "🔊";
+  }, 500);
 }
+
+function tvSonrakiTik(){
+  if (tvKanal < 0) {
+    tvOynat(0);
+  } else if (tvKanal + 1 < TV.length) {
+    tvOynat(tvKanal + 1);
+  } else {
+    tvDur();
+  }
+}
+
 function tvSes(sessiz){
   if (!tvSimdi || !tvSimdi.canli) return;
-  if (!sessiz && calmali) radyoDur("");
+  if (!sessiz && typeof calmali !== "undefined" && calmali && typeof radyoDur === "function") radyoDur("");
   tvSimdi.v.muted = sessiz;
-  tvKutu(tvSimdi.i).querySelector("i").innerHTML = sessiz ? "🔇" : "🔊";
+  tvKutu().querySelector("i").innerHTML = sessiz ? "🔇" : "🔊";
 }
+
+function tvResimBak(){
+  /* Kapalı başlangıç modunda otomatik önizleme kapalı */
+}
+
 el("tvl").addEventListener("click", function(e){
-  var i = e.target.getAttribute("data-i"), ayni = tvSimdi && tvSimdi.canli;
-  if (e.target.nodeName === "I") { if (ayni) tvSes(!tvSimdi.v.muted); return; }
-  if (i === null) return;
-  // oynayan kutuya dokununca durur, başka kutuya dokununca o başlar
-  if (ayni && tvSimdi.i === +i) { tvDur(); tvResimBak(); } else tvOynat(+i);
+  if (e.target && e.target.nodeName === "I") {
+    if (tvSimdi && tvSimdi.canli) tvSes(!tvSimdi.v.muted);
+    return;
+  }
+  tvSonrakiTik();
 });
-el("tvdur").addEventListener("click", function(){ if (tvSimdi && tvSimdi.canli) { tvDur(); tvResimBak(); } });
-document.addEventListener("visibilitychange", function(){ if (document.hidden) tvDur(); else tvResimBak(); });
-setTimeout(tvResimBak, 3000);
-setInterval(tvResimBak, 30000);
+el("tvdur").addEventListener("click", function(){ tvDur(); });
+document.addEventListener("visibilitychange", function(){ if (document.hidden) tvDur(); });
+
+tvEkranKur();
 
 takvim(trSaat(gercek())); sigdir();
 </script>
