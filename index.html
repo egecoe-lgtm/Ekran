@@ -214,7 +214,6 @@ small{font-size:14px;color:#7d8a87}
 /* X gündemi ve Google Trends: tek kutuda ilk 5'er; dikeyde alt alta, yatayda yan yana */
 #kX .ic{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
 .yatay #kX .ic{-webkit-flex-direction:row;flex-direction:row}
-#eklenecek{height:100%;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;font-size:1.3em;font-weight:700;color:#8e8e93}
 #gundem,#trend{-webkit-flex:1;flex:1;min-width:0;min-height:0;overflow:hidden;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center;text-align:center}
 .lb{-webkit-flex:1.2;flex:1.2;min-height:0;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin:0 .5em;border-bottom:1px solid #3a3a3e;color:#f2c66d;font-weight:700;white-space:nowrap}
 .lg{-webkit-flex:5;flex:5;min-height:0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;text-align:left}
@@ -244,8 +243,36 @@ small{font-size:14px;color:#7d8a87}
 .bas-imza{cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .imza.bas-imza:after,#imza:after{content:"";position:absolute;left:-14px;right:-14px;top:-14px;bottom:-14px}
 #telif span{display:inline-block;padding:14px 24px 0;pointer-events:auto}
-#kMac .mi{display:block;font-family:"Snell Roundhand","Dancing Script","Bradley Hand",cursive;font-style:normal;font-weight:700;font-size:.85em;line-height:1.2;color:#ff6b5e;padding:0}
-#kMac .kisa .mo{line-height:1}#kMac .kisa .mo b{font-size:1.3em}#kMac .kisa .mo span{font-size:.72em}#kMac .kisa .mi{font-size:.75em;line-height:1}
+/* maç kutusu imzası: skor şeridinin sağ altında küçük */
+#kMac #lig{position:relative;left:0;right:0;bottom:0}
+#kMac #lig #ligakis{box-sizing:border-box;padding-bottom:.65em}
+#kMac .mi{position:absolute;right:.7em;bottom:.15em;font-family:"Snell Roundhand","Dancing Script","Bradley Hand",cursive;font-style:normal;font-weight:700;font-size:.62em;line-height:1.1;color:#ff453a}
+#kMac .mi:after{content:"";position:absolute;left:-20px;right:-10px;top:-20px;bottom:-10px}
+#kMac .kisa #lig #ligakis{padding:0 5em 0 0}
+/* geri sayım kutusu: iki sütun; dikeyde ad üstte süre altta, yatayda tek satır */
+#sayim{height:100%;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+#sayim .lb{-webkit-flex:1.3;flex:1.3}
+.sg{-webkit-flex:9.2;flex:9.2;min-height:0;display:-webkit-flex;display:flex}
+.sg>div{-webkit-flex:1;flex:1;width:0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+.sr{-webkit-flex:1;flex:1;min-height:0;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:0 .5em;white-space:nowrap;line-height:1.15;color:#b9b6ac}
+.sr em{-webkit-flex:none;flex:none;width:1.25em;margin-right:.3em;font-style:normal;font-size:1.6em;line-height:1;text-align:center}
+.sr .sm{-webkit-flex:1;flex:1;min-width:0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+.sr span{overflow:hidden;text-overflow:ellipsis;font-size:.9em}
+.sr b{font-weight:700;font-size:1.25em;color:#fff}
+.sr i{font-style:normal;font-weight:500;font-size:.7em;color:#8e8e93;margin:0 .45em 0 .15em}
+.yatay .sr i{margin-right:.3em}.yatay .sr i:last-child{margin-right:0}
+.sr i:last-child{margin-right:0}
+.sr.ilk b{color:#f2c66d}.sr.hs b{color:#3ddc84}
+.sy{-webkit-flex:1.3;flex:1.3;min-height:0;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin:0 .5em;border-top:1px solid #3a3a3e;color:#d8d4c8}
+.sy b{color:#fff}
+.sy div{-webkit-flex:1;flex:1;height:.5em;margin:0 .6em;border-radius:.25em;background:#3a3a3e;overflow:hidden}
+.sy div div{height:100%;margin:0;background:#f2c66d}
+.yatay #sayim .lb,.yatay .sy{-webkit-flex:1.1;flex:1.1}
+.yatay .sg{-webkit-flex:4;flex:4}
+.yatay .sr em{font-size:1em;width:1.3em;margin-right:.35em}
+.yatay .sr .sm{-webkit-flex-direction:row;flex-direction:row;-webkit-align-items:center;align-items:center}
+.yatay .sr span{-webkit-flex:1;flex:1;min-width:0;font-size:1em}
+.yatay .sr b{-webkit-flex:none;flex:none;font-size:1em}
 </style>
 </head>
 <body>
@@ -259,10 +286,10 @@ small{font-size:14px;color:#7d8a87}
 <div class="k" id="kMoto"><div class="ic"><div id="moto">Motosiklet durumu hesaplanıyor</div></div></div>
 <div class="k" id="kHava"><div class="ic"><h2 id="yerAd">Bursa Nilüfer</h2><span id="derece">--°</span> <span id="durum">Yükleniyor</span><div id="detay" class="satir"></div></div></div>
 <div class="k" id="kPiyasa"><div class="ic"><h2>Piyasalar</h2><div id="btc" class="satir">Bitcoin</div><div id="altin" class="satir">Altın</div><div id="ata" class="satir">Ata lira</div><div id="doviz" class="satir">Dolar</div><div id="brent" class="satir">Brent</div><div id="bist" class="satir">BIST 100</div><small id="bilgi"></small></div></div>
-<div class="k" id="kMac"><div class="ic"><div id="mac">Maç yükleniyor</div><div id="lig"><div id="ligakis">Sonuçlar yükleniyor</div></div></div></div>
+<div class="k" id="kMac"><div class="ic"><div id="mac">Maç yükleniyor</div><div id="lig"><div id="ligakis">Sonuçlar yükleniyor</div><i class="mi bas-imza">by İlbey İkiz</i></div></div></div>
 <div class="k" id="kTakvim"><div class="ic"><h2 id="ay"></h2><table id="takvim"></table></div></div>
 <div class="k" id="kX"><div class="ic"><div id="gundem">X gündemi yükleniyor</div><div id="trend">Google Trends yükleniyor</div></div></div>
-<div class="k" id="kTr"><div class="ic"><div id="eklenecek">EKLENECEK</div></div></div>
+<div class="k" id="kTr"><div class="ic"><div id="sayim"></div></div></div>
 <div class="k" id="kHaber"><div id="haber"><div id="akis">Haberler yükleniyor</div></div></div>
 <div class="k" id="kOlay"><div id="olay" class="yazi">Tarihte bugün yükleniyor</div></div>
 <div class="k" id="kGun"><div class="ic"><table id="gunler"></table></div><div class="imza">by Oz</div></div>
@@ -454,7 +481,6 @@ function piyasa(){
 var ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/";
 var TAKIMLAR = { "436": "Fenerbahçe", "997": "Trabzonspor", "132335": "Amedspor", "102": "Villarreal", "996": "Gençlerbirliği",
   "1068": "Atletico Madrid", "7648": "Konyaspor", "11429": "Samsunspor" };
-var MAC_IMZA = '<i class="mi bas-imza">by İlbey İkiz</i>';
 var FB = "436", macZamani = 0, macBitti = false, sonSorgu = 0, sonrakiYazi = "";
 // Safari 9 için tarihi elle çözümle
 function tarihCoz(s){
@@ -740,7 +766,9 @@ function sigdir(){
       sigYazi("olay", w, h);
     } else if (p[0] === "kPiyasa") {
       piyasaYay(k.firstChild, w, h);
-    } else if (p[0] === "kX" || p[0] === "kTr") {
+    } else if (p[0] === "kTr") {
+      sayimYay(k.firstChild, w, h);
+    } else if (p[0] === "kX") {
       listeYay(k.firstChild, w, h);
     } else if (/^k(Hava|Piyasa|Moto)$/.test(p[0])) {
       yay(p[0], k.firstChild, w, h);
@@ -1424,7 +1452,7 @@ function macTaraf(ad, id){
 }
 function macUst(ev, evId, dep, depId, orta, alt, canli){
   return '<div class="mk">' + macTaraf(ev, evId) + '<div class="mo"><b>' + orta + '</b><span class="' + (canli ? "canli" : "") + '">' + alt +
-    "</span>" + MAC_IMZA + "</div>" + macTaraf(dep, depId) + "</div>";
+    "</span></div>" + macTaraf(dep, depId) + "</div>";
 }
 function sonrakiler(sonra){
   var h = "", n = 0, i, m, t, evde, rakip;
@@ -1451,7 +1479,7 @@ function yedek(){
       return;
     }
   }
-  el("mac").innerHTML = "Maç bilgisi alınamadı" + MAC_IMZA;
+  el("mac").innerHTML = "Maç bilgisi alınamadı";
 }
 function macCiz(e){
   var t = takimlar(e), durum = e.competitions[0].status || e.status, tip = durum.type;
@@ -1503,6 +1531,55 @@ function kafaGel(n){
     for (var n = 1; n <= 5; n++) { new Image().src = "kafalar/" + n + ".png"; new Image().src = "kafalar/" + n + "a.png"; }
   }, 5000);
 })();
+// ---- geri sayımlar ----
+// dini günler Diyanet takviminden; yeni yılın tarihleri açıklanınca buraya eklenir
+var DINI = [["Ramazan Başlangıcı", 2027, 2, 8], ["Ramazan Bayramı", 2027, 3, 9], ["Kurban Bayramı", 2027, 5, 16]];
+// her yıl aynı gün: [ad, ay, gün]
+var SABIT = [["Yılbaşı", 1, 1], ["Sevgililer Günü", 2, 14], ["Baharın İlk Günü", 3, 20]];
+var GUN = 86400000, sayimEski = "";
+function trAn(y, a, g){ return Date.UTC(y, a - 1, g, -3); }
+// ayın n. pazarı
+function pazar(y, a, n){ return (7 - new Date(Date.UTC(y, a - 1, 1)).getUTCDay()) % 7 + 1 + (n - 1) * 7; }
+function kalanGun(ms){ return Math.ceil(ms / GUN) + "<i>gün</i>"; }
+function kalanSaat(ms){
+  var dk = Math.max(0, Math.ceil(ms / 60000)), sa = Math.floor(dk / 60);
+  return (sa ? sa + "<i>saat</i>" : "") + dk % 60 + "<i>dk</i>";
+}
+var SAYIM_IKON = { "Yılbaşı": "🎄", "Ramazan Başlangıcı": "🌙", "Sevgililer Günü": "❤️", "Ramazan Bayramı": "🍬", "Baharın İlk Günü": "🌸",
+  "Anneler Günü": "💐", "Kurban Bayramı": "🐄", "Hafta sonuna": "😎", "Pazartesiye": "😩" };
+function sayimSatir(ad, deger, sinif){
+  return '<div class="sr ' + (sinif || "") + '"><em>' + (SAYIM_IKON[ad] || "📅") + '</em><div class="sm"><span>' + ad + "</span><b>" + deger + "</b></div></div>";
+}
+function sayimYaz(){
+  var simdi = gercek(), t = trSaat(simdi), y = t.getFullYear(), g = t.getDay(), l = [], satirlar = [], eklenen = {}, i, j;
+  for (i = y; i <= y + 1; i++) {
+    for (j = 0; j < SABIT.length; j++) l.push([SABIT[j][0], trAn(i, SABIT[j][1], SABIT[j][2])]);
+    l.push(["Anneler Günü", trAn(i, 5, pazar(i, 5, 2))]);
+  }
+  for (i = 0; i < DINI.length; i++) l.push([DINI[i][0], trAn(DINI[i][1], DINI[i][2], DINI[i][3])]);
+  l = l.filter(function(e){ return e[1] + GUN > simdi; }).sort(function(a, b){ return a[1] - b[1]; });
+  for (i = 0; i < l.length && satirlar.length < 7; i++) {
+    if (eklenen[l[i][0]]) continue;
+    eklenen[l[i][0]] = 1;
+    satirlar.push(sayimSatir(l[i][0], l[i][1] <= simdi ? "BUGÜN! 🎉" : kalanGun(l[i][1] - simdi), satirlar.length ? "" : "ilk"));
+  }
+  // hafta sonu cuma 18:00'de başlar, pazar gece biter
+  var bugun = trAn(y, t.getMonth() + 1, t.getDate()), cuma = bugun + ((12 - g) % 7) * GUN + 18 * 3600000;
+  if (g === 6 || g === 0 || (g === 5 && simdi >= cuma)) satirlar.push(sayimSatir("Pazartesiye", kalanSaat(bugun + ((8 - g) % 7) * GUN - simdi), "hs"));
+  else satirlar.push(sayimSatir("Hafta sonuna", kalanSaat(cuma - simdi), "hs"));
+  var yari = Math.ceil(satirlar.length / 2), oran = (simdi - trAn(y, 1, 1)) / (trAn(y + 1, 1, 1) - trAn(y, 1, 1)) * 100;
+  var h = '<div class="lb">Geri Sayım</div><div class="sg"><div>' + satirlar.slice(0, yari).join("") + "</div><div>" + satirlar.slice(yari).join("") + "</div></div>" +
+    '<div class="sy">' + y + '<div><div style="width:' + oran.toFixed(1) + '%"></div></div><b>%' + (Math.floor(oran * 10) / 10).toFixed(1).replace(".", ",") + "</b></div>";
+  if (h !== sayimEski) el("sayim").innerHTML = sayimEski = h;
+}
+function sayimYay(ic, w, h){
+  ic.className = "ic";
+  ic.style.webkitTransform = ic.style.transform = "none";
+  ic.style.marginTop = "0"; ic.style.padding = "3px 4px 5px";
+  ic.style.width = w + "px"; ic.style.height = h + "px";
+  ic.style.fontSize = Math.floor(document.body.className ? Math.min((h - 8) / 6.2 * 0.72, w / 32) : Math.min((h - 8) / 11.8 * 0.8, w / 25)) + "px";
+}
+sayimYaz(); setInterval(sayimYaz, 1000);
 takvim(trSaat(gercek())); sigdir();
 </script>
 </body>
