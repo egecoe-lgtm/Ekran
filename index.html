@@ -292,11 +292,21 @@ small{font-size:14px;color:#7d8a87}
 #oyun .alt{position:absolute;left:0;right:0;bottom:0;text-align:center;white-space:nowrap;font-weight:700;color:#8e8e93}
 #oyun .alt.bul{color:#f2c66d}
 #oyun .alt.sor{color:#fff}
+/* Kafaya Vur: babaya vurulursa tam ekran uyarı */
+#baba{position:fixed;left:0;top:0;width:100%;height:100%;z-index:30;display:none;overflow:hidden;text-align:center;background:#8f0f14;color:#fff;font-weight:800;white-space:nowrap;cursor:pointer;-webkit-user-select:none;user-select:none}
+#baba.gel{display:block;-webkit-animation:babagel .45s ease-out both;animation:babagel .45s ease-out both}
+#baba p{position:absolute;left:0;right:0;margin:0;line-height:1.1}
+#baba .kb{top:5%;font-size:11vmin;color:#f2c66d}
+#baba .el{bottom:7%;font-size:7.2vmin}
+#baba img{position:absolute;left:50%;top:20%;height:56%;-webkit-transform:translateX(-50%);transform:translateX(-50%)}
+@-webkit-keyframes babagel{0%{-webkit-transform:scale(1.25)}35%{-webkit-transform:translateX(-2%)}55%{-webkit-transform:translateX(2%)}75%{-webkit-transform:translateX(-1%)}100%{-webkit-transform:none}}
+@keyframes babagel{0%{transform:scale(1.25)}35%{transform:translateX(-2%)}55%{transform:translateX(2%)}75%{transform:translateX(-1%)}100%{transform:none}}
 </style>
 </head>
 <body>
 <div id="telif"><span>© 2026 Kalelioğlu</span></div>
 <div id="kafa"></div>
+<div id="baba"><p class="kb">KAYBETTİNİZ!</p><img alt="" src="kafalar/5.png"><p class="el">Babaya el kalkmaz! ☝️</p></div>
 <div id="ekran">
 <div class="k" id="kSaat"><div class="ic"><div id="saat">--:--:--</div><div id="tarih"></div></div><div id="play"><i></i></div><div id="radyoAd"></div></div>
 <div class="k" id="kMot"><div class="ic"><div id="motivasyon">Günün yazısı hazırlanıyor</div></div></div>
@@ -1585,7 +1595,7 @@ oyunlar = {};
   });
 });
 (function(){
-  var SURE = 30, o = el("oy-vur"), delikler = [], durum = "bos", puan = 0, bitis = 0, sonAn = 0, rekor = 0, SES = ["GÜM! 💫", "PAT! ⭐", "BONK! 💫", "TAK! ⭐"], sayac = 0, bosluk = 0;
+  var SURE = 30, BABA = 5, o = el("oy-vur"), delikler = [], durum = "bos", puan = 0, bitis = 0, sonAn = 0, rekor = 0, SES = ["GÜM! 💫", "PAT! ⭐", "BONK! 💫", "TAK! ⭐"], sayac = 0, bosluk = 0;
   try { rekor = parseInt(localStorage.getItem("kafaRekor"), 10) || 0; } catch (e) {}
   function ust(){
     var kalan = Math.max(0, Math.ceil((bitis - Date.now()) / 1000));
@@ -1641,11 +1651,30 @@ oyunlar = {};
     orta(puan + " kafaya vurdun" + (yeni ? ", yeni rekor! 🏆" : "!"), true);
     bosluk = setTimeout(function(){ durum = "bos"; orta("Başla"); tur(); }, 7000);
   }
+  // babaya vuran kaybeder: puan yanar, rekora yazılmaz
+  function kaybet(){
+    durum = "uyari"; sonAn = Date.now();
+    clearTimeout(sayac); clearTimeout(bosluk);
+    delikler.forEach(function(d){ clearTimeout(d.zaman); });
+    bosluk = setTimeout(function(){
+      el("baba").className = "gel";
+      bosluk = setTimeout(uyariKapat, 5000);
+    }, 220);
+  }
+  function uyariKapat(){
+    if (durum !== "uyari") return;
+    clearTimeout(bosluk);
+    el("baba").className = "";
+    delikler.forEach(kapat);
+    durum = "bos"; puan = 0; orta("Başla"); ust(); tur();
+  }
+  oyunDokun(el("baba"), function(){ if (Date.now() - sonAn > 1500) uyariKapat(); });
   function oynat(e, ad){ e.className = ad; e.offsetWidth; e.className = ad + " var"; }
   function vur(d){
     if (durum !== "oyun") return;
     oynat(d.cekic, "ck");
     if (!d.acik) return;
+    if (d.n === BABA) return kaybet();
     clearTimeout(d.zaman);
     d.acik = false; d.bosAn = Date.now() + 700;
     d.kutu.className = "dlk acik vur";
@@ -1681,8 +1710,8 @@ oyunlar = {};
       delikler.push(d);
       (function(d){ oyunDokun(k, function(){ vur(d); }); })(d);
     })(kutular[i], i);
-    if (durum === "bos") orta("Başla"); else if (durum === "oyun") orta(""); else { clearTimeout(bosluk); durum = "bos"; orta("Başla"); }
-    ust(); tur();
+    if (durum === "bos") orta("Başla"); else if (durum === "oyun" || durum === "uyari") orta(""); else { clearTimeout(bosluk); durum = "bos"; orta("Başla"); }
+    ust(); if (durum !== "uyari") tur();
   } };
   setInterval(function(){ if (durum === "oyun") ust(); }, 250);
 })();
