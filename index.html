@@ -1836,10 +1836,17 @@ el("oyunEkr").addEventListener("mousedown", oyunSay, true);
 })();
 // ---- canlı tv: tek ekran, kapalı başlar, tek tıkla döner ----
 var TV = [
-  ["TRT 1", "trt1", "#ff5a52"],
-  ["TRT Haber", "trthaber", "#4fc3f7"],
-  ["TRT Spor", "trtspor1", "#3ddc84"],
-  ["TRT Belgesel", "trtbelgesel", "#f2c66d"]
+  ["TRT 1", "https://tv-trt1.medya.trt.com.tr/master_360.m3u8", "#ff5a52"],
+  ["TRT Haber", "https://tv-trthaber.medya.trt.com.tr/master_360.m3u8", "#4fc3f7"],
+  ["TRT 2", "https://tv-trt2.medya.trt.com.tr/master_360.m3u8", "#a78bfa"],
+  ["TRT Spor", "https://tv-trtspor1.medya.trt.com.tr/master_360.m3u8", "#3ddc84"],
+  ["TRT Belgesel", "https://tv-trtbelgesel.medya.trt.com.tr/master_360.m3u8", "#f2c66d"],
+  ["NTV", "https://dogus-live.daioncdn.net/ntv/ntv.m3u8", "#00b4d8"],
+  ["CNN Türk", "https://live.duhnet.tv/S2/HLS_LIVE/cnnturknp/playlist.m3u8", "#e63946"],
+  ["Habertürk", "https://ciner-live.daioncdn.net/haberturktv/haberturktv.m3u8", "#fb8500"],
+  ["ATV", "https://trkvz-live.daioncdn.net/atv/atv.m3u8", "#e9c46a"],
+  ["Sözcü TV", "https://szctv-live.daioncdn.net/szctv/szctv.m3u8", "#ff4d6d"],
+  ["Koza TV", "", "#8e8e93"]
 ];
 var tvSimdi = null, tvKanal = -1, tvBekle = null, tvKurulu = false;
 
@@ -1866,7 +1873,9 @@ function tvYay(k, w, h){
 }
 
 function tvAdres(i){
-  return "https://tv-" + TV[i][1] + ".medya.trt.com.tr/master_360.m3u8";
+  var u = TV[i][1];
+  if (!u) return "";
+  return u.indexOf("http") === 0 ? u : "https://tv-" + u + ".medya.trt.com.tr/master_360.m3u8";
 }
 
 function tvVideo(sesli){
@@ -1947,8 +1956,13 @@ function tvDur(){
 function tvAc(i, sesli, ayar, oynadi, olmadi){
   var k = { i: i, v: tvVideo(sesli), oynadi: false, canli: true, birak: function(){}, bak: 0 };
   var kutu = tvKutu();
+  var adres = tvAdres(i);
   function hata(){ if (k === tvSimdi) olmadi(k); }
   tvSimdi = k;
+  if (!adres) {
+    setTimeout(hata, 50);
+    return k;
+  }
   kutu.insertBefore(k.v, kutu.querySelector("em"));
   k.v.addEventListener("playing", function(){
     if (k === tvSimdi && !k.oynadi) {
@@ -1958,7 +1972,7 @@ function tvAc(i, sesli, ayar, oynadi, olmadi){
     }
   });
   k.sure = setTimeout(hata, 15000);
-  k.birak = tvBagla(k.v, tvAdres(i), ayar, function(){ setTimeout(hata, 0); });
+  k.birak = tvBagla(k.v, adres, ayar, function(){ setTimeout(hata, 0); });
   return k;
 }
 
