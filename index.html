@@ -78,9 +78,6 @@ small{font-size:14px;color:#7d8a87}
 #depakis,#soz{font-size:24px !important}.yatay #depakis,.yatay #soz{font-size:18px !important}
 #play{width:46px;height:46px;border-radius:23px}
 #play i,#play.caliyor i{left:17px;top:12px;border-width:11px 0 11px 17px}
-.madde.yeni{color:#f2c66d;-webkit-animation:gel .7s ease-in-out 8 alternate;animation:gel .7s ease-in-out 8 alternate}
-@-webkit-keyframes gel{from{-webkit-transform:translate(0,0)}to{-webkit-transform:translate(18px,0)}}
-@keyframes gel{from{transform:translate(0,0)}to{transform:translate(18px,0)}}
 #mac table.m{table-layout:fixed;width:100%}#mac .m td{padding:1px 0;white-space:nowrap;overflow:hidden;vertical-align:middle;text-align:center}
 #mac .m td.l{width:34px}#mac .m img{width:24px;height:24px;margin:0}#mac .ust td{font-size:19px}#mac .ust img{width:32px;height:32px}
 #ligakis{display:block;left:0 !important;text-align:center;overflow:hidden;text-overflow:ellipsis}
@@ -214,10 +211,45 @@ small{font-size:14px;color:#7d8a87}
 #kMac #ligakis b{-webkit-flex:none;flex:none;margin:0 .6em;color:#f2c66d;font-size:1.15em}
 #kMac #ligakis.uzun span{font-size:.8em}
 #kMac #ligakis i{-webkit-flex:1;flex:1;font-style:normal;text-align:center}
+/* X gündemi ve Google Trends: tek kutuda hizalı sıralama listesi */
+#gundem,#trend{height:100%;overflow:hidden;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center;text-align:center}
+.lb{-webkit-flex:1.2;flex:1.2;min-height:0;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin:0 .5em;border-bottom:1px solid #3a3a3e;color:#f2c66d;font-weight:700;white-space:nowrap}
+.lg{-webkit-flex:10;flex:10;min-height:0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;text-align:left}
+.ls{-webkit-flex:1;flex:1;min-width:0;min-height:0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+.yatay .lg{-webkit-flex:5;flex:5;-webkit-flex-direction:row;flex-direction:row}
+.lr{-webkit-flex:1;flex:1;min-height:0;box-sizing:border-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;overflow:hidden;padding:0 .5em;line-height:1.15;white-space:nowrap;color:#d8d4c8}
+.lr .no{-webkit-flex:none;flex:none;width:1.2em;text-align:right;color:#8e8e93;font-weight:600}
+.lr .yz{-webkit-flex:1;flex:1;min-width:0;padding-left:.6em;overflow:hidden;text-overflow:ellipsis}
+.lr .dg{-webkit-flex:none;flex:none;padding-left:.5em;font-size:.75em;font-weight:700;color:#f2c66d}
+.lr .dg.yukari{color:#3ddc84}.lr .dg.asagi{color:#ff5a52}
+.lr.ilk{color:#fff;font-weight:700}
+.lr.ilk .no{color:#f2c66d;font-weight:700}
+/* imzaya basınca zıplayarak gelen kafa */
+#kafa{position:fixed;left:0;top:0;width:100%;height:100%;z-index:20;overflow:hidden;pointer-events:none;display:none}
+#kafa.gel{display:block}
+#kafa .yol{position:absolute;left:0;top:0;width:100%;height:100%;-webkit-animation:kafagel 3.6s linear both;animation:kafagel 3.6s linear both}
+#kafa .bas3{position:absolute;-webkit-perspective:1100px;perspective:1100px}
+#kafa .don{position:absolute;left:0;top:0;width:100%;height:100%;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;-webkit-animation:kafadon .9s ease-in-out infinite alternate;animation:kafadon .9s ease-in-out infinite alternate}
+#kafa img{position:absolute;left:0;top:0;width:100%;height:100%}
+#kafa .a1{-webkit-transform:translateZ(-24px);transform:translateZ(-24px)}
+#kafa .a2{-webkit-transform:translateZ(-16px);transform:translateZ(-16px)}
+#kafa .a3{-webkit-transform:translateZ(-8px);transform:translateZ(-8px)}
+@-webkit-keyframes kafagel{0%{-webkit-transform:translate3d(0,100%,0);-webkit-animation-timing-function:ease-out}14%{-webkit-transform:translate3d(0,-14%,0);-webkit-animation-timing-function:ease-in}23%{-webkit-transform:translate3d(0,0,0);-webkit-animation-timing-function:ease-out}32%{-webkit-transform:translate3d(0,-10%,0);-webkit-animation-timing-function:ease-in}41%{-webkit-transform:translate3d(0,0,0);-webkit-animation-timing-function:ease-out}48%{-webkit-transform:translate3d(0,-5%,0);-webkit-animation-timing-function:ease-in}55%,80%{-webkit-transform:translate3d(0,0,0);-webkit-animation-timing-function:ease-out}88%{-webkit-transform:translate3d(0,-10%,0);-webkit-animation-timing-function:ease-in}100%{-webkit-transform:translate3d(0,100%,0)}}
+@keyframes kafagel{0%{transform:translate3d(0,100%,0);animation-timing-function:ease-out}14%{transform:translate3d(0,-14%,0);animation-timing-function:ease-in}23%{transform:translate3d(0,0,0);animation-timing-function:ease-out}32%{transform:translate3d(0,-10%,0);animation-timing-function:ease-in}41%{transform:translate3d(0,0,0);animation-timing-function:ease-out}48%{transform:translate3d(0,-5%,0);animation-timing-function:ease-in}55%,80%{transform:translate3d(0,0,0);animation-timing-function:ease-out}88%{transform:translate3d(0,-10%,0);animation-timing-function:ease-in}100%{transform:translate3d(0,100%,0)}}
+@-webkit-keyframes kafadon{from{-webkit-transform:rotateY(-24deg) rotateZ(-4deg)}to{-webkit-transform:rotateY(24deg) rotateZ(4deg)}}
+@keyframes kafadon{from{transform:rotateY(-24deg) rotateZ(-4deg)}to{transform:rotateY(24deg) rotateZ(4deg)}}
+@media (prefers-reduced-motion:reduce){#kafa .yol,#kafa .don{-webkit-animation:none;animation:none}}
+/* basılabilir imzalar: dokunma alanı yazıdan geniş */
+.bas-imza{cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.imza.bas-imza:after{content:"";position:absolute;left:-14px;right:-14px;top:-14px;bottom:-14px}
+#telif span{display:inline-block;padding:14px 24px 0;pointer-events:auto}
+#kMac .mi{display:block;font-family:"Snell Roundhand","Dancing Script","Bradley Hand",cursive;font-style:normal;font-weight:700;font-size:.85em;line-height:1.2;color:#ff6b5e;padding:0}
+#kMac .kisa .mo{line-height:1}#kMac .kisa .mo b{font-size:1.3em}#kMac .kisa .mo span{font-size:.72em}#kMac .kisa .mi{font-size:.75em;line-height:1}
 </style>
 </head>
 <body>
-<div id="telif">© 2026 Kalelioğlu</div>
+<div id="telif"><span>© 2026 Kalelioğlu</span></div>
+<div id="kafa"></div>
 <div id="ekran">
 <div class="k" id="kSaat"><div class="ic"><div id="saat">--:--:--</div><div id="tarih"></div></div><div id="play"><i></i></div><div id="radyoAd"></div></div>
 <div class="k" id="kMot"><div class="ic"><div id="motivasyon">Günün yazısı hazırlanıyor</div></div></div>
@@ -421,6 +453,7 @@ function piyasa(){
 var ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/";
 var TAKIMLAR = { "436": "Fenerbahçe", "997": "Trabzonspor", "132335": "Amedspor", "102": "Villarreal", "996": "Gençlerbirliği",
   "1068": "Atletico Madrid", "7648": "Konyaspor", "11429": "Samsunspor" };
+var MAC_IMZA = '<i class="mi bas-imza">by İlbey İkiz</i>';
 var FB = "436", macZamani = 0, macBitti = false, sonSorgu = 0, sonrakiYazi = "";
 // Safari 9 için tarihi elle çözümle
 function tarihCoz(s){
@@ -706,7 +739,9 @@ function sigdir(){
       sigYazi("olay", w, h);
     } else if (p[0] === "kPiyasa") {
       piyasaYay(k.firstChild, w, h);
-    } else if (/^k(Hava|Piyasa|X|Tr|Moto)$/.test(p[0])) {
+    } else if (p[0] === "kX" || p[0] === "kTr") {
+      listeYay(k.firstChild, w, h);
+    } else if (/^k(Hava|Piyasa|Moto)$/.test(p[0])) {
       yay(p[0], k.firstChild, w, h);
     } else if (p[0] === "kGun") {
       gunYay(k.firstChild, w, h);
@@ -952,13 +987,35 @@ function radyoTus(){
 function kaydir(){
   haberX = yurut("akis", haberX, 6);
 }
-var oncekiler = {};
+// sıra değişimi 10 dakika boyunca satırın sağında görünür
+var oncekiler = {}, degisim = {};
+function degisimYaz(baslik, ad, sira){
+  var eski = oncekiler[baslik], k = baslik + "|" + ad, i, d;
+  if (eski) {
+    i = eski.indexOf(ad);
+    if (i !== sira) degisim[k] = { fark: i < 0 ? 0 : i - sira, zaman: gercek() };
+  }
+  d = degisim[k];
+  if (!d || gercek() - d.zaman > 10 * 60000) return "";
+  if (!d.fark) return '<span class="dg">yeni</span>';
+  return '<span class="dg ' + (d.fark > 0 ? "yukari" : "asagi") + '">' + (d.fark > 0 ? "▲" : "▼") + Math.abs(d.fark) + "</span>";
+}
 function tablo(baslik, l){
-  var eski = oncekiler[baslik], h = '<div class="bas">' + temiz(baslik) + "</div>";
-  for (var i = 0; i < l.length && i < 10; i++)
-    h += '<div class="madde' + (eski && eski[i] !== l[i] ? " yeni" : "") + '">' + (i + 1) + ". " + temiz(l[i]) + "</div>";
-  oncekiler[baslik] = l.slice(0);
-  return h + '<div style="clear:both"></div>';
+  var h = '<div class="lb">' + temiz(baslik) + '</div><div class="lg"><div class="ls">', i;
+  for (i = 0; i < l.length && i < 10; i++) {
+    if (i === 5) h += '</div><div class="ls">';
+    h += '<div class="lr' + (i < 3 ? " ilk" : "") + '"><span class="no">' + (i + 1) + '</span><span class="yz">' + temiz(l[i]) + "</span>" +
+      degisimYaz(baslik, l[i], i) + "</div>";
+  }
+  oncekiler[baslik] = l.slice(0, 10);
+  return h + "</div></div>";
+}
+function listeYay(ic, w, h){
+  ic.className = "ic";
+  ic.style.webkitTransform = ic.style.transform = "none";
+  ic.style.marginTop = "0"; ic.style.padding = "3px 4px 5px";
+  ic.style.width = w + "px"; ic.style.height = h + "px";
+  ic.style.fontSize = Math.floor(Math.min((h - 8) / (document.body.className ? 6.2 : 11.2) * 0.78, w / 20)) + "px";
 }
 function borsaAl(){
   getir("veri:borsa", function(v){
@@ -1367,7 +1424,7 @@ function macTaraf(ad, id){
 }
 function macUst(ev, evId, dep, depId, orta, alt, canli){
   return '<div class="mk">' + macTaraf(ev, evId) + '<div class="mo"><b>' + orta + '</b><span class="' + (canli ? "canli" : "") + '">' + alt +
-    "</span></div>" + macTaraf(dep, depId) + "</div>";
+    "</span>" + MAC_IMZA + "</div>" + macTaraf(dep, depId) + "</div>";
 }
 function sonrakiler(sonra){
   var h = "", n = 0, i, m, t, evde, rakip;
@@ -1394,7 +1451,7 @@ function yedek(){
       return;
     }
   }
-  el("mac").innerHTML = "Maç bilgisi alınamadı";
+  el("mac").innerHTML = "Maç bilgisi alınamadı" + MAC_IMZA;
 }
 function macCiz(e){
   var t = takimlar(e), durum = e.competitions[0].status || e.status, tip = durum.type;
@@ -1412,12 +1469,39 @@ function skorYaz(y){
   el("ligakis").innerHTML = p ? "<span>" + temiz(p[1]) + "</span><b>" + p[2] + "-" + p[3] + "</b><span>" + temiz(p[4]) + "</span>" : "<i>" + temiz(y) + "</i>";
 }
 function macYay(ic, w, h){
-  ic.className = "ic";
+  ic.className = h < 150 ? "ic kisa" : "ic";
   ic.style.webkitTransform = ic.style.transform = "none";
   ic.style.marginTop = "0";
   ic.style.width = w + "px"; ic.style.height = h + "px";
-  ic.style.fontSize = Math.floor(Math.min(h / 11, w / 18)) + "px";
+  ic.style.fontSize = Math.floor(Math.min(h / 11, w / 19)) + "px";
 }
+// ---- imzaya basınca kafa zıplayarak gelir, sonra çıkar ----
+var KAFA_EN = { 1: 0.731, 2: 0.748, 3: 0.735, 4: 0.830 }, kafaSure = 0;
+function kafaGel(n){
+  var k = el("kafa"), W = window.innerWidth, H = window.innerHeight, boy = Math.min(H * 0.6, W * 0.55), en = boy * KAFA_EN[n], y = "kafalar/" + n;
+  clearTimeout(kafaSure);
+  k.className = "";
+  k.innerHTML = '<div class="yol"><div class="bas3" style="width:' + Math.round(en) + "px;height:" + Math.round(boy) + "px;left:" + Math.round((W - en) / 2) + "px;top:" + Math.round((H - boy) / 2) +
+    'px"><div class="don"><img alt="" class="a1" src="' + y + 'a.png"><img alt="" class="a2" src="' + y + 'a.png"><img alt="" class="a3" src="' + y + 'a.png"><img alt="" src="' + y + '.png"></div></div></div>';
+  void k.offsetWidth; // animasyonu yeniden başlat
+  k.className = "gel";
+  kafaSure = setTimeout(function(){ k.className = ""; k.innerHTML = ""; }, 3600);
+}
+(function(){
+  function bagla(a, n){
+    a.className += " bas-imza";
+    a.addEventListener("click", function(){ kafaGel(n); });
+  }
+  bagla(document.querySelector("#telif span"), 1);
+  bagla(document.querySelector("#kGun .imza"), 2);
+  bagla(document.querySelector("#kSoz .imza"), 4);
+  // maç kutusu sık yenilendiği için dokunma kutudan dinlenir
+  el("kMac").addEventListener("click", function(e){ if (/\bmi\b/.test(e.target.className)) kafaGel(3); });
+  // ilk basışta beklemesin
+  setTimeout(function(){
+    for (var n = 1; n <= 4; n++) { new Image().src = "kafalar/" + n + ".png"; new Image().src = "kafalar/" + n + "a.png"; }
+  }, 5000);
+})();
 takvim(trSaat(gercek())); sigdir();
 </script>
 </body>
