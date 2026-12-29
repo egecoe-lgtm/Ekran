@@ -764,9 +764,13 @@ function depremCiz(){
   for (i = 0; i < depremListe.length; i++) {
     d = depremListe[i]; t = trSaat(d[0]);
     satir = d[1].toFixed(1) + " " + temiz(d[2]) + " · " + iki(t.getDate()) + "." + iki(t.getMonth() + 1) + "." + t.getFullYear() + " " + iki(t.getHours()) + ":" + iki(t.getMinutes());
-    if (i === 0) son = satir;
+    if (!son && d[1] >= 1.5) son = satir;
     // uyarı: son 30 dakika; 4+ ya da 100 km içinde 3+
     if (!acil && gercek() - d[0] < 30 * 60000 && (d[1] >= 4 || (d[1] >= 3 && uzaklik(d[3], d[4]) <= 100))) acil = satir;
+  }
+  if (!son && depremListe.length) {
+    d = depremListe[0]; t = trSaat(d[0]);
+    son = d[1].toFixed(1) + " " + temiz(d[2]) + " · " + iki(t.getDate()) + "." + iki(t.getMonth() + 1) + "." + t.getFullYear() + " " + iki(t.getHours()) + ":" + iki(t.getMinutes()) + " (1.5+ yok)";
   }
   alarmVar = !!acil;
   h = acil ? "<b>⚠️ DEPREM</b>" + acil : "<b>SON DEPREM</b>" + son;
