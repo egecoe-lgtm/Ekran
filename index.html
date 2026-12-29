@@ -211,12 +211,13 @@ small{font-size:14px;color:#7d8a87}
 #kMac #ligakis b{-webkit-flex:none;flex:none;margin:0 .6em;color:#f2c66d;font-size:1.15em}
 #kMac #ligakis.uzun span{font-size:.8em}
 #kMac #ligakis i{-webkit-flex:1;flex:1;font-style:normal;text-align:center}
-/* X gündemi ve Google Trends: tek kutuda hizalı sıralama listesi */
-#gundem,#trend{height:100%;overflow:hidden;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center;text-align:center}
+/* X gündemi ve Google Trends: tek kutuda ilk 5'er; dikeyde alt alta, yatayda yan yana */
+#kX .ic{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+.yatay #kX .ic{-webkit-flex-direction:row;flex-direction:row}
+#eklenecek{height:100%;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;font-size:1.3em;font-weight:700;color:#8e8e93}
+#gundem,#trend{-webkit-flex:1;flex:1;min-width:0;min-height:0;overflow:hidden;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center;text-align:center}
 .lb{-webkit-flex:1.2;flex:1.2;min-height:0;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin:0 .5em;border-bottom:1px solid #3a3a3e;color:#f2c66d;font-weight:700;white-space:nowrap}
-.lg{-webkit-flex:10;flex:10;min-height:0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;text-align:left}
-.ls{-webkit-flex:1;flex:1;min-width:0;min-height:0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
-.yatay .lg{-webkit-flex:5;flex:5;-webkit-flex-direction:row;flex-direction:row}
+.lg{-webkit-flex:5;flex:5;min-height:0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;text-align:left}
 .lr{-webkit-flex:1;flex:1;min-height:0;box-sizing:border-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;overflow:hidden;padding:0 .5em;line-height:1.15;white-space:nowrap;color:#d8d4c8}
 .lr .no{-webkit-flex:none;flex:none;width:1.2em;text-align:right;color:#8e8e93;font-weight:600}
 .lr .yz{-webkit-flex:1;flex:1;min-width:0;padding-left:.6em;overflow:hidden;text-overflow:ellipsis}
@@ -260,8 +261,8 @@ small{font-size:14px;color:#7d8a87}
 <div class="k" id="kPiyasa"><div class="ic"><h2>Piyasalar</h2><div id="btc" class="satir">Bitcoin</div><div id="altin" class="satir">Altın</div><div id="ata" class="satir">Ata lira</div><div id="doviz" class="satir">Dolar</div><div id="brent" class="satir">Brent</div><div id="bist" class="satir">BIST 100</div><small id="bilgi"></small></div></div>
 <div class="k" id="kMac"><div class="ic"><div id="mac">Maç yükleniyor</div><div id="lig"><div id="ligakis">Sonuçlar yükleniyor</div></div></div></div>
 <div class="k" id="kTakvim"><div class="ic"><h2 id="ay"></h2><table id="takvim"></table></div></div>
-<div class="k" id="kX"><div class="ic"><div id="gundem">X gündemi yükleniyor</div></div></div>
-<div class="k" id="kTr"><div class="ic"><div id="trend">Google Trends yükleniyor</div></div></div>
+<div class="k" id="kX"><div class="ic"><div id="gundem">X gündemi yükleniyor</div><div id="trend">Google Trends yükleniyor</div></div></div>
+<div class="k" id="kTr"><div class="ic"><div id="eklenecek">EKLENECEK</div></div></div>
 <div class="k" id="kHaber"><div id="haber"><div id="akis">Haberler yükleniyor</div></div></div>
 <div class="k" id="kOlay"><div id="olay" class="yazi">Tarihte bugün yükleniyor</div></div>
 <div class="k" id="kGun"><div class="ic"><table id="gunler"></table></div><div class="imza">by Oz</div></div>
@@ -1001,21 +1002,20 @@ function degisimYaz(baslik, ad, sira){
   return '<span class="dg ' + (d.fark > 0 ? "yukari" : "asagi") + '">' + (d.fark > 0 ? "▲" : "▼") + Math.abs(d.fark) + "</span>";
 }
 function tablo(baslik, l){
-  var h = '<div class="lb">' + temiz(baslik) + '</div><div class="lg"><div class="ls">', i;
-  for (i = 0; i < l.length && i < 10; i++) {
-    if (i === 5) h += '</div><div class="ls">';
+  var h = '<div class="lb">' + temiz(baslik) + '</div><div class="lg">', i;
+  for (i = 0; i < l.length && i < 5; i++) {
     h += '<div class="lr' + (i < 3 ? " ilk" : "") + '"><span class="no">' + (i + 1) + '</span><span class="yz">' + temiz(l[i]) + "</span>" +
       degisimYaz(baslik, l[i], i) + "</div>";
   }
   oncekiler[baslik] = l.slice(0, 10);
-  return h + "</div></div>";
+  return h + "</div>";
 }
 function listeYay(ic, w, h){
   ic.className = "ic";
   ic.style.webkitTransform = ic.style.transform = "none";
   ic.style.marginTop = "0"; ic.style.padding = "3px 4px 5px";
   ic.style.width = w + "px"; ic.style.height = h + "px";
-  ic.style.fontSize = Math.floor(Math.min((h - 8) / (document.body.className ? 6.2 : 11.2) * 0.78, w / 20)) + "px";
+  ic.style.fontSize = Math.floor(Math.min((h - 8) / (document.body.className ? 6.2 : 12.4) * 0.78, w / 20)) + "px";
 }
 function borsaAl(){
   getir("veri:borsa", function(v){
