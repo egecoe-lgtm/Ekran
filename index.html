@@ -298,19 +298,24 @@ small{font-size:14px;color:#7d8a87}
 #oyunEkr{position:fixed;left:0;top:0;width:100%;height:100%;z-index:18;display:none;background:#1c1c1e;-webkit-box-sizing:border-box;box-sizing:border-box;padding:14px 12px 12px}
 #oykap{position:absolute;right:0;top:0;width:1.6em;text-align:right;font-style:normal;color:#fff;cursor:pointer}
 #oykap:after{content:"";position:absolute;left:-6px;right:-12px;top:-14px;bottom:-8px}
-/* canlı tv: dört kanal kapağı, dokununca YouTube oynatıcısı tam ekran */
+/* canlı tv: dört küçük canlı ekran, dokununca tam ekran */
 #tv{position:relative;width:100%;height:100%}
 .tbas{position:absolute;left:.5em;right:.5em;top:0;height:1.5em;line-height:1.45em;border-bottom:1px solid #3a3a3e;font-weight:700;color:#f2c66d;white-space:nowrap}
+.tbas b{position:absolute;right:0;top:0;color:#8e8e93;font-weight:600;cursor:pointer}
+.tbas b:after{content:"";position:absolute;left:-14px;right:-10px;top:-8px;bottom:-4px}
 #tvl{position:absolute;left:0;right:0;bottom:0;top:1.75em}
-.te{position:absolute;border-radius:.45em;overflow:hidden;white-space:nowrap;color:#fff;font-weight:700;background:#000 50% 50% no-repeat;-webkit-background-size:100% auto;background-size:100% auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.te span{position:absolute;left:0;bottom:0;padding:.15em .5em;border-radius:0 .45em 0 0;background:rgba(0,0,0,.7);border-left:.25em solid #8e8e93;font-size:.75em;pointer-events:none}
+.te{position:absolute;border-radius:.45em;overflow:hidden;white-space:nowrap;color:#fff;font-weight:700;background:#000;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.te video{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.te span{position:absolute;left:0;bottom:0;padding:.15em .5em;border-radius:0 .45em 0 0;background:rgba(0,0,0,.65);border-left:.25em solid #8e8e93;font-size:.75em;pointer-events:none}
+.te.on span:after{content:" ●";color:#ff453a}
 #tvo{position:fixed;left:0;top:0;width:100%;height:100%;display:none;overflow:hidden;background:#000;z-index:17;font-size:26px}
 .tub{position:absolute;left:0;right:0;top:0;height:46px;line-height:46px;background:#1c1c1e;color:#f2c66d;font-weight:700;white-space:nowrap}
 .tub span{position:absolute;left:.7em}
-.tub i{position:absolute;right:.2em;top:0;width:2.6em;text-align:center;font-style:normal;color:#fff;cursor:pointer}
-.tub a{position:absolute;right:4em;top:0;font-size:.75em;font-weight:600;color:#8e8e93;text-decoration:none}
+.tub i{position:absolute;top:0;width:2.6em;text-align:center;font-style:normal;color:#fff;cursor:pointer}
+#tvkap{right:.2em}#tvses{right:2.9em}
 #tvic{position:absolute;left:0;right:0;bottom:0;top:46px}
-#tvic iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0}
+#tvic video{position:absolute;left:0;top:0;width:100%;height:100%;background:#000}
+#tvic p{position:absolute;left:0;right:0;top:50%;margin:-.7em 0 0;text-align:center;color:#fff;z-index:2;pointer-events:none}
 /* Kafaya Vur: babaya vurulursa tam ekran uyarı */
 #baba{position:fixed;left:0;top:0;width:100%;height:100%;z-index:30;display:none;overflow:hidden;text-align:center;background:#8f0f14;color:#fff;font-weight:800;white-space:nowrap;cursor:pointer;-webkit-user-select:none;user-select:none}
 #baba.gel{display:block;-webkit-animation:babagel .45s ease-out both;animation:babagel .45s ease-out both}
@@ -338,8 +343,8 @@ small{font-size:14px;color:#7d8a87}
 <div class="k" id="kMac"><div class="ic"><div id="mac">Maç yükleniyor</div><div id="lig"><div id="ligakis">Sonuçlar yükleniyor</div><i class="mi bas-imza">by İlbey İkiz</i></div></div></div>
 <div class="k" id="kTakvim"><div class="ic"><h2 id="ay"></h2><table id="takvim"></table></div></div>
 <div class="k" id="kX"><div class="ic"><div id="gundem">X gündemi yükleniyor</div><div id="trend">Google Trends yükleniyor</div></div></div>
-<div class="k" id="kTr"><div class="ic"><div id="tv"><div class="tbas">Canlı TV</div><div id="tvl"></div></div></div></div>
-<div id="tvo"><div class="tub"><span id="tvad"></span><a id="tvyt" target="_blank" rel="noopener">YouTube'da aç</a><i id="tvkap">✕</i></div><div id="tvic"></div></div>
+<div class="k" id="kTr"><div class="ic"><div id="tv"><div class="tbas">Canlı TV<b id="tvdur"></b></div><div id="tvl"></div></div></div></div>
+<div id="tvo"><div class="tub"><span id="tvad"></span><i id="tvses">🔇</i><i id="tvkap">✕</i></div><div id="tvic"></div></div>
 <div class="k" id="kHaber"><div id="haber"><div id="akis">Haberler yükleniyor</div></div></div>
 <div class="k" id="kOlay"><div id="olay" class="yazi">Tarihte bugün yükleniyor</div></div>
 <div class="k" id="kGun"><div class="ic"><table id="gunler"></table></div><div class="imza">by Oz</div></div>
@@ -1595,11 +1600,12 @@ function oyunBoyut(){
 }
 // iki dakika dokunulmazsa kendi kapanır, ekran oyunda kalmaz
 function oyunSay(){ clearTimeout(oyunSure); oyunSure = setTimeout(oyunKapat, 120000); }
-function oyunAcil(){ el("oyunEkr").style.display = "block"; oyunBoy = ""; oyunBoyut(); oyunSay(); }
+function oyunAcil(){ el("oyunEkr").style.display = "block"; tvKucukBak(); oyunBoy = ""; oyunBoyut(); oyunSay(); }
 function oyunKapat(){
   clearTimeout(oyunSure);
   oyunlar[oyunAcik].dur();
   el("oyunEkr").style.display = "none";
+  tvKucukBak();
 }
 function oyunKaydir(d, v){ d.style.webkitTransform = d.style.transform = v; }
 // iPad'de tıklama gecikmesin diye dokunma başlar başlamaz çalışır
@@ -1833,9 +1839,9 @@ el("oyunEkr").addEventListener("mousedown", oyunSay, true);
     if (!donuyor) bosBekle(secili ? 20000 : 5000);
   } };
 })();
-// ---- canlı tv: kanalların kendi YouTube yayınları ----
-// [ad, video, kanal adresi, renk]; kanal yeni yayın açarsa video kodu burada güncellenir
-var TV = [["TRT Haber", "wQyRme4Sans", "trthaber", "#ff5a52"], ["NTV", "pqq5c6k70kk", "ntv", "#4fc3f7"], ["CNN Türk", "uTUmYIBmGWY", "cnnturk", "#f2c66d"], ["A Spor", "fxYtDJahTuM", "aspor", "#3ddc84"]];
+// ---- canlı tv: TRT'nin kendi açık yayınları ----
+var TV = [["TRT 1", "trt1", "#ff5a52"], ["TRT Haber", "trthaber", "#4fc3f7"], ["TRT Spor", "trtspor1", "#3ddc84"], ["TRT Belgesel", "trtbelgesel", "#f2c66d"]];
+var tvAcik = null, tvBirak = null, tvSure = 0, tvNo = 0, tvKucuk = [], tvSimdi = null, tvSira = 0, tvTur = 0, tvIzin = false, tvTekrar = 0, tvBekle = null;
 function tvYay(k, w, h){
   if (!TV) return;
   var ic = k.firstChild, yz = Math.max(10, Math.min(22, Math.floor(h * 0.1))), g = 5, i, d, s, sut, sat, e, b;
@@ -1845,9 +1851,8 @@ function tvYay(k, w, h){
   if (!el("tvl").firstChild) {
     for (i = 0; i < TV.length; i++) {
       d = document.createElement("div"); d.className = "te"; d.setAttribute("data-i", i);
-      d.innerHTML = "<span>" + TV[i][0] + "</span>"; d.firstChild.style.borderLeftColor = TV[i][3];
+      d.innerHTML = "<span>" + TV[i][0] + "</span>"; d.firstChild.style.borderLeftColor = TV[i][2];
       el("tvl").appendChild(d);
-      tvKapak(d, i);
     }
   }
   // yüksek kutuda 2x2, alçakta 4 yan yana
@@ -1860,28 +1865,135 @@ function tvYay(k, w, h){
   }
   oyunBoyut();
 }
-function tvKapak(d, i){
-  var r = new Image();
-  // yayın bittiyse YouTube 120 piksellik boş resim yollar, o zaman yalnızca ad kalır
-  r.onload = function(){ if (r.width > 120) d.style.backgroundImage = "url(" + r.src + ")"; };
-  r.src = "https://i.ytimg.com/vi/" + TV[i][1] + "/mqdefault_live.jpg";
+function tvAdres(i, ne){ return "https://tv-" + TV[i][1] + ".medya.trt.com.tr/master" + ne + ".m3u8"; }
+function tvVideo(sessiz){
+  var v = document.createElement("video");
+  v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
+  if (sessiz) { v.setAttribute("muted", ""); v.muted = true; }
+  return v;
 }
-function tvAc(i){
-  var f = document.createElement("iframe");
-  if (calmali) radyoDur("");
+// Safari yayını kendisi açar, diğer tarayıcılara hls.js gerekir (yalnızca ilk açılışta iner)
+function tvHlsAl(tamam, olmadi){
+  if (window.Hls) return tamam();
+  if (tvBekle) { tvBekle.push([tamam, olmadi]); return; }
+  tvBekle = [[tamam, olmadi]];
+  var s = document.createElement("script");
+  function bitti(n){ var l = tvBekle; tvBekle = null; l.forEach(function(x){ x[n](); }); }
+  s.src = "hls.light.min.js"; s.onload = function(){ bitti(0); }; s.onerror = function(){ bitti(1); };
+  document.body.appendChild(s);
+}
+// geri: yayını tamamen bırakan işlev; .dondur son karede bekletir, veri çekmez
+function tvBagla(v, adres, ayar, olmadi){
+  var hls = null, bitti = false;
+  function hata(){ if (!bitti) olmadi(); }
+  function oynat(){ var p = v.play(); if (p && p["catch"]) p["catch"](function(){}); }
+  if (/Apple/.test(navigator.vendor || "") && v.canPlayType("application/vnd.apple.mpegurl")) {
+    v.addEventListener("error", hata); v.src = adres; oynat();
+  } else tvHlsAl(function(){
+    if (bitti) return;
+    if (!Hls.isSupported()) return hata();
+    hls = new Hls(ayar);
+    hls.on(Hls.Events.ERROR, function(o, d){ if (d.fatal) hata(); });
+    // en çok 720p: veri boşa gitmesin
+    hls.on(Hls.Events.MANIFEST_PARSED, function(){
+      var i, en = -1;
+      for (i = 0; i < hls.levels.length; i++) if (hls.levels[i].height <= 720 && (en < 0 || hls.levels[i].height > hls.levels[en].height)) en = i;
+      hls.autoLevelCapping = en;
+    });
+    hls.loadSource(adres); hls.attachMedia(v); oynat();
+  }, hata);
+  function birak(){
+    bitti = true;
+    if (hls) hls.destroy();
+    v.pause(); v.removeAttribute("src"); v.load();
+    if (v.parentNode) v.parentNode.removeChild(v);
+  }
+  birak.dondur = function(){ if (hls) hls.stopLoad(); v.pause(); };
+  return birak;
+}
+// ---- küçük ekranlar ----
+// veri az gitsin diye sırayla oynar: biri canlı, diğerleri son karesinde bekler
+function tvKucukBitir(){
+  var k = tvSimdi;
+  clearTimeout(tvTekrar);
+  if (!k) return;
+  tvSimdi = null; el("tvl").children[k.i].className = "te";
+  if (k.oynadi) k.birak.dondur(); else k.birak();
+}
+function tvKucukSonra(ms){
+  clearTimeout(tvTekrar);
+  tvTekrar = setTimeout(function(){ tvKucukBitir(); tvSira = (tvSira + 1) % TV.length; tvKucukBak(); }, ms);
+}
+function tvKucukAc(i){
+  var v = tvVideo(true), kutu = el("tvl").children[i], k = { i: i, oynadi: false }, dolu = tvKucuk[i];
+  tvTur++;
+  // yeni görüntü gelene kadar eski kare üstte kalır
+  kutu.insertBefore(v, kutu.firstChild);
+  v.addEventListener("playing", function(){
+    if (k !== tvSimdi || k.oynadi) return;
+    k.oynadi = true;
+    if (tvKucuk[i]) tvKucuk[i]();
+    tvKucuk[i] = k.birak; kutu.className = "te on";
+    // boş kutu varken hızlı geçer ki dördü de dolsun (en çok iki tur)
+    for (var j = 0, bos = !dolu; j < TV.length; j++) if (!tvKucuk[j]) bos = true;
+    tvKucukSonra(bos && tvTur < TV.length * 2 ? 2500 : 30000);
+  });
+  tvSimdi = k;
+  // açılmayan kanal 8 saniye sonra atlanır, sırası gelince yeniden denenir
+  tvKucukSonra(8000);
+  k.birak = tvBagla(v, tvAdres(i, "_360"), { maxBufferLength: 6, backBufferLength: 5, liveSyncDuration: 18 }, function(){});
+}
+// ekranlar yalnızca görünürken oynar: tam ekran yayın, oyun ya da gizli sekmede durur
+function tvKucukBak(){
+  var gor = tvIzin && !tvAcik && !document.hidden && el("oyunEkr").style.display !== "block";
+  el("tvdur").innerHTML = tvIzin ? "Durdur" : "▶ Oynat";
+  if (!gor) tvKucukBitir(); else if (!tvSimdi) tvKucukAc(tvSira);
+}
+// ---- tam ekran ----
+function tvYazi(t){ var p = el("tvic").querySelector("p"); if (p) p.innerHTML = t || ""; }
+function tvKapat(){
+  clearTimeout(tvSure);
+  if (tvBirak) tvBirak();
+  tvBirak = tvAcik = null;
+  el("tvic").innerHTML = ""; el("tvo").style.display = "none";
+}
+function tvOlmadi(){
+  clearTimeout(tvSure); tvYazi("Yayın şu an açılamadı");
+  tvSure = setTimeout(function(){ if (tvAcik) tvAc(tvNo, tvAcik.muted); }, 60000);
+}
+function tvSes(sessiz){
+  if (!tvAcik) return;
+  tvAcik.muted = sessiz;
+  if (!sessiz && calmali) radyoDur("");
+  el("tvses").innerHTML = sessiz ? "🔇" : "🔊";
+}
+function tvAc(i, sessiz){
+  tvKapat();
+  var v = tvVideo(sessiz);
+  tvAcik = v; tvNo = i; tvKucukBak(); tvSes(!!sessiz);
   el("tvad").innerHTML = TV[i][0];
-  el("tvyt").href = "https://www.youtube.com/@" + TV[i][2] + "/live";
-  f.setAttribute("allow", "autoplay; encrypted-media; fullscreen");
-  f.setAttribute("allowfullscreen", "");
-  f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-  f.src = "https://www.youtube.com/embed/" + TV[i][1] + "?autoplay=1&playsinline=1&rel=0";
-  el("tvic").innerHTML = ""; el("tvic").appendChild(f);
+  el("tvic").innerHTML = "<p></p>"; el("tvic").appendChild(v);
   el("tvo").style.display = "block";
+  tvYazi("Yayın açılıyor…");
+  v.addEventListener("playing", function(){ if (v === tvAcik) { clearTimeout(tvSure); tvYazi(""); } });
+  tvSure = setTimeout(function(){ if (v === tvAcik && v.paused) tvYazi("Başlatmak için dokun"); else tvOlmadi(); }, 15000);
+  tvBirak = tvBagla(v, tvAdres(i, ""), {}, function(){ if (v === tvAcik) tvOlmadi(); });
 }
-function tvKapat(){ el("tvic").innerHTML = ""; el("tvo").style.display = "none"; }
 el("tvl").addEventListener("click", function(e){ var i = e.target.getAttribute("data-i"); if (i !== null) tvAc(+i); });
-el("tvkap").addEventListener("click", tvKapat);
-el("tvyt").addEventListener("click", tvKapat);
+el("tvkap").addEventListener("click", function(){ tvKapat(); tvKucukBak(); });
+el("tvses").addEventListener("click", function(){ if (tvAcik) tvSes(!tvAcik.muted); });
+el("tvic").addEventListener("click", function(){ if (tvAcik && tvAcik.paused) tvAcik.play(); });
+el("tvdur").addEventListener("click", function(){
+  tvIzin = !tvIzin;
+  try { localStorage.setItem("tvEkran", tvIzin ? 1 : 0); } catch (e) {}
+  tvKucukBak();
+});
+document.addEventListener("visibilitychange", tvKucukBak);
+// kendiliğinden başlar; "Durdur" denmişse ve telefonda (mobil veri) başlamaz
+tvIzin = Math.min(screen.width, screen.height) >= 600;
+try { if (localStorage.getItem("tvEkran") !== null) tvIzin = localStorage.getItem("tvEkran") === "1"; } catch (e) {}
+el("tvdur").innerHTML = tvIzin ? "Durdur" : "▶ Oynat";
+setTimeout(tvKucukBak, 3000);
 
 takvim(trSaat(gercek())); sigdir();
 </script>
