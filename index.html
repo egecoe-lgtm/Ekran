@@ -321,9 +321,20 @@ small{font-size:14px;color:#7d8a87}
 #baba img{position:absolute;left:50%;top:20%;height:56%;-webkit-transform:translateX(-50%);transform:translateX(-50%)}
 @-webkit-keyframes babagel{0%{-webkit-transform:scale(1.25)}35%{-webkit-transform:translateX(-2%)}55%{-webkit-transform:translateX(2%)}75%{-webkit-transform:translateX(-1%)}100%{-webkit-transform:none}}
 @keyframes babagel{0%{transform:scale(1.25)}35%{transform:translateX(-2%)}55%{transform:translateX(2%)}75%{transform:translateX(-1%)}100%{transform:none}}
+
+/* tv tam ekran modu */
+#tvTam{position:fixed;left:0;top:0;width:100%;height:100%;z-index:25;display:none;background:#000;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#tvTam.acik{display:block}
+#tvTamSahne{position:absolute;left:50%;top:50%;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);background:#000;overflow:hidden}
+#tvTamSahne video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;background:#000}
+#tvTamBilgi{position:absolute;left:18px;bottom:18px;z-index:3;padding:8px 14px;border-radius:10px;background:rgba(0,0,0,.65);color:#fff;font-size:22px;font-weight:700;pointer-events:none}
+#tvTamSes{position:absolute;right:18px;top:18px;z-index:3;width:54px;height:54px;border-radius:27px;background:rgba(0,0,0,.65);color:#fff;font-size:24px;line-height:54px;text-align:center;cursor:pointer}
+#tvTamKapat{position:absolute;right:84px;top:18px;z-index:3;padding:0 16px;height:54px;border-radius:27px;background:rgba(0,0,0,.65);color:#f2c66d;font-size:20px;font-weight:700;line-height:54px;cursor:pointer}
+
 </style>
 </head>
 <body>
+<div id="tvTam"><div id="tvTamSahne"></div><div id="tvTamBilgi"></div><div id="tvTamSes">🔊</div><div id="tvTamKapat">✕ Kapat</div></div>
 <div id="telif"><span>© 2026 Kalelioğlu</span></div>
 <div id="oyunEkr"><div id="oyun"><div class="ub"><span class="osk on" data-o="kim">Kime Çıktı?</span><span class="osk" data-o="vur">Kafaya Vur</span><b id="oyust"></b><i id="oykap">✕</i></div><div class="oal" id="oy-kim"></div><div class="oal" id="oy-vur"></div></div></div>
 <div id="kafa"></div>
@@ -2033,13 +2044,112 @@ function tvResimBak(){
   /* Kapalı başlangıç modunda otomatik önizleme kapalı */
 }
 
+var tvTikSay = 0, tvTikZaman = 0, tvTikTimer = null, tvTamMod = false, tvEkranAci = 0;
+
+function tvTamBoyut(){
+  var sahne = el("tvTamSahne"), bilgi = el("tvTamBilgi");
+  if (!sahne || !tvTamMod) return;
+  var W = window.innerWidth, H = window.innerHeight;
+  var aci = 0;
+  if (typeof window.orientation === "number" && Math.abs(window.orientation) === 90) {
+    aci = window.orientation;
+  } else if (screen && screen.orientation && typeof screen.orientation.angle === "number" && Math.abs(screen.orientation.angle) === 90) {
+    aci = screen.orientation.angle;
+  }
+  tvEkranAci = aci;
+  if (Math.abs(aci) === 90 && W < H) {
+    sahne.style.width = H + "px";
+    sahne.style.height = W + "px";
+    sahne.style.webkitTransform = sahne.style.transform = "translate(-50%,-50%) rotate(" + aci + "deg)";
+  } else {
+    sahne.style.width = W + "px";
+    sahne.style.height = H + "px";
+    sahne.style.webkitTransform = sahne.style.transform = "translate(-50%,-50%)";
+  }
+  if (bilgi) bilgi.innerHTML = (tvKanal >= 0 && TV[tvKanal] ? TV[tvKanal][0] : "TV") + (tvSimdi && tvSimdi.v && tvSimdi.v.muted ? " · Sessiz" : "");
+}
+
+function tvTamAc(){
+  if (tvKanal < 0) tvOynat(0);
+  tvTamMod = true;
+  el("tvTam").className = "acik";
+  if (tvSimdi && tvSimdi.v) {
+    tvSimdi.v.muted = false;
+    tvSimdi.v.removeAttribute("muted");
+    el("tvTamSahne").appendChild(tvSimdi.v);
+    var p = tvSimdi.v.play();
+    if (p && p["catch"]) p["catch"](function(){});
+  }
+  if (screen && screen.orientation && screen.orientation.lock) {
+    screen.orientation.lock("landscape").catch(function(){});
+  }
+  tvTamBoyut();
+}
+
+function tvTamKapat(){
+  tvTamMod = false;
+  el("tvTam").className = "";
+  var kutu = tvKutu();
+  if (kutu && tvSimdi && tvSimdi.v && tvSimdi.v.parentNode !== kutu) {
+    kutu.insertBefore(tvSimdi.v, kutu.querySelector("em"));
+  }
+  if (screen && screen.orientation && screen.orientation.unlock) {
+    try { screen.orientation.unlock(); } catch (e) {}
+  }
+  sigdir();
+}
+
 el("tvl").addEventListener("click", function(e){
   if (e.target && e.target.nodeName === "I") {
     if (tvSimdi && tvSimdi.canli) tvSes(!tvSimdi.v.muted);
     return;
   }
-  tvSonrakiTik();
+  var simdi = Date.now();
+  if (simdi - tvTikZaman > 650) tvTikSay = 0;
+  tvTikZaman = simdi;
+  tvTikSay++;
+  clearTimeout(tvTikTimer);
+  if (tvTikSay >= 3) {
+    tvTikSay = 0;
+    tvTamAc();
+    return;
+  }
+  tvTikTimer = setTimeout(function(){
+    if (tvTikSay > 0) {
+      tvTikSay = 0;
+      tvSonrakiTik();
+    }
+  }, 360);
 });
+
+el("tvTamSes").addEventListener("click", function(e){
+  e.stopPropagation();
+  if (tvSimdi && tvSimdi.canli) {
+    tvSes(!tvSimdi.v.muted);
+    el("tvTamSes").innerHTML = tvSimdi.v.muted ? "🔇" : "🔊";
+    tvTamBoyut();
+  }
+});
+
+el("tvTamKapat").addEventListener("click", function(e){
+  e.stopPropagation();
+  tvTamKapat();
+});
+
+el("tvTam").addEventListener("click", function(){
+  if (!tvTamMod) return;
+  if (tvKanal + 1 < TV.length) {
+    tvOynat(tvKanal + 1);
+    if (tvSimdi && tvSimdi.v) {
+      el("tvTamSahne").innerHTML = "";
+      el("tvTamSahne").appendChild(tvSimdi.v);
+    }
+    tvTamBoyut();
+  }
+});
+
+window.addEventListener("resize", function(){ if (tvTamMod) tvTamBoyut(); });
+window.addEventListener("orientationchange", function(){ setTimeout(function(){ if (tvTamMod) tvTamBoyut(); }, 250); });
 el("tvdur").addEventListener("click", function(){ tvDur(); });
 document.addEventListener("visibilitychange", function(){ if (document.hidden) tvDur(); });
 
