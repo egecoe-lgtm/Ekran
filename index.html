@@ -252,7 +252,7 @@ small{font-size:14px;color:#7d8a87}
 /* kafa oyunu kutusu */
 #oyun{position:relative;width:100%;height:100%;overflow:hidden;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 #oyun .ub{position:absolute;left:.3em;right:.5em;top:0;height:1.8em;line-height:1.75em;border-bottom:1px solid #3a3a3e;white-space:nowrap;font-weight:700}
-#oyun .ub b{position:absolute;right:0;top:0;color:#fff;font-weight:600}
+#oyun .ub b{position:absolute;right:2.2em;top:0;color:#fff;font-weight:600}
 #oyun .ub b i{font-style:normal;color:#8e8e93;font-weight:500}
 .osk{position:relative;display:inline-block;height:100%;margin-right:.4em;padding:0 .4em;color:#8e8e93}
 .osk:after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}
@@ -292,6 +292,25 @@ small{font-size:14px;color:#7d8a87}
 #oyun .alt{position:absolute;left:0;right:0;bottom:0;text-align:center;white-space:nowrap;font-weight:700;color:#8e8e93}
 #oyun .alt.bul{color:#f2c66d}
 #oyun .alt.sor{color:#fff}
+/* oyunlar: saat kutusundaki düğmeyle tam ekran açılır */
+#oyunAc{position:absolute;right:14px;top:14px;width:46px;height:46px;border-radius:23px;background:#24452f;font-size:26px;line-height:46px;text-align:center;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.yatay #oyunAc{right:8px;top:10px}
+#oyunEkr{position:fixed;left:0;top:0;width:100%;height:100%;z-index:18;display:none;background:#1c1c1e;-webkit-box-sizing:border-box;box-sizing:border-box;padding:14px 12px 12px}
+#oykap{position:absolute;right:0;top:0;width:1.6em;text-align:right;font-style:normal;color:#fff;cursor:pointer}
+#oykap:after{content:"";position:absolute;left:-6px;right:-12px;top:-14px;bottom:-8px}
+/* canlı tv: dört kanal kapağı, dokununca YouTube oynatıcısı tam ekran */
+#tv{position:relative;width:100%;height:100%}
+.tbas{position:absolute;left:.5em;right:.5em;top:0;height:1.5em;line-height:1.45em;border-bottom:1px solid #3a3a3e;font-weight:700;color:#f2c66d;white-space:nowrap}
+#tvl{position:absolute;left:0;right:0;bottom:0;top:1.75em}
+.te{position:absolute;border-radius:.45em;overflow:hidden;white-space:nowrap;color:#fff;font-weight:700;background:#000 50% 50% no-repeat;-webkit-background-size:100% auto;background-size:100% auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.te span{position:absolute;left:0;bottom:0;padding:.15em .5em;border-radius:0 .45em 0 0;background:rgba(0,0,0,.7);border-left:.25em solid #8e8e93;font-size:.75em;pointer-events:none}
+#tvo{position:fixed;left:0;top:0;width:100%;height:100%;display:none;overflow:hidden;background:#000;z-index:17;font-size:26px}
+.tub{position:absolute;left:0;right:0;top:0;height:46px;line-height:46px;background:#1c1c1e;color:#f2c66d;font-weight:700;white-space:nowrap}
+.tub span{position:absolute;left:.7em}
+.tub i{position:absolute;right:.2em;top:0;width:2.6em;text-align:center;font-style:normal;color:#fff;cursor:pointer}
+.tub a{position:absolute;right:4em;top:0;font-size:.75em;font-weight:600;color:#8e8e93;text-decoration:none}
+#tvic{position:absolute;left:0;right:0;bottom:0;top:46px}
+#tvic iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0}
 /* Kafaya Vur: babaya vurulursa tam ekran uyarı */
 #baba{position:fixed;left:0;top:0;width:100%;height:100%;z-index:30;display:none;overflow:hidden;text-align:center;background:#8f0f14;color:#fff;font-weight:800;white-space:nowrap;cursor:pointer;-webkit-user-select:none;user-select:none}
 #baba.gel{display:block;-webkit-animation:babagel .45s ease-out both;animation:babagel .45s ease-out both}
@@ -305,10 +324,11 @@ small{font-size:14px;color:#7d8a87}
 </head>
 <body>
 <div id="telif"><span>© 2026 Kalelioğlu</span></div>
+<div id="oyunEkr"><div id="oyun"><div class="ub"><span class="osk on" data-o="kim">Kime Çıktı?</span><span class="osk" data-o="vur">Kafaya Vur</span><b id="oyust"></b><i id="oykap">✕</i></div><div class="oal" id="oy-kim"></div><div class="oal" id="oy-vur"></div></div></div>
 <div id="kafa"></div>
 <div id="baba"><p class="kb">KAYBETTİNİZ!</p><img alt="" src="kafalar/5.png"><p class="el">Babaya el kalkmaz! ☝️</p></div>
 <div id="ekran">
-<div class="k" id="kSaat"><div class="ic"><div id="saat">--:--:--</div><div id="tarih"></div></div><div id="play"><i></i></div><div id="radyoAd"></div></div>
+<div class="k" id="kSaat"><div class="ic"><div id="saat">--:--:--</div><div id="tarih"></div></div><div id="play"><i></i></div><div id="oyunAc">🎮</div><div id="radyoAd"></div></div>
 <div class="k" id="kMot"><div class="ic"><div id="motivasyon">Günün yazısı hazırlanıyor</div></div></div>
 <div class="k" id="kDep"><div id="deprem"><div id="depakis">Deprem verisi yükleniyor</div></div><div id="imza">by Kayhan Kalelioğlu</div></div>
 <div class="k" id="kSoz"><div id="soz" class="yazi">Günün sözü</div><div class="imza">by Barlas Kalelioğlu</div></div>
@@ -318,7 +338,8 @@ small{font-size:14px;color:#7d8a87}
 <div class="k" id="kMac"><div class="ic"><div id="mac">Maç yükleniyor</div><div id="lig"><div id="ligakis">Sonuçlar yükleniyor</div><i class="mi bas-imza">by İlbey İkiz</i></div></div></div>
 <div class="k" id="kTakvim"><div class="ic"><h2 id="ay"></h2><table id="takvim"></table></div></div>
 <div class="k" id="kX"><div class="ic"><div id="gundem">X gündemi yükleniyor</div><div id="trend">Google Trends yükleniyor</div></div></div>
-<div class="k" id="kTr"><div class="ic"><div id="oyun"><div class="ub"><span class="osk on" data-o="kim">Kime Çıktı?</span><span class="osk" data-o="vur">Kafaya Vur</span><b id="oyust"></b></div><div class="oal" id="oy-kim"></div><div class="oal" id="oy-vur"></div></div></div></div>
+<div class="k" id="kTr"><div class="ic"><div id="tv"><div class="tbas">Canlı TV</div><div id="tvl"></div></div></div></div>
+<div id="tvo"><div class="tub"><span id="tvad"></span><a id="tvyt" target="_blank" rel="noopener">YouTube'da aç</a><i id="tvkap">✕</i></div><div id="tvic"></div></div>
 <div class="k" id="kHaber"><div id="haber"><div id="akis">Haberler yükleniyor</div></div></div>
 <div class="k" id="kOlay"><div id="olay" class="yazi">Tarihte bugün yükleniyor</div></div>
 <div class="k" id="kGun"><div class="ic"><table id="gunler"></table></div><div class="imza">by Oz</div></div>
@@ -796,7 +817,7 @@ function sigdir(){
     } else if (p[0] === "kPiyasa") {
       piyasaYay(k.firstChild, w, h);
     } else if (p[0] === "kTr") {
-      oyunYay(k.firstChild, w, h);
+      tvYay(k, w, h);
     } else if (p[0] === "kX") {
       listeYay(k.firstChild, w, h);
     } else if (/^k(Hava|Piyasa|Moto)$/.test(p[0])) {
@@ -1562,14 +1583,23 @@ function kafaGel(n){
 })();
 // ---- kafa oyunu ----
 var oyunlar, oyunAcik = "kim", oyunOlcu, oyunBoy = "";
-function oyunYay(ic, w, h){
-  ic.className = "ic";
-  ic.style.webkitTransform = ic.style.transform = "none";
-  ic.style.marginTop = "0"; ic.style.padding = "3px 4px 5px";
-  ic.style.width = w + "px"; ic.style.height = h + "px";
-  ic.style.fontSize = Math.max(10, Math.min(22, Math.floor(h * 0.1))) + "px";
-  oyunOlcu = [w - 8, h - 8, parseInt(ic.style.fontSize, 10)];
-  if (oyunlar && oyunBoy !== w + "x" + h) { oyunBoy = w + "x" + h; oyunCiz(); }
+var oyunSure = 0;
+// tam ekran ölçüsü; ekran dönünce de çağrılır
+function oyunBoyut(){
+  var W = window.innerWidth, H = window.innerHeight, yz = Math.round(Math.max(20, Math.min(36, Math.min(W, H) * 0.04)));
+  if (!oyunlar || el("oyunEkr").style.display !== "block" || oyunBoy === W + "x" + H) return;
+  oyunBoy = W + "x" + H;
+  el("oyunEkr").style.fontSize = yz + "px";
+  oyunOlcu = [W - 24, H - 26, yz];
+  oyunCiz();
+}
+// iki dakika dokunulmazsa kendi kapanır, ekran oyunda kalmaz
+function oyunSay(){ clearTimeout(oyunSure); oyunSure = setTimeout(oyunKapat, 120000); }
+function oyunAcil(){ el("oyunEkr").style.display = "block"; oyunBoy = ""; oyunBoyut(); oyunSay(); }
+function oyunKapat(){
+  clearTimeout(oyunSure);
+  oyunlar[oyunAcik].dur();
+  el("oyunEkr").style.display = "none";
 }
 function oyunKaydir(d, v){ d.style.webkitTransform = d.style.transform = v; }
 // iPad'de tıklama gecikmesin diye dokunma başlar başlamaz çalışır
@@ -1586,6 +1616,10 @@ function oyunCiz(){
   oyunlar[oyunAcik].kur(oyunOlcu[0], oyunOlcu[1] - ub, yz);
 }
 oyunlar = {};
+el("oyunAc").addEventListener("click", oyunAcil);
+el("oykap").addEventListener("click", oyunKapat);
+el("oyunEkr").addEventListener("touchstart", oyunSay, true);
+el("oyunEkr").addEventListener("mousedown", oyunSay, true);
 [].forEach.call(document.querySelectorAll(".osk"), function(s){
   oyunDokun(s, function(){
     var ad = s.getAttribute("data-o");
@@ -1609,7 +1643,7 @@ oyunlar = {};
   }
   function kapat(d){ clearTimeout(d.zaman); d.acik = false; d.kutu.className = "dlk"; d.bosAn = Date.now() + 260; }
   function cikar(kalma){
-    var bos = delikler.filter(function(d, i){ return (durum === "oyun" || delikler.length !== 5 || i !== 2) && !d.acik && Date.now() > d.bosAn; }), disarda = {}, kafalar = [], n, d;
+    var bos = delikler.filter(function(d, i){ return (durum === "oyun" || delikler.length % 2 === 0 || i !== (delikler.length - 1) / 2) && !d.acik && Date.now() > d.bosAn; }), disarda = {}, kafalar = [], n, d;
     if (!bos.length) return;
     delikler.forEach(function(x){ if (x.acik) disarda[x.n] = 1; });
     for (n = 1; n <= 5; n++) if (!disarda[n]) kafalar.push(n);
@@ -1689,7 +1723,7 @@ oyunlar = {};
   oyunlar.vur = { dur: function(){
     clearTimeout(sayac); clearTimeout(bosluk); delikler.forEach(kapat); durum = "bos";
   }, kur: function(w, h, yz){
-    var ub = 0, a = h, sat = a / w > 0.38 ? 2 : 1, sut = sat === 2 ? 3 : 5, hu = w / sut, hb = a / sat, i, d, h2 = "";
+    var ub = 0, a = h, sat = a / w > 0.95 ? 3 : a / w > 0.38 ? 2 : 1, sut = sat > 1 ? 3 : 5, hu = w / sut, hb = a / sat, i, d, h2 = "";
     delikler.forEach(function(x){ clearTimeout(x.zaman); });
     delikler = [];
     for (i = 0; i < sat * sut; i++) h2 += '<div class="dlk"><div class="cu"></div><div class="ma"><div class="kf"><img src="kafalar/1.png"></div></div><div class="ck">🔨</div><div class="pu"></div></div>';
@@ -1799,6 +1833,56 @@ oyunlar = {};
     if (!donuyor) bosBekle(secili ? 20000 : 5000);
   } };
 })();
+// ---- canlı tv: kanalların kendi YouTube yayınları ----
+// [ad, video, kanal adresi, renk]; kanal yeni yayın açarsa video kodu burada güncellenir
+var TV = [["TRT Haber", "wQyRme4Sans", "trthaber", "#ff5a52"], ["NTV", "pqq5c6k70kk", "ntv", "#4fc3f7"], ["CNN Türk", "uTUmYIBmGWY", "cnnturk", "#f2c66d"], ["A Spor", "fxYtDJahTuM", "aspor", "#3ddc84"]];
+function tvYay(k, w, h){
+  if (!TV) return;
+  var ic = k.firstChild, yz = Math.max(10, Math.min(22, Math.floor(h * 0.1))), g = 5, i, d, s, sut, sat, e, b;
+  ic.className = "ic"; ic.style.webkitTransform = ic.style.transform = "none";
+  ic.style.marginTop = "0"; ic.style.padding = "3px 4px 5px";
+  ic.style.width = w + "px"; ic.style.height = h + "px"; ic.style.fontSize = yz + "px";
+  if (!el("tvl").firstChild) {
+    for (i = 0; i < TV.length; i++) {
+      d = document.createElement("div"); d.className = "te"; d.setAttribute("data-i", i);
+      d.innerHTML = "<span>" + TV[i][0] + "</span>"; d.firstChild.style.borderLeftColor = TV[i][3];
+      el("tvl").appendChild(d);
+      tvKapak(d, i);
+    }
+  }
+  // yüksek kutuda 2x2, alçakta 4 yan yana
+  sut = h > 220 ? 2 : 4; sat = TV.length / sut;
+  e = (w - 8 - g * (sut - 1)) / sut; b = (h - 8 - yz * 1.75 - g * (sat - 1)) / sat;
+  s = el("tvl").children;
+  for (i = 0; i < s.length; i++) {
+    s[i].style.left = (i % sut) * (e + g) + "px"; s[i].style.top = Math.floor(i / sut) * (b + g) + "px";
+    s[i].style.width = e + "px"; s[i].style.height = b + "px";
+  }
+  oyunBoyut();
+}
+function tvKapak(d, i){
+  var r = new Image();
+  // yayın bittiyse YouTube 120 piksellik boş resim yollar, o zaman yalnızca ad kalır
+  r.onload = function(){ if (r.width > 120) d.style.backgroundImage = "url(" + r.src + ")"; };
+  r.src = "https://i.ytimg.com/vi/" + TV[i][1] + "/mqdefault_live.jpg";
+}
+function tvAc(i){
+  var f = document.createElement("iframe");
+  if (calmali) radyoDur("");
+  el("tvad").innerHTML = TV[i][0];
+  el("tvyt").href = "https://www.youtube.com/@" + TV[i][2] + "/live";
+  f.setAttribute("allow", "autoplay; encrypted-media; fullscreen");
+  f.setAttribute("allowfullscreen", "");
+  f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+  f.src = "https://www.youtube.com/embed/" + TV[i][1] + "?autoplay=1&playsinline=1&rel=0";
+  el("tvic").innerHTML = ""; el("tvic").appendChild(f);
+  el("tvo").style.display = "block";
+}
+function tvKapat(){ el("tvic").innerHTML = ""; el("tvo").style.display = "none"; }
+el("tvl").addEventListener("click", function(e){ var i = e.target.getAttribute("data-i"); if (i !== null) tvAc(+i); });
+el("tvkap").addEventListener("click", tvKapat);
+el("tvyt").addEventListener("click", tvKapat);
+
 takvim(trSaat(gercek())); sigdir();
 </script>
 </body>
