@@ -241,7 +241,7 @@ small{font-size:14px;color:#7d8a87}
 @media (prefers-reduced-motion:reduce){#kafa .yol,#kafa .don{-webkit-animation:none;animation:none}}
 /* basılabilir imzalar: dokunma alanı yazıdan geniş */
 .bas-imza{cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-.imza.bas-imza:after{content:"";position:absolute;left:-14px;right:-14px;top:-14px;bottom:-14px}
+.imza.bas-imza:after,#imza:after{content:"";position:absolute;left:-14px;right:-14px;top:-14px;bottom:-14px}
 #telif span{display:inline-block;padding:14px 24px 0;pointer-events:auto}
 #kMac .mi{display:block;font-family:"Snell Roundhand","Dancing Script","Bradley Hand",cursive;font-style:normal;font-weight:700;font-size:.85em;line-height:1.2;color:#ff6b5e;padding:0}
 #kMac .kisa .mo{line-height:1}#kMac .kisa .mo b{font-size:1.3em}#kMac .kisa .mo span{font-size:.72em}#kMac .kisa .mi{font-size:.75em;line-height:1}
@@ -1476,7 +1476,7 @@ function macYay(ic, w, h){
   ic.style.fontSize = Math.floor(Math.min(h / 11, w / 19)) + "px";
 }
 // ---- imzaya basınca kafa zıplayarak gelir, sonra çıkar ----
-var KAFA_EN = { 1: 0.731, 2: 0.748, 3: 0.735, 4: 0.830 }, kafaSure = 0;
+var KAFA_EN = { 1: 0.731, 2: 0.748, 3: 0.735, 4: 0.830, 5: 0.719 }, kafaSure = 0;
 function kafaGel(n){
   var k = el("kafa"), W = window.innerWidth, H = window.innerHeight, boy = Math.min(H * 0.6, W * 0.55), en = boy * KAFA_EN[n], y = "kafalar/" + n;
   clearTimeout(kafaSure);
@@ -1495,11 +1495,12 @@ function kafaGel(n){
   bagla(document.querySelector("#telif span"), 1);
   bagla(document.querySelector("#kGun .imza"), 2);
   bagla(document.querySelector("#kSoz .imza"), 4);
+  bagla(el("imza"), 5);
   // maç kutusu sık yenilendiği için dokunma kutudan dinlenir
   el("kMac").addEventListener("click", function(e){ if (/\bmi\b/.test(e.target.className)) kafaGel(3); });
   // ilk basışta beklemesin
   setTimeout(function(){
-    for (var n = 1; n <= 4; n++) { new Image().src = "kafalar/" + n + ".png"; new Image().src = "kafalar/" + n + "a.png"; }
+    for (var n = 1; n <= 5; n++) { new Image().src = "kafalar/" + n + ".png"; new Image().src = "kafalar/" + n + "a.png"; }
   }, 5000);
 })();
 takvim(trSaat(gercek())); sigdir();
