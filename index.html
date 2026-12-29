@@ -305,7 +305,7 @@ small{font-size:14px;color:#7d8a87}
 .tbas{display:none}
 #tvl{position:absolute;left:0;right:0;top:0;bottom:0}
 .te{position:relative;width:100%;height:100%;border-radius:0;overflow:hidden;white-space:nowrap;color:#fff;font-weight:700;background:#000;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.te video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.te video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;background:#000;pointer-events:none}
 .te span{position:absolute;left:10px;bottom:10px;padding:.22em .65em;border-radius:.45em;background:rgba(0,0,0,.62);border-left:.28em solid #8e8e93;font-size:.8em;pointer-events:none;z-index:2}
 .te.on span:after{content:" ●";color:#ff453a}
 .te em{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(0,0,0,.6);border:1.5px solid rgba(242,198,109,.55);line-height:58px;font-size:22px;font-style:normal;text-align:center;text-indent:4px;pointer-events:none;z-index:2}
@@ -794,10 +794,10 @@ function sigdir(){
   // [kutu, sol, üst, genişlik, yükseklik] (yüzde)
   var P = dik ? [["kSaat",0,0,100,12],["kMot",0,12,100,5],["kDep",0,17,100,3.5],["kSoz",0,20.5,100,3.5],["kMoto",0,24,100,3.5],
     ["kHava",0,27.5,50,15.5],["kPiyasa",50,27.5,50,15.5],["kMac",0,43,50,16.5],["kTakvim",50,43,50,16.5],
-    ["kX",0,59.5,50,22.5],["kTr",50,59.5,50,22.5],["kHaber",0,82,100,4.5],["kOlay",0,86.5,100,4.5],["kGun",0,91,100,9]]
+    ["kX",0,59.5,42,22.5],["kTr",42,59.5,58,22.5],["kHaber",0,82,100,4.5],["kOlay",0,86.5,100,4.5],["kGun",0,91,100,9]]
   : [["kSaat",0,0,45,30],["kMot",45,0,55,12],["kDep",45,12,55,6],["kSoz",45,18,55,6],["kMoto",45,24,55,6],
     ["kHava",0,30,25,27],["kPiyasa",25,30,25,27],["kMac",50,30,25,27],["kTakvim",75,30,25,27],
-    ["kX",0,57,50,21],["kTr",50,57,50,21],["kHaber",0,78,100,6],["kOlay",0,84,100,5],["kGun",0,89,100,11]];
+    ["kX",0,57,42,21],["kTr",42,57,58,21],["kHaber",0,78,100,6],["kOlay",0,84,100,5],["kGun",0,89,100,11]];
   for (var i = 0; i < P.length; i++) {
     var p = P[i], k = el(p[0]), w = Math.floor(W * p[3] / 100) - B, h = Math.floor(H * p[4] / 100) - B;
     k.style.left = (Math.floor(W * p[1] / 100) + B / 2) + "px";
