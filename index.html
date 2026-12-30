@@ -1197,13 +1197,101 @@ function macYay(ic, w, h){
   while (f > 14 && (ic.offsetHeight > h || ic.scrollWidth > w + 1)) ic.style.fontSize = (--f) + "px";
   ic.style.marginTop = Math.max(0, Math.floor((h - ic.offsetHeight) / 2)) + "px";
 }
-// ---- haberler: kaynak ve bölge adı yok ----
+// ---- haberler: güvenilir, az reklamlı ve clickbait filtresi uygulanmış RSS kaynakları ----
+var HABER_KAYNAKLARI = [
+  ["BBC Türkçe", "https://feeds.bbci.co.uk/turkce/rss.xml"],
+  ["DW Türkçe", "https://rss.dw.com/xml/rss-tur-all"],
+  ["Euronews Türkçe", "https://tr.euronews.com/rss"],
+  ["NTV", "https://www.ntv.com.tr/gundem.rss"],
+  ["AA", "https://www.aa.com.tr/tr/rss/default?cat=guncel"]
+];
+
+var CLICKBAIT_RE = /(şok|inanamayacaksınız|bakın kim|ne oldu|flaş|bomba|skandal|görenler|duyanlar|pes dedirtti|yürek burktu|tüyler ürpertti|belli oldu|ortaya çıktı|hayret|çıldırttı|flaş gelişme|sürpriz|işte o)/i;
+
+function haberTemizMi(baslik){
+  if (!baslik) return false;
+  var t = baslik.trim();
+  if (t.length < 18 || t.length > 160) return false;
+  if (/[!?]{2,}/.test(t)) return false;
+  if (t.indexOf("...") >= 0 || t.indexOf("…") >= 0) return false;
+  if (CLICKBAIT_RE.test(t)) return false;
+  return true;
+}
+
+function haberGosterListe(liste){
+  var h = "", gorulen = {}, i, k, b, say = 0;
+  for (i = 0; i < liste.length && say < 25; i++) {
+    k = liste[i][0] || "";
+    b = (liste[i][1] || "").replace(/\s+[-–|]\s+[^-–|]{2,40}$/, "").trim();
+    if (!haberTemizMi(b)) continue;
+    var anahtar = b.toLowerCase().slice(0, 36);
+    if (gorulen[anahtar]) continue;
+    gorulen[anahtar] = true;
+    h += "<span><b>" + temiz(k) + "</b>" + temiz(b) + "</span>";
+    say++;
+  }
+  if (say >= 1) {
+    yeniHaber = h;
+    haberYerlestir();
+  }
+}
+
+function haberRssCek(tamam){
+  var toplanan = [], kalan = HABER_KAYNAKLARI.length;
+  function bitti(){
+    if (--kalan <= 0) tamam(toplanan);
+  }
+  for (var i = 0; i < HABER_KAYNAKLARI.length; i++) {
+    (function(ad, url){
+      var x = new XMLHttpRequest();
+      x.onload = function(){
+        try {
+          var doc = x.responseXML || (new DOMParser()).parseFromString(x.responseText, "text/xml");
+          var items = doc.getElementsByTagName("item");
+          for (var j = 0; j < items.length && j < 8; j++) {
+            var tn = items[j].getElementsByTagName("title")[0];
+            if (tn && tn.textContent) toplanan.push([ad, tn.textContent]);
+          }
+        } catch (e) {}
+        bitti();
+      };
+      x.onerror = x.ontimeout = bitti;
+      x.open("GET", url, true);
+      x.timeout = 8000;
+      x.send();
+    })(HABER_KAYNAKLARI[i][0], HABER_KAYNAKLARI[i][1]);
+  }
+}
+
 function haber(){
+  var sonuc = [], bittiSay = 0;
+  function birlestir(){
+    if (++bittiSay < 2) return;
+    if (sonuc.length) {
+      haberGosterListe(sonuc);
+    } else if (!haberVar) {
+      el("akis").innerHTML = "Haber alınamadı, tekrar denenecek";
+    }
+  }
   getir("veri:haber", function(v){
-    var h = "", i;
-    for (i = 0; i < v.length; i++) h += "<span>• " + temiz(v[i][1].replace(/\s+[-–|]\s+[^-–|]{2,40}$/, "")) + "</span>";
-    yeniHaber = h; haberYerlestir();
-  }, function(){ if (!haberVar) el("akis").innerHTML = "Haber alınamadı, tekrar denenecek"; });
+    if (v && v.length) {
+      for (var i = 0; i < v.length; i++) {
+        var kay = v[i][0] || "Gündem";
+        var bas = v[i][1] || "";
+        if (!haberTemizMi(bas)) continue;
+        sonuc.push([kay, bas]);
+      }
+    }
+    birlestir();
+  }, birlestir);
+
+  haberRssCek(function(rssListe){
+    if (rssListe && rssListe.length) {
+      // Güvenilir RSS kaynaklarını başa al ki en az 20 kaliteli haber olsun
+      sonuc = rssListe.concat(sonuc);
+    }
+    birlestir();
+  });
 }
 // ---- deprem ve söz yazısı: sığan en büyük boyut ----
 function buyut(id){
