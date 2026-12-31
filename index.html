@@ -331,6 +331,16 @@ small{font-size:14px;color:#7d8a87}
 #tvTamSes{position:absolute;right:18px;top:18px;z-index:3;width:54px;height:54px;border-radius:27px;background:rgba(0,0,0,.65);color:#fff;font-size:24px;line-height:54px;text-align:center;cursor:pointer}
 #tvTamKapat{position:absolute;right:84px;top:18px;z-index:3;padding:0 16px;height:54px;border-radius:27px;background:rgba(0,0,0,.65);color:#f2c66d;font-size:20px;font-weight:700;line-height:54px;cursor:pointer}
 
+/* deprem, söz, motor, balık: aynı satır düzeni */
+#kMoto,#kBalik{box-sizing:border-box;border-left:10px solid #555}
+#kBalik{border-left-color:#3aa0ff}
+#kMoto .ic{padding:0 !important}
+#moto,#balik{border:0 !important;padding:0 10px !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;font-weight:500}
+#moto .e,#balik .e{font-size:1em}
+#balik b{color:#3ddc84}#balik b.dikkat{color:#ffd23f}#balik b.kotu{color:#ff5a52}
+#yil{font-size:.72em;font-weight:600;color:#636366;text-align:center;line-height:1.5;white-space:nowrap}
+#yil i{display:block;height:.4em;border-radius:.2em;background:#dcdce1;overflow:hidden}
+#yil u{display:block;height:100%;background:#ff3b30}
 </style>
 </head>
 <body>
@@ -344,11 +354,12 @@ small{font-size:14px;color:#7d8a87}
 <div class="k" id="kMot"><div class="ic"><div id="motivasyon">Günün yazısı hazırlanıyor</div></div></div>
 <div class="k" id="kDep"><div id="deprem"><div id="depakis">Deprem verisi yükleniyor</div></div><div id="imza">by Kayhan Kalelioğlu</div></div>
 <div class="k" id="kSoz"><div id="soz" class="yazi">Günün sözü</div><div class="imza">by Barlas Kalelioğlu</div></div>
+<div class="k" id="kBalik"><div id="balik">🎣 Mudanya deniz durumu yükleniyor</div></div>
 <div class="k" id="kMoto"><div class="ic"><div id="moto">Motosiklet durumu hesaplanıyor</div></div></div>
 <div class="k" id="kHava"><div class="ic"><h2 id="yerAd">Bursa Nilüfer</h2><span id="derece">--°</span> <span id="durum">Yükleniyor</span><div id="detay" class="satir"></div></div></div>
 <div class="k" id="kPiyasa"><div class="ic"><h2>Piyasalar</h2><div id="btc" class="satir">Bitcoin</div><div id="altin" class="satir">Altın</div><div id="ata" class="satir">Ata lira</div><div id="doviz" class="satir">Dolar</div><div id="brent" class="satir">Brent</div><div id="bist" class="satir">BIST 100</div><small id="bilgi"></small></div></div>
 <div class="k" id="kMac"><div class="ic"><div id="mac">Maç yükleniyor</div><div id="lig"><div id="ligakis">Sonuçlar yükleniyor</div><i class="mi bas-imza">by İlbey İkiz</i></div></div></div>
-<div class="k" id="kTakvim"><div class="ic"><h2 id="ay"></h2><table id="takvim"></table></div></div>
+<div class="k" id="kTakvim"><div class="ic"><h2 id="ay"></h2><table id="takvim"></table><div id="yil"></div></div></div>
 <div class="k" id="kX"><div class="ic"><div id="gundem">X gündemi yükleniyor</div><div id="trend">Google Trends yükleniyor</div></div></div>
 <div class="k" id="kTr"><div class="ic"><div id="tv"><div class="tbas">Canlı TV<b id="tvdur"></b></div><div id="tvl"></div></div></div></div>
 <div class="k" id="kHaber"><div id="haber"><div id="akis">Haberler yükleniyor</div></div></div>
@@ -807,11 +818,11 @@ function sigdir(){
   el("ekran").setAttribute("data-yon", dik ? "dik" : "yatay");
   document.body.className = dik ? "" : "yatay";
   // [kutu, sol, üst, genişlik, yükseklik] (yüzde)
-  var P = dik ? [["kSaat",0,0,100,12],["kMot",0,12,100,5],["kDep",0,17,100,3.5],["kSoz",0,20.5,100,3.5],["kMoto",0,24,100,3.5],
-    ["kHava",0,27.5,50,15.5],["kPiyasa",50,27.5,50,15.5],["kMac",0,43,50,16.5],["kTakvim",50,43,50,16.5],
-    ["kX",0,59.5,42,22.5],["kTr",42,59.5,58,22.5],["kHaber",0,82,100,4.5],["kOlay",0,86.5,100,4.5],["kGun",0,91,100,9]]
-  : [["kSaat",0,0,45,30],["kMot",45,0,55,12],["kDep",45,12,55,6],["kSoz",45,18,55,6],["kMoto",45,24,55,6],
-    ["kHava",0,30,25,27],["kPiyasa",25,30,25,27],["kMac",50,30,25,27],["kTakvim",75,30,25,27],
+  var P = dik ? [["kSaat",0,0,100,12],["kMot",0,12,100,5],["kDep",0,17,100,3.5],["kSoz",0,20.5,100,3.5],["kMoto",0,24,100,3.5],["kBalik",0,27.5,100,3.5],
+    ["kHava",0,31,50,14.5],["kPiyasa",50,31,50,14.5],["kMac",0,45.5,50,17],["kTakvim",50,45.5,50,17],
+    ["kX",0,62.5,42,19.5],["kTr",42,62.5,58,19.5],["kHaber",0,82,100,4.5],["kOlay",0,86.5,100,4.5],["kGun",0,91,100,9]]
+  : [["kSaat",0,0,45,33],["kMot",45,0,55,9],["kDep",45,9,55,6],["kSoz",45,15,55,6],["kMoto",45,21,55,6],["kBalik",45,27,55,6],
+    ["kHava",0,33,25,24],["kPiyasa",25,33,25,24],["kMac",50,33,25,24],["kTakvim",75,33,25,24],
     ["kX",0,57,42,21],["kTr",42,57,58,21],["kHaber",0,78,100,6],["kOlay",0,84,100,5],["kGun",0,89,100,11]];
   for (var i = 0; i < P.length; i++) {
     var p = P[i], k = el(p[0]), w = Math.floor(W * p[3] / 100) - B, h = Math.floor(H * p[4] / 100) - B;
@@ -2156,6 +2167,79 @@ document.addEventListener("visibilitychange", function(){ if (document.hidden) t
 tvEkranKur();
 
 takvim(trSaat(gercek())); sigdir();
+
+// ---- yıl sayacı ----
+function yilYaz(){
+  var d = trSaat(gercek()), y = d.getFullYear();
+  var bas = new Date(y, 0, 1), son = new Date(y + 1, 0, 1);
+  var yuzde = (d - bas) / (son - bas) * 100;
+  var kalan = Math.round((son - new Date(y, d.getMonth(), d.getDate())) / 86400000) - 1;
+  el("yil").innerHTML = "Yılın %" + yuzde.toFixed(1).replace(".", ",") + " bitti · %" + (100 - yuzde).toFixed(1).replace(".", ",") +
+    " kaldı (" + kalan + " gün)<i><u style=\"width:" + yuzde.toFixed(1) + "%\"></u></i>";
+}
+function takvimYay(ic, w, h){
+  yilYaz();
+  ic.className = "ic";
+  ic.style.webkitTransform = ic.style.transform = "none";
+  ic.style.marginTop = "0"; ic.style.width = w + "px"; ic.style.padding = "2px 6px";
+  var f = Math.floor(Math.min(h / 11.3, w / 19));
+  ic.style.fontSize = f + "px";
+  while (f > 9 && ic.offsetHeight > h) ic.style.fontSize = (--f) + "px";
+  ic.style.marginTop = Math.max(0, Math.floor((h - ic.offsetHeight) / 2)) + "px";
+}
+// ---- dört satır aynı yazı boyunda ----
+function buyut(id){
+  var a = el(id), f = document.body.className ? 19 : 25;
+  var kutu = { depakis: "kDep", soz: "kSoz", moto: "kMoto", balik: "kBalik" }[id];
+  var h = parseInt(el(kutu).style.height, 10), satirEl = id === "depakis" ? el("deprem") : a;
+  if (!a.style.setProperty) return;
+  if (h) satirEl.style.setProperty("line-height", h + "px", "important");
+  a.style.setProperty("font-size", f + "px", "important");
+  while (f > 13 && a.scrollWidth > a.offsetWidth + 1) a.style.setProperty("font-size", (--f) + "px", "important");
+}
+function motorBalik(){
+  var renk = { iyi: "#5fbf77", dikkat: "#e8b23a", kotu: "#e0584c" }[el("moto").className];
+  el("kMoto").style.borderLeftColor = renk || "#555";
+  buyut("moto"); buyut("balik");
+}
+setInterval(motorBalik, 2000);
+// ---- balık durumu: Mudanya açığı ----
+var balikZaman = 0;
+function yonAdi(d){
+  return ["Yıldız", "Poyraz", "Gündoğusu", "Keşişleme", "Kıble", "Lodos", "Günbatısı", "Karayel"][Math.round(d / 45) % 8];
+}
+function balikYaz(hava, dalga){
+  var c = hava.current, s = hava.hourly;
+  var ruzgar = Math.max.apply(null, s.wind_speed_10m.concat([c.wind_speed_10m]));
+  var hamle = Math.max.apply(null, s.wind_gusts_10m.concat([c.wind_gusts_10m]));
+  var yagis = Math.max.apply(null, s.precipitation_probability);
+  var d = null;
+  if (dalga && dalga.hourly) {
+    var l = dalga.hourly.wave_height.filter(function(x){ return typeof x === "number"; });
+    if (l.length) d = Math.max.apply(null, l);
+  }
+  var karar = "Balığa çıkılır", sinif = "";
+  if (ruzgar >= 20 || hamle >= 35 || d >= 0.5 || yagis >= 60 || c.weather_code === 45 || c.weather_code === 48) { karar = "Dikkatli çık"; sinif = "dikkat"; }
+  if (ruzgar >= 30 || hamle >= 50 || d >= 1 || c.weather_code >= 95) { karar = "Balığa çıkma"; sinif = "kotu"; }
+  var deniz = d === null ? "dalga verisi yok" : (d < 0.2 ? "deniz sakin" : d < 0.5 ? "hafif çırpıntılı" : d < 1 ? "deniz dalgalı" : "deniz kaba") +
+    " " + d.toFixed(1).replace(".", ",") + " m";
+  el("balik").innerHTML = "🎣 Mudanya: <b class=\"" + sinif + "\">" + karar + "</b> · " + deniz + " · " + yonAdi(c.wind_direction_10m) + " " +
+    Math.round(c.wind_speed_10m) + " km/s (hamle " + Math.round(c.wind_gusts_10m) + ")";
+  balikZaman = gercek();
+  buyut("balik");
+}
+function balikAl(){
+  function hata(){
+    if (gercek() - balikZaman > 60 * 60000) el("balik").innerHTML = "🎣 Mudanya deniz verisi alınamadı";
+  }
+  getir("https://api.open-meteo.com/v1/forecast?latitude=40.40&longitude=28.88&current=weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m" +
+    "&hourly=wind_speed_10m,wind_gusts_10m,precipitation_probability&forecast_hours=6&timezone=auto", function(h){
+    getir("https://marine-api.open-meteo.com/v1/marine?latitude=40.42&longitude=28.85&hourly=wave_height&forecast_hours=6&timezone=auto",
+      function(d){ balikYaz(h, d); }, function(){ balikYaz(h, null); });
+  }, hata);
+}
+setTimeout(balikAl, 3500); setInterval(balikAl, 10 * 60000);
+takvim(trSaat(gercek())); setTimeout(sigdir, 1000);
 </script>
 </body>
 </html>
