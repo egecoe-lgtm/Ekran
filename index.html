@@ -89,7 +89,7 @@ small{font-size:14px;color:#7d8a87}
 #agac{position:absolute;left:12px;top:6px;text-align:center;font-size:15px;line-height:18px;color:#ff6b5e}
 .isik{position:fixed;top:0;width:9px;height:9px;border-radius:5px;z-index:8;pointer-events:none;-webkit-animation:yan 1.6s ease-in-out infinite alternate;animation:yan 1.6s ease-in-out infinite alternate}
 .kar{position:fixed;top:-12px;width:6px;height:6px;border-radius:3px;background:#fff;opacity:.55;z-index:9;pointer-events:none;-webkit-animation:yag 20s linear infinite;animation:yag 20s linear infinite}
-#kSaat{background:#14301f}#kMot{background:#4a1620}
+
 @-webkit-keyframes yan{from{opacity:.25}to{opacity:1}}@keyframes yan{from{opacity:.25}to{opacity:1}}
 @-webkit-keyframes yag{from{-webkit-transform:translate3d(0,0,0)}to{-webkit-transform:translate3d(30px,1420px,0)}}
 @keyframes yag{from{transform:translate3d(0,0,0)}to{transform:translate3d(30px,1420px,0)}}
@@ -341,6 +341,29 @@ small{font-size:14px;color:#7d8a87}
 #yil{font-size:.72em;font-weight:600;color:#636366;text-align:center;line-height:1.5;white-space:nowrap}
 #yil i{display:block;height:.4em;border-radius:.2em;background:#dcdce1;overflow:hidden}
 #yil u{display:block;height:100%;background:#ff3b30}
+/* saat temaları: klasik ve modern, hareketli */
+#kSaat .ic{padding:0 !important;cursor:pointer;text-align:center}
+#kSaat #saat{line-height:1;white-space:nowrap;font-weight:700}
+#saat i,#saat s{display:inline-block;font-style:normal;text-decoration:none;vertical-align:baseline}
+#saat i{width:.6em;text-align:center}#saat s{width:.28em;text-align:center}
+#saat .sn{font-size:.42em}#saat s.sn{width:.2em}
+/* 0: klasik kapaklı (flip) saat */
+#kSaat.t0{background:#0d0d0f}#kSaat.t0 #saat i{background:-webkit-linear-gradient(top,#34343a 0,#2a2a2f 49%,#000 49.5%,#1d1d21 50%,#232328 100%);color:#f4f1e8;border-radius:.1em;margin:0 .02em;width:.62em;-webkit-box-shadow:0 5px 10px #000;box-shadow:0 5px 10px #000}
+#kSaat.t0 #saat i.d{-webkit-animation:kapak .45s ease-out;animation:kapak .45s ease-out}
+/* 1: klasik istasyon saati */
+#kSaat.t1{background:#f6f1e3}#kSaat.t1 #saat{color:#1b1b1b;font-family:Georgia,"Times New Roman",serif}#kSaat.t1 #saat .sn{color:#b3261e}#kSaat.t1 #tarih{color:#6b4f2a;font-family:Georgia,serif}#kSaat.t1 #saat s{-webkit-animation:yanson 1s steps(2,start) infinite;animation:yanson 1s steps(2,start) infinite}
+/* 2: klasik nixie lambaları */
+#kSaat.t2{background:#140b06}#kSaat.t2 #saat{color:#ffb35c;font-weight:200;text-shadow:0 0 8px #ff7a00,0 0 26px #ff5a00;-webkit-animation:titre 2.5s ease-in-out infinite alternate;animation:titre 2.5s ease-in-out infinite alternate}#kSaat.t2 #saat i{border:2px solid rgba(255,170,90,.28);border-radius:.3em .3em .08em .08em;margin:0 .02em}#kSaat.t2 #tarih{color:#ffb35c}
+/* 3: modern kayan rakamlar */
+#kSaat.t3{background:#000}#kSaat.t3 #saat{color:#fff;font-weight:200}#kSaat.t3 #saat .sn{color:#ff9f0a}#kSaat.t3 #saat i.d{-webkit-animation:kay3 .4s ease-out;animation:kay3 .4s ease-out}
+/* 4: modern akan renkler */
+#kSaat.t4{background:-webkit-linear-gradient(left,#141e30,#3a1c71,#0f766e,#141e30);background-size:300% 100%;-webkit-animation:akrenk 14s linear infinite alternate;animation:akrenk 14s linear infinite alternate}#kSaat.t4 #saat,#kSaat.t4 #tarih{color:#fff}#kSaat.t4 #saat i.d{-webkit-animation:buyu .45s ease-out;animation:buyu .45s ease-out}
+@-webkit-keyframes kapak{from{-webkit-transform:scaleY(.1)}to{-webkit-transform:scaleY(1)}}@keyframes kapak{from{transform:scaleY(.1)}to{transform:scaleY(1)}}
+@-webkit-keyframes kay3{from{-webkit-transform:translate3d(0,-.45em,0);opacity:0}to{-webkit-transform:translate3d(0,0,0);opacity:1}}@keyframes kay3{from{transform:translate3d(0,-.45em,0);opacity:0}to{transform:translate3d(0,0,0);opacity:1}}
+@-webkit-keyframes buyu{from{-webkit-transform:scale(1.25);opacity:.3}to{-webkit-transform:scale(1);opacity:1}}@keyframes buyu{from{transform:scale(1.25);opacity:.3}to{transform:scale(1);opacity:1}}
+@-webkit-keyframes titre{from{opacity:.86}to{opacity:1}}@keyframes titre{from{opacity:.86}to{opacity:1}}
+@-webkit-keyframes yanson{to{visibility:hidden}}@keyframes yanson{to{visibility:hidden}}
+@-webkit-keyframes akrenk{from{background-position:0 0}to{background-position:100% 0}}@keyframes akrenk{from{background-position:0 0}to{background-position:100% 0}}
 </style>
 </head>
 <body>
@@ -818,9 +841,9 @@ function sigdir(){
   el("ekran").setAttribute("data-yon", dik ? "dik" : "yatay");
   document.body.className = dik ? "" : "yatay";
   // [kutu, sol, üst, genişlik, yükseklik] (yüzde)
-  var P = dik ? [["kSaat",0,0,100,12],["kMot",0,12,100,5],["kDep",0,17,100,3.5],["kSoz",0,20.5,100,3.5],["kMoto",0,24,100,3.5],["kBalik",0,27.5,100,3.5],
-    ["kHava",0,31,50,14.5],["kPiyasa",50,31,50,14.5],["kMac",0,45.5,50,17],["kTakvim",50,45.5,50,17],
-    ["kX",0,62.5,42,19.5],["kTr",42,62.5,58,19.5],["kHaber",0,82,100,4.5],["kOlay",0,86.5,100,4.5],["kGun",0,91,100,9]]
+  var P = dik ? [["kSaat",0,0,100,17],["kMot",0,17,100,4.5],["kDep",0,21.5,100,3.5],["kSoz",0,25,100,3.5],["kMoto",0,28.5,100,3.5],["kBalik",0,32,100,3.5],
+    ["kHava",0,35.5,50,13.5],["kPiyasa",50,35.5,50,13.5],["kMac",0,49,50,16],["kTakvim",50,49,50,16],
+    ["kX",0,65,42,17],["kTr",42,65,58,17],["kHaber",0,82,100,4.5],["kOlay",0,86.5,100,4.5],["kGun",0,91,100,9]]
   : [["kSaat",0,0,45,33],["kMot",45,0,55,9],["kDep",45,9,55,6],["kSoz",45,15,55,6],["kMoto",45,21,55,6],["kBalik",45,27,55,6],
     ["kHava",0,33,25,24],["kPiyasa",25,33,25,24],["kMac",50,33,25,24],["kTakvim",75,33,25,24],
     ["kX",0,57,42,21],["kTr",42,57,58,21],["kHaber",0,78,100,6],["kOlay",0,84,100,5],["kGun",0,89,100,11]];
@@ -1273,26 +1296,7 @@ function radyoTus(){
   adaylar = KANALLAR[radyoSira][2]; adaySira = 0;
   adayCal();
 }
-// ---- yılbaşı ----
-(function(){
-  if (!document.createElement("div").style || !el("kSaat").appendChild) return;
-  var i, d, renk = ["#ff453a", "#ffd60a", "#32d74b", "#0a84ff"];
-  for (i = 0; i < 28; i++) {
-    d = document.createElement("div"); d.className = "isik";
-    d.style.left = (i * 3.6 + 0.5) + "%"; d.style.background = renk[i % 4];
-    d.style.webkitAnimationDelay = d.style.animationDelay = (i % 4) * 0.4 + "s";
-    document.body.appendChild(d);
-  }
-  for (i = 0; i < 18; i++) {
-    d = document.createElement("div"); d.className = "kar";
-    d.style.left = (i * 5.6) + "%";
-    d.style.webkitAnimationDelay = d.style.animationDelay = "-" + (i * 7 % 20) + "s";
-    document.body.appendChild(d);
-  }
-  d = document.createElement("div"); d.id = "agac";
-  d.innerHTML = '<svg width="76" height="88" viewBox="0 0 64 76"><path d="M32 8L48 30H40L54 48H44L60 66H4L20 48H10L24 30H16Z" fill="#2ea85a"/><rect x="27" y="66" width="10" height="9" fill="#8a5a2b"/><path d="M32 0l3 6h6l-5 4 2 7-6-4-6 4 2-7-5-4h6z" fill="#ffd60a"/><g fill="#ff453a"><circle cx="27" cy="27" r="3"/><circle cx="39" cy="44" r="3"/><circle cx="20" cy="59" r="3"/><circle cx="44" cy="60" r="3"/></g><circle cx="24" cy="44" r="3" fill="#ffd60a"/></svg><br>Mutlu Yıllar';
-  el("kSaat").appendChild(d);
-})();
+
 
 // ---- maç kutusu: skor en altta, maçlar aralıklı ----
 function macYay(ic, w, h){
@@ -2240,6 +2244,63 @@ function balikAl(){
 }
 setTimeout(balikAl, 3500); setInterval(balikAl, 10 * 60000);
 takvim(trSaat(gercek())); setTimeout(sigdir, 1000);
+
+// ---- büyük saat ve temalar ----
+var TEMA_SAYISI = 5, tema = 0;
+try { tema = Number(localStorage.getItem("saatTemasi")) % TEMA_SAYISI || 0; } catch (e) {}
+function temaUygula(){ el("kSaat").className = "k t" + tema; saatSigdir(); }
+function saatSigdir(){
+  var k = el("kSaat"), w = parseInt(k.style.width, 10), h = parseInt(k.style.height, 10), ic = k.firstChild;
+  if (!w || !h) return;
+  var sa = el("saat"), ta = el("tarih");
+  ic.style.webkitTransform = ic.style.transform = "none";
+  ic.style.marginTop = "0"; ic.style.width = w + "px"; ic.style.height = h + "px";
+  var t = Math.floor(h * 0.14), f = Math.floor(h - t * 1.25 - 4), enfazla = w - (document.body.className ? 96 : 150);
+  ta.style.fontSize = t + "px"; ta.style.lineHeight = "1.25";
+  sa.style.display = "inline-block"; sa.style.fontSize = f + "px";
+  while (f > 30 && sa.offsetWidth > enfazla) sa.style.fontSize = (--f) + "px";
+  sa.style.display = "block";
+  sa.style.paddingTop = Math.max(0, Math.floor((h - f - t * 1.25) / 2)) + "px";
+}
+var eskiDoldur = doldur;
+doldur = function(ic, w, h){
+  if (ic.parentNode && ic.parentNode.id === "kSaat") saatSigdir(); else eskiDoldur(ic, w, h);
+};
+el("kSaat").firstChild.addEventListener("click", function(){
+  tema = (tema + 1) % TEMA_SAYISI;
+  try { localStorage.setItem("saatTemasi", tema); } catch (e) {}
+  temaUygula();
+});
+temaUygula(); setTimeout(sigdir, 1500);
+
+// ---- saat: her rakam ayrı, değişen hareket eder ----
+var saatOnceki = "";
+function saatYaz(){
+  var d = trSaat(gercek());
+  var t = iki(d.getHours()) + ":" + iki(d.getMinutes()) + ":" + iki(d.getSeconds());
+  var a = el("saat"), i, h = "";
+  if (t !== saatOnceki) {
+    var l = a.getElementsByTagName ? a.getElementsByTagName("i") : [];
+    if (l.length !== 6) {
+      for (i = 0; i < 8; i++)
+        h += t.charAt(i) === ":" ? '<s class="' + (i > 4 ? "sn" : "") + '">:</s>' : '<i class="' + (i > 5 ? "sn" : "") + '">' + t.charAt(i) + "</i>";
+      a.innerHTML = h;
+    } else {
+      var r = t.replace(/:/g, "");
+      for (i = 0; i < 6; i++) if (l[i].innerHTML !== r.charAt(i)) {
+        l[i].innerHTML = r.charAt(i);
+        var s = i > 3 ? "sn" : "";
+        l[i].className = s;
+        void l[i].offsetWidth;
+        l[i].className = s + " d";
+      }
+    }
+    saatOnceki = t;
+  }
+  el("tarih").innerHTML = d.getDate() + " " + AYLAR[d.getMonth()] + " " + GUNLER[d.getDay()];
+  if (d.getDate() !== sonGun) { sonGun = d.getDate(); takvim(d); }
+}
+saatYaz(); saatSigdir();
 </script>
 </body>
 </html>
