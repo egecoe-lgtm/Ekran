@@ -374,6 +374,17 @@ small{font-size:14px;color:#7d8a87}
 #doga span{position:absolute;left:8px;bottom:6px;font-size:13px;color:#fff;text-shadow:0 1px 4px #000;z-index:2}
 @-webkit-keyframes yak{from{-webkit-transform:scale(1) translate3d(0,0,0)}to{-webkit-transform:scale(1.18) translate3d(-3%,-2%,0)}}@keyframes yak{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.18) translate3d(-3%,-2%,0)}}
 @-webkit-keyframes uzak{from{-webkit-transform:scale(1.2) translate3d(3%,0,0)}to{-webkit-transform:scale(1.02) translate3d(-2%,0,0)}}@keyframes uzak{from{transform:scale(1.2) translate3d(3%,0,0)}to{transform:scale(1.02) translate3d(-2%,0,0)}}
+/* ek saat modelleri 5-9 */
+#kSaat.t5{background:-webkit-linear-gradient(top,#101a33,#060b18);box-shadow:inset 0 0 0 3px #c9a227,inset 0 0 0 7px #101a33,inset 0 0 0 8px #c9a227}#kSaat.t5 #saat{color:#e9c767;font-family:"Didot","Bodoni 72",Georgia,serif;font-weight:400;text-shadow:0 2px 0 #7a5c12}#kSaat.t5 #tarih{color:#e9c767;font-family:Georgia,serif}#kSaat.t5 #saat i.d{-webkit-animation:belir .8s ease-out;animation:belir .8s ease-out}
+#kSaat.t6{background:#3b2414;background-image:-webkit-repeating-linear-gradient(left,rgba(0,0,0,.18) 0,rgba(255,255,255,.05) 7px,rgba(0,0,0,.18) 13px)}#kSaat.t6 #saat i{background:#f3ead2;color:#2a1a0c;font-family:"American Typewriter","Courier New",serif;border-radius:.08em;margin:0 .02em;width:.62em;box-shadow:0 4px 8px rgba(0,0,0,.6)}#kSaat.t6 #saat{color:#f3ead2}#kSaat.t6 #tarih{color:#f3ead2;font-family:"American Typewriter",serif}#kSaat.t6 #saat i.d{-webkit-animation:kay3 .5s ease-out;animation:kay3 .5s ease-out}
+#kSaat.t7{background:#04060f;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 80px,#fff,transparent),radial-gradient(2px 2px at 150px 20px,#cfe3ff,transparent),radial-gradient(1px 1px at 60px 120px,#fff,transparent);background-size:190px 150px;-webkit-animation:yildiz 40s linear infinite;animation:yildiz 40s linear infinite}#kSaat.t7 #saat,#kSaat.t7 #tarih{color:#eaf2ff}#kSaat.t7 #saat{font-weight:200;text-shadow:0 0 20px #6ea8ff}
+#kSaat.t8{background:#012a4a;background-image:radial-gradient(circle at 50% 160%,#48cae4 0,#0077b6 40%,transparent 41%),radial-gradient(circle at 10% 170%,#90e0ef 0,#0096c7 35%,transparent 36%);background-size:260px 100%;-webkit-animation:dalga 12s linear infinite;animation:dalga 12s linear infinite}#kSaat.t8 #saat,#kSaat.t8 #tarih{color:#fff;text-shadow:0 2px 8px #012a4a}
+#kSaat.t9{background:#08080a}#kSaat.t9 #saat{color:#ff5f6d;-webkit-animation:gokkusagi 12s linear infinite;animation:gokkusagi 12s linear infinite}#kSaat.t9 #saat i.d{-webkit-animation:buyu .45s ease-out;animation:buyu .45s ease-out}
+@-webkit-keyframes belir{from{opacity:0}to{opacity:1}}@keyframes belir{from{opacity:0}to{opacity:1}}
+@-webkit-keyframes yildiz{to{background-position:380px 150px}}@keyframes yildiz{to{background-position:380px 150px}}
+@-webkit-keyframes dalga{to{background-position:520px 0}}@keyframes dalga{to{background-position:520px 0}}
+@-webkit-keyframes gokkusagi{0%,100%{color:#ff5f6d}20%{color:#ffc371}40%{color:#47e891}60%{color:#38bdf8}80%{color:#c084fc}}@keyframes gokkusagi{0%,100%{color:#ff5f6d}20%{color:#ffc371}40%{color:#47e891}60%{color:#38bdf8}80%{color:#c084fc}}
+#sahne canvas{position:absolute;left:0;top:0;width:100%;height:100%}
 </style>
 </head>
 <body>
@@ -2256,7 +2267,7 @@ setTimeout(balikAl, 3500); setInterval(balikAl, 10 * 60000);
 takvim(trSaat(gercek())); setTimeout(sigdir, 1000);
 
 // ---- büyük saat ve temalar ----
-var TEMA_SAYISI = 5, tema = 0;
+var TEMA_SAYISI = 10, tema = 0;
 try { tema = Number(localStorage.getItem("saatTemasi")) % TEMA_SAYISI || 0; } catch (e) {}
 function temaUygula(){ el("kSaat").className = "k t" + tema; saatSigdir(); }
 function saatSigdir(){
@@ -2369,6 +2380,112 @@ el("tv").addEventListener("touchend", function(){ clearTimeout(tvBasili); });
 el("tv").addEventListener("click", function(e){ if (tvUzun) { tvUzun = false; e.stopPropagation(); } }, true);
 el("tv").addEventListener("contextmenu", function(e){ e.preventDefault(); });
 el("tv").style.webkitTouchCallout = "none";
+
+// ---- gerçekçi gökyüzü (canvas) ----
+var gokyuzu = { tuval: null, zaman: null, kod: 3, gunduz: 1, damla: [], bulutResim: null, t: 0 };
+function bulutYap(renk){
+  var c = document.createElement("canvas"); c.width = 260; c.height = 120;
+  var x = c.getContext("2d"), i, px, py, r, g;
+  for (i = 0; i < 46; i++) {
+    px = 45 + Math.random() * 170; py = 52 + Math.random() * 30 - Math.sin((px - 45) / 170 * Math.PI) * 18;
+    r = 16 + Math.random() * 24;
+    g = x.createRadialGradient(px, py - r * 0.3, 1, px, py, r);
+    g.addColorStop(0, "rgba(" + renk + ",.55)"); g.addColorStop(1, "rgba(" + renk + ",0)");
+    x.fillStyle = g; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill();
+  }
+  return c;
+}
+function gokCiz(){
+  var s = gokyuzu, c = s.tuval;
+  if (!c || document.hidden) return;
+  var x = c.getContext("2d"), W = c.width, H = c.height, k = s.kod, i, d, g, t = ++s.t;
+  var kar = (k >= 71 && k <= 77) || k === 85 || k === 86;
+  var yagmur = (k >= 51 && k <= 67) || (k >= 80 && k <= 82) || k >= 95;
+  x.clearRect(0, 0, W, H);
+  if (!s.gunduz) for (i = 0; i < 40 && k <= 2; i++) {
+    x.fillStyle = "rgba(255,255,255," + (0.35 + 0.35 * Math.sin(t / 14 + i * 7)) + ")";
+    x.fillRect((i * 97) % W, (i * 53) % H, i % 5 ? 1 : 2, i % 5 ? 1 : 2);
+  }
+  if (k <= 2) {
+    var gx = W - 52, gy = 42;
+    g = x.createRadialGradient(gx, gy, 4, gx, gy, s.gunduz ? 120 : 70);
+    g.addColorStop(0, s.gunduz ? "rgba(255,250,220,1)" : "rgba(220,230,255,.6)");
+    g.addColorStop(0.18, s.gunduz ? "rgba(255,213,90,.85)" : "rgba(190,205,255,.25)");
+    g.addColorStop(1, "rgba(255,200,80,0)");
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    if (s.gunduz) {
+      x.save(); x.translate(gx, gy); x.rotate(t / 260);
+      x.fillStyle = "rgba(255,244,190,.10)";
+      for (i = 0; i < 10; i++) { x.rotate(Math.PI / 5); x.beginPath(); x.moveTo(0, 0); x.lineTo(170, -9); x.lineTo(170, 9); x.fill(); }
+      x.restore();
+    } else {
+      x.fillStyle = "#eef0dc"; x.beginPath(); x.arc(gx, gy, 20, 0, 7); x.fill();
+      x.fillStyle = "rgba(150,155,140,.35)";
+      [[-7, -5, 5], [6, 4, 4], [-2, 9, 3]].forEach(function(m){ x.beginPath(); x.arc(gx + m[0], gy + m[1], m[2], 0, 7); x.fill(); });
+    }
+  }
+  if (k >= 1 && s.bulutResim) {
+    var adet = k >= 3 ? 5 : 2;
+    for (i = 0; i < adet; i++) {
+      var bx = ((i * 190 + t * (0.25 + i * 0.07)) % (W + 280)) - 270;
+      x.globalAlpha = 0.55 + (i % 3) * 0.15;
+      x.drawImage(s.bulutResim, bx, -34 + (i * 29) % 60, 270, 125);
+    }
+    x.globalAlpha = 1;
+  }
+  if (yagmur) {
+    x.lineCap = "round";
+    for (i = 0; i < s.damla.length; i++) {
+      d = s.damla[i];
+      x.strokeStyle = "rgba(200,225,255," + (0.2 + d.z * 0.55) + ")"; x.lineWidth = 0.6 + d.z;
+      x.beginPath(); x.moveTo(d.x, d.y); x.lineTo(d.x - 3 * d.z, d.y + 9 + 11 * d.z); x.stroke();
+      d.y += 7 + 11 * d.z; d.x -= 2 * d.z;
+      if (d.y > H - 6) {
+        x.strokeStyle = "rgba(210,235,255,.4)"; x.lineWidth = 1;
+        x.beginPath(); x.arc(d.x, H - 3, 2 + d.z * 3, Math.PI, 0); x.stroke();
+        d.y = -20 * Math.random(); d.x = Math.random() * (W + 30);
+      }
+    }
+  }
+  if (kar) for (i = 0; i < s.damla.length; i++) {
+    d = s.damla[i];
+    x.fillStyle = "rgba(255,255,255," + (0.35 + d.z * 0.6) + ")";
+    x.beginPath(); x.arc(d.x + Math.sin(t / 18 + i) * 7, d.y, 1 + d.z * 2.4, 0, 7); x.fill();
+    d.y += 0.5 + d.z * 1.4;
+    if (d.y > H) { d.y = -6; d.x = Math.random() * W; }
+  }
+  if (k === 45 || k === 48) for (i = 0; i < 4; i++) {
+    var sy = 35 + i * 38 + Math.sin(t / 40 + i) * 8;
+    g = x.createLinearGradient(0, sy - 26, 0, sy + 26);
+    g.addColorStop(0, "rgba(230,235,240,0)"); g.addColorStop(0.5, "rgba(230,235,240,.38)"); g.addColorStop(1, "rgba(230,235,240,0)");
+    x.fillStyle = g; x.fillRect(0, sy - 26, W, 52);
+  }
+  if (k >= 95 && t % 90 < 5) {
+    x.fillStyle = "rgba(255,255,255,.28)"; x.fillRect(0, 0, W, H);
+    x.strokeStyle = "#fffbe0"; x.lineWidth = 2; x.beginPath();
+    var lx = W * 0.7, ly = 0; x.moveTo(lx, ly);
+    while (ly < H * 0.8) { lx += Math.random() * 28 - 14; ly += 14 + Math.random() * 12; x.lineTo(lx, ly); }
+    x.stroke();
+  }
+}
+function sahne(kod, gunduz){
+  var kutu = el("kHava");
+  if (!kutu.appendChild) return;
+  var d = el("sahne");
+  if (!d) { d = document.createElement("div"); d.id = "sahne"; kutu.appendChild(d); }
+  var s = gokyuzu;
+  if (!s.tuval) { s.tuval = document.createElement("canvas"); d.innerHTML = ""; d.appendChild(s.tuval); }
+  var W = parseInt(kutu.style.width, 10) || 480, H = parseInt(kutu.style.height, 10) || 180, i;
+  var kar = (kod >= 71 && kod <= 77) || kod === 85 || kod === 86;
+  var yagmur = (kod >= 51 && kod <= 67) || (kod >= 80 && kod <= 82) || kod >= 95;
+  s.tuval.width = W; s.tuval.height = H; s.kod = kod; s.gunduz = gunduz;
+  s.damla = [];
+  for (i = 0; i < (kar ? 70 : 90); i++) s.damla.push({ x: Math.random() * W, y: Math.random() * H, z: Math.random() });
+  s.bulutResim = bulutYap(yagmur || !gunduz ? "170,184,204" : "255,255,255");
+  var renk = !gunduz ? ["#050b1f", "#24345c"] : yagmur ? ["#27384b", "#55708c"] : kar ? ["#5f7895", "#a9bdd4"] : kod >= 3 ? ["#48627f", "#8aa4be"] : ["#0d5bb5", "#6cc2f5"];
+  kutu.style.background = "-webkit-linear-gradient(top," + renk[0] + "," + renk[1] + ")";
+  if (!s.zaman) s.zaman = setInterval(gokCiz, 50);
+}
 </script>
 </body>
 </html>
