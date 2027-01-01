@@ -364,6 +364,16 @@ small{font-size:14px;color:#7d8a87}
 @-webkit-keyframes titre{from{opacity:.86}to{opacity:1}}@keyframes titre{from{opacity:.86}to{opacity:1}}
 @-webkit-keyframes yanson{to{visibility:hidden}}@keyframes yanson{to{visibility:hidden}}
 @-webkit-keyframes akrenk{from{background-position:0 0}to{background-position:100% 0}}@keyframes akrenk{from{background-position:0 0}to{background-position:100% 0}}
+/* tv kapalıyken doğa görüntüleri */
+#doga{position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;background:#000;display:none;z-index:2;pointer-events:none;border-radius:inherit}
+#tv .tbas{position:relative;z-index:3}
+#doga img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;-webkit-transition:opacity 2.5s;transition:opacity 2.5s}
+#doga img.gor{opacity:1}
+#doga img.h0{-webkit-animation:yak 15s ease-out forwards;animation:yak 15s ease-out forwards}
+#doga img.h1{-webkit-animation:uzak 15s ease-out forwards;animation:uzak 15s ease-out forwards}
+#doga span{position:absolute;left:8px;bottom:6px;font-size:13px;color:#fff;text-shadow:0 1px 4px #000;z-index:2}
+@-webkit-keyframes yak{from{-webkit-transform:scale(1) translate3d(0,0,0)}to{-webkit-transform:scale(1.18) translate3d(-3%,-2%,0)}}@keyframes yak{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.18) translate3d(-3%,-2%,0)}}
+@-webkit-keyframes uzak{from{-webkit-transform:scale(1.2) translate3d(3%,0,0)}to{-webkit-transform:scale(1.02) translate3d(-2%,0,0)}}@keyframes uzak{from{transform:scale(1.2) translate3d(3%,0,0)}to{transform:scale(1.02) translate3d(-2%,0,0)}}
 </style>
 </head>
 <body>
@@ -2301,6 +2311,64 @@ function saatYaz(){
   if (d.getDate() !== sonGun) { sonGun = d.getDate(); takvim(d); }
 }
 saatYaz(); saatSigdir();
+
+// ---- tv: uzun basınca kapanır; kapalıyken doğa görüntüleri ----
+var DOGA_KONU = ["waterfall", "forest", "mountain lake", "coast sea", "valley", "river landscape"];
+var dogaListe = [], dogaSira = 0, dogaKonu = Math.floor(Math.random() * 6), dogaKat = 0;
+var dogaKutu = document.createElement("div");
+dogaKutu.id = "doga";
+dogaKutu.innerHTML = '<img alt=""><img alt=""><span>TV kapalı · dokun, aç</span>';
+el("tv").appendChild(dogaKutu);
+window.dogaGeldi = function(v){
+  var p = v && v.query && v.query.pages, k, b;
+  for (k in p) {
+    b = p[k].imageinfo && p[k].imageinfo[0];
+    if (b && b.thumburl && b.width > b.height) dogaListe.push(b.thumburl);
+  }
+  dogaListe.sort(function(){ return Math.random() - 0.5; });
+  dogaSira = 0;
+  dogaGoster();
+};
+function dogaAl(){
+  var s = document.createElement("script");
+  dogaListe = [];
+  s.src = "https://commons.wikimedia.org/w/api.php?action=query&format=json&callback=dogaGeldi&generator=search&gsrnamespace=6&gsrlimit=40" +
+    "&prop=imageinfo&iiprop=url%7Csize&iiurlwidth=960&gsrsearch=" +
+    encodeURIComponent('incategory:"Featured pictures on Wikimedia Commons" ' + DOGA_KONU[dogaKonu++ % DOGA_KONU.length]);
+  s.onload = s.onerror = function(){ if (s.parentNode) s.parentNode.removeChild(s); };
+  document.body.appendChild(s);
+}
+function dogaGoster(){
+  if (tvSimdi || !dogaListe.length) return;
+  if (dogaSira >= dogaListe.length) { dogaAl(); return; }
+  var r = dogaKutu.getElementsByTagName("img"), yeni = r[dogaKat ^ 1], eski = r[dogaKat];
+  yeni.onload = function(){
+    yeni.className = "gor h" + (dogaSira % 2);
+    eski.className = eski.className.replace("gor ", "");
+    dogaKat ^= 1;
+  };
+  yeni.className = "";
+  yeni.src = dogaListe[dogaSira++];
+}
+function dogaDurum(){
+  dogaKutu.style.display = tvSimdi ? "none" : "block";
+  if (!tvSimdi && !dogaListe.length && !dogaKutu.getAttribute("data-bekle")) {
+    dogaKutu.setAttribute("data-bekle", "1");
+    dogaAl();
+    setTimeout(function(){ dogaKutu.removeAttribute("data-bekle"); }, 30000);
+  }
+}
+setInterval(dogaDurum, 500); setInterval(dogaGoster, 12000); dogaDurum();
+var tvBasili = null, tvUzun = false;
+el("tv").addEventListener("touchstart", function(){
+  tvUzun = false;
+  tvBasili = setTimeout(function(){ tvUzun = true; clearTimeout(tvTikTimer); tvTikSay = 0; tvDur(); dogaDurum(); dogaGoster(); }, 700);
+});
+el("tv").addEventListener("touchmove", function(){ clearTimeout(tvBasili); });
+el("tv").addEventListener("touchend", function(){ clearTimeout(tvBasili); });
+el("tv").addEventListener("click", function(e){ if (tvUzun) { tvUzun = false; e.stopPropagation(); } }, true);
+el("tv").addEventListener("contextmenu", function(e){ e.preventDefault(); });
+el("tv").style.webkitTouchCallout = "none";
 </script>
 </body>
 </html>
