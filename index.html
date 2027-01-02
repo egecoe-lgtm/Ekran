@@ -401,6 +401,14 @@ small{font-size:14px;color:#7d8a87}
 #kSaat #radyoAd{left:auto;bottom:auto;right:10px;top:58px;z-index:3;max-width:40%;color:#fff;font-size:14px;text-align:right}
 #kSaat .gunes,#kSaat .ay{right:150px}
 @-webkit-keyframes dus{from{-webkit-transform:translate3d(0,0,0);opacity:.9}to{-webkit-transform:translate3d(-24px,300px,0);opacity:0}}@keyframes dus{from{transform:translate3d(0,0,0);opacity:.9}to{transform:translate3d(-24px,300px,0);opacity:0}}
+#kSaat #play,#kSaat #oyunAc{z-index:4}
+#kSaat .gunes,#kSaat .ay{right:170px}#kSaat .bulut{margin-top:56px}
+#balik{text-align:left}
+#telif{display:none}
+.yatay #yil{white-space:normal;line-height:1.3}
+.yatay #deprem,.yatay #soz{padding-right:122px !important}
+.yatay #kDep #imza,.yatay #kSoz .imza{font-size:12px !important;right:6px}
+.yatay #kSaat .ic{padding:0 !important}
 </style>
 </head>
 <body>
@@ -922,6 +930,11 @@ function sigdir(){
       macYay(k.firstChild, w, h);
     } else if (p[0] === "kTakvim") {
       takvimYay(k.firstChild, w, h);
+    } else if (p[0] === "kBalik") {
+      var bi = k.firstChild;
+      bi.style.webkitTransform = bi.style.transform = "none";
+      bi.style.marginTop = "0"; bi.style.width = w + "px"; bi.style.padding = "0";
+      setTimeout(motorBalik, 0);
     } else doldur(k.firstChild, w, h);
   }
 }
@@ -2223,7 +2236,7 @@ function takvimYay(ic, w, h){
   ic.className = "ic";
   ic.style.webkitTransform = ic.style.transform = "none";
   ic.style.marginTop = "0"; ic.style.width = w + "px"; ic.style.padding = "2px 6px";
-  var f = Math.floor(Math.min(h / 11.3, w / 19));
+  var f = Math.floor(Math.min(h / 11.3, w / (document.body.className ? 14.5 : 19)));
   ic.style.fontSize = f + "px";
   while (f > 9 && ic.offsetHeight > h) ic.style.fontSize = (--f) + "px";
   ic.style.marginTop = Math.max(0, Math.floor((h - ic.offsetHeight) / 2)) + "px";
@@ -2425,10 +2438,11 @@ setInterval(function(){ bilgiSira++; bilgiYaz(); }, 4000);
 function saatSigdir(){
   var k = el("kSaat"), w = parseInt(k.style.width, 10), h = parseInt(k.style.height, 10), ic = k.firstChild;
   if (!w || !h) return;
+  if (!altSatir || !ustSol) return;
   var sa = el("saat");
   ic.style.webkitTransform = ic.style.transform = "none";
   ic.style.marginTop = "0"; ic.style.width = w + "px"; ic.style.height = h + "px";
-  var ust = 52, t = Math.floor(Math.min(h * 0.11, w / 27)), f = Math.floor(h - ust - t * 1.5);
+  var ust = 52, t = Math.floor(Math.min(h * 0.11, w / 27)), f = Math.floor(Math.min(h - ust - t * 1.5, (w - 28) / 3.45));
   altSatir.style.fontSize = t + "px"; el("tarih").style.fontSize = t + "px";
   ustSol.style.fontSize = Math.floor(Math.min(28, w / 20)) + "px";
   sa.style.display = "inline-block"; sa.style.fontSize = f + "px";
@@ -2438,6 +2452,31 @@ function saatSigdir(){
 }
 bilgiYaz(); sigdir();
 if (havaZamani) hava();
+
+var kopruGetir = getir;
+getir = function(url, tamam, hata){
+  if (url.indexOf("https://api.open-meteo.com") !== 0) { kopruGetir(url, tamam, hata); return; }
+  var anahtar = "om_" + url.replace(/latitude=[^&]*&longitude=[^&]*/, "").slice(-60);
+  function sakla(v){ try { localStorage.setItem(anahtar, JSON.stringify({ z: new Date().getTime(), v: v })); } catch (e) {} tamam(v); }
+  function eski(){
+    var k = null;
+    try { k = JSON.parse(localStorage.getItem(anahtar)); } catch (e) {}
+    if (k && new Date().getTime() - k.z < 3 * 3600000) tamam(k.v); else hata();
+  }
+  var x = new XMLHttpRequest(), bitti = false;
+  function kopru(){ if (bitti) return; bitti = true; kopruGetir(url, sakla, eski); }
+  x.onload = function(){
+    var v = null;
+    try { v = JSON.parse(x.responseText); } catch (e) {}
+    if (x.status === 200 && v) { bitti = true; sakla(v); } else kopru();
+  };
+  x.onerror = x.ontimeout = kopru;
+  x.open("GET", url, true); x.timeout = 10000; x.send();
+};
+hava(); setTimeout(motivasyon, 500); setTimeout(balikAl, 800);
+// ilk veriler gelene kadar başarısız olursa dakikada bir tekrar dene
+setInterval(function(){ if (!havaVeri) { hava(); motivasyon(); } }, 60000);
+setTimeout(sigdir, 2500); setTimeout(sigdir, 7000);
 </script>
 </body>
 </html>
