@@ -425,6 +425,11 @@ small{font-size:14px;color:#7d8a87}
 #kX .ic,.yatay #kX .ic{-webkit-flex-direction:row !important;flex-direction:row !important}
 .yatay #kX .ic{-webkit-flex-direction:column !important;flex-direction:column !important}
 #tv video,.te video{object-fit:contain !important}
+/* günün yazısı saatin üstünde; kutudaki yazılar tarih boyunda */
+#kMot{display:none !important}
+#kSaat #motivasyon{display:block;color:#fff;font-weight:600;text-align:center;line-height:1.25;padding:0 14px;text-shadow:0 1px 4px rgba(0,0,0,.75);font-style:normal}
+#ustsol,.yatay #ustsol{top:6px !important;line-height:1.6 !important;padding:0 2px;font-weight:700}
+#ustsol .e{font-size:1em !important}
 </style>
 </head>
 <body>
@@ -902,10 +907,10 @@ function sigdir(){
   el("ekran").setAttribute("data-yon", dik ? "dik" : "yatay");
   document.body.className = dik ? "" : "yatay";
   // [kutu, sol, üst, genişlik, yükseklik] (yüzde)
-  var P = dik ? [["kSaat",0,0,100,23.5],["kMot",0,23.5,100,5.5],["kDep",0,29,100,3.5],["kSoz",0,32.5,100,3.5],["kMoto",0,36,100,3.5],["kBalik",0,39.5,100,3.5],
+  var P = dik ? [["kSaat",0,0,100,29],["kDep",0,29,100,3.5],["kSoz",0,32.5,100,3.5],["kMoto",0,36,100,3.5],["kBalik",0,39.5,100,3.5],
     ["kTakvim",0,43,50,16.5],["kX",50,43,50,16.5],
     ["kTr",0,59.5,100,22.5],["kHaber",0,82,100,4.5],["kOlay",0,86.5,100,4.5],["kGun",0,91,100,9]]
-  : [["kSaat",0,0,45,44],["kMot",45,0,55,14],["kDep",45,14,55,7.5],["kSoz",45,21.5,55,7.5],["kMoto",45,29,55,7.5],["kBalik",45,36.5,55,7.5],
+  : [["kSaat",0,0,45,44],["kDep",45,0,55,11],["kSoz",45,11,55,11],["kMoto",45,22,55,11],["kBalik",45,33,55,11],
     ["kTakvim",0,44,22,34],["kX",22,44,22,34],["kTr",44,44,56,34],
     ["kHaber",0,78,100,6],["kOlay",0,84,100,5],["kGun",0,89,100,11]];
   for (var i = 0; i < P.length; i++) {
@@ -1208,7 +1213,7 @@ function listeYay(ic, w, h){
   ic.style.webkitTransform = ic.style.transform = "none";
   ic.style.marginTop = "0"; ic.style.padding = "3px 4px 5px";
   ic.style.width = w + "px"; ic.style.height = h + "px";
-  ic.style.fontSize = Math.floor(Math.min((h - 8) / 12.4 * 0.82, w / (document.body.className ? 13.5 : 14.5))) + "px";
+  ic.style.fontSize = Math.floor(Math.min((h - 8) / (document.body.className ? 12.4 : 6.8) * 0.82, w / (document.body.className ? 13.5 : 27))) + "px";
 }
 function borsaAl(){
   getir("veri:borsa", function(v){
@@ -2704,6 +2709,48 @@ getir = function(url, tamam, hata){
   x.open("GET", url, true); x.timeout = 8000; x.send();
 };
 yedek(); mac(); setTimeout(sigdir, 2000);
+
+// ---- saat kutusu: konum, günün yazısı, saat, tarih, maç ----
+var yaziEl = el("motivasyon");
+el("kSaat").firstChild.insertBefore(yaziEl, el("saat"));
+function esitFont(){
+  var ids = ["depakis", "soz", "moto", "balik"], taban = document.body.className ? 15 : 14, f = document.body.className ? 19 : 28, i, sigmadi = true;
+  for (i = 0; i < ids.length; i++) {
+    var k = el({ depakis: "kDep", soz: "kSoz", moto: "kMoto", balik: "kBalik" }[ids[i]]), h = parseInt(k.style.height, 10);
+    var a = ids[i] === "depakis" ? el("deprem") : el(ids[i]);
+    if (h) a.style.setProperty("line-height", h + "px", "important");
+    el(ids[i]).style.removeProperty("font-size");
+  }
+  while (sigmadi) {
+    ortakStil.innerHTML = "#ekran #kDep #depakis,#ekran #kSoz #soz,#ekran #kMoto #moto,#ekran #kBalik #balik{font-size:" + f + "px !important}";
+    sigmadi = false;
+    for (i = 0; i < ids.length; i++) if (el(ids[i]).scrollWidth > el(ids[i]).offsetWidth + 1) sigmadi = true;
+    if (sigmadi && f > taban) f--; else break;
+  }
+}
+function saatSigdir(){
+  var k = el("kSaat"), w = parseInt(k.style.width, 10), h = parseInt(k.style.height, 10), ic = k.firstChild;
+  if (!w || !h || !altSatir || !ustSol || !yaziEl) return;
+  var sa = el("saat");
+  ic.style.webkitTransform = ic.style.transform = "none";
+  ic.style.marginTop = "0"; ic.style.width = w + "px"; ic.style.height = h + "px";
+  var t = Math.floor(Math.min(h * 0.09, w / 27)), y = Math.round(t * 0.75), ust = Math.max(52, Math.round(t * 1.6) + 10);
+  ustSol.style.fontSize = altSatir.style.fontSize = el("tarih").style.fontSize = t + "px";
+  el("radyoAd").style.fontSize = t + "px";
+  yaziEl.style.fontSize = y + "px";
+  macSatirBoyut(t);
+  yaziEl.style.paddingTop = "0";
+  var yh = yaziEl.offsetHeight, alt = Math.round(t * 3.1);
+  var f = Math.floor(Math.min(h - ust - yh - alt - 4, (w - 28) / 4.35));
+  sa.style.display = "inline-block"; sa.style.fontSize = f + "px";
+  while (f > 30 && sa.offsetWidth > w - 24) sa.style.fontSize = (--f) + "px";
+  sa.style.display = "block"; sa.style.paddingTop = "0";
+  var bos = Math.max(0, h - ust - yh - f - alt);
+  yaziEl.style.paddingTop = (ust + Math.floor(bos * 0.6)) + "px";
+}
+var eskiYaziYaz = yaziYaz;
+yaziYaz = function(t){ eskiYaziYaz(t); saatSigdir(); };
+sigdir(); setInterval(saatSigdir, 5000);
 </script>
 </body>
 </html>
