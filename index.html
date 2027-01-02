@@ -213,7 +213,7 @@ small{font-size:14px;color:#7d8a87}
 #kMac #ligakis i{-webkit-flex:1;flex:1;font-style:normal;text-align:center}
 /* X gündemi ve Google Trends: tek kutuda ilk 5'er; dikeyde alt alta, yatayda yan yana */
 #kX .ic{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
-.yatay #kX .ic{-webkit-flex-direction:row;flex-direction:row}
+
 #gundem,#trend{-webkit-flex:1;flex:1;min-width:0;min-height:0;overflow:hidden;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center;text-align:center}
 .lb{-webkit-flex:1.2;flex:1.2;min-height:0;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin:0 .5em;border-bottom:1px solid #3a3a3e;color:#f2c66d;font-weight:700;white-space:nowrap}
 .lg{-webkit-flex:5;flex:5;min-height:0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;text-align:left}
@@ -409,6 +409,14 @@ small{font-size:14px;color:#7d8a87}
 .yatay #deprem,.yatay #soz{padding-right:122px !important}
 .yatay #kDep #imza,.yatay #kSoz .imza{font-size:12px !important;right:6px}
 .yatay #kSaat .ic{padding:0 !important}
+#saat .sn{font-size:1em !important}#saat s.sn{width:.28em !important}
+#ustsol{top:4px;line-height:1.15;max-width:72% !important}
+#kSaat #radyoAd{top:60px}
+.yatay #ustsol{max-width:68% !important}
+.yatay #deprem,.yatay #soz{padding-right:98px !important}
+.yatay #kDep #imza,.yatay #kSoz .imza{font-size:10px !important;right:4px}
+.yatay #depakis b,.yatay #soz b{font-size:.72em !important;margin-right:5px !important}
+.yatay #balik,.yatay #moto{padding:0 5px !important}
 </style>
 </head>
 <body>
@@ -886,12 +894,12 @@ function sigdir(){
   el("ekran").setAttribute("data-yon", dik ? "dik" : "yatay");
   document.body.className = dik ? "" : "yatay";
   // [kutu, sol, üst, genişlik, yükseklik] (yüzde)
-  var P = dik ? [["kSaat",0,0,100,20.4],["kMot",0,20.4,100,4.5],["kDep",0,24.9,100,3.5],["kSoz",0,28.4,100,3.5],["kMoto",0,31.9,100,3.5],["kBalik",0,35.4,100,3.5],
-    ["kMac",0,38.9,50,18.1],["kTakvim",50,38.9,50,18.1],
-    ["kX",0,57,36,25],["kTr",36,57,64,25],["kHaber",0,82,100,4.5],["kOlay",0,86.5,100,4.5],["kGun",0,91,100,9]]
+  var P = dik ? [["kSaat",0,0,100,20.4],["kMot",0,20.4,100,5.5],["kDep",0,25.9,100,3.5],["kSoz",0,29.4,100,3.5],["kMoto",0,32.9,100,3.5],["kBalik",0,36.4,100,3.5],
+    ["kMac",0,39.9,50,16.5],["kTakvim",50,39.9,50,16.5],
+    ["kX",0,56.4,34,25.6],["kTr",34,56.4,66,25.6],["kHaber",0,82,100,4.5],["kOlay",0,86.5,100,4.5],["kGun",0,91,100,9]]
   : [["kSaat",0,0,45,40],["kMot",45,0,55,12],["kDep",45,12,55,7],["kSoz",45,19,55,7],["kMoto",45,26,55,7],["kBalik",45,33,55,7],
-    ["kMac",0,40,24,38],["kTakvim",24,40,20,38],
-    ["kX",44,40,18,38],["kTr",62,40,38,38],["kHaber",0,78,100,6],["kOlay",0,84,100,5],["kGun",0,89,100,11]];
+    ["kMac",0,40,22,38],["kTakvim",22,40,18,38],
+    ["kX",40,40,20,38],["kTr",60,40,40,38],["kHaber",0,78,100,6],["kOlay",0,84,100,5],["kGun",0,89,100,11]];
   for (var i = 0; i < P.length; i++) {
     var p = P[i], k = el(p[0]), w = Math.floor(W * p[3] / 100) - B, h = Math.floor(H * p[4] / 100) - B;
     k.style.left = (Math.floor(W * p[1] / 100) + B / 2) + "px";
@@ -1192,7 +1200,7 @@ function listeYay(ic, w, h){
   ic.style.webkitTransform = ic.style.transform = "none";
   ic.style.marginTop = "0"; ic.style.padding = "3px 4px 5px";
   ic.style.width = w + "px"; ic.style.height = h + "px";
-  ic.style.fontSize = Math.floor(Math.min((h - 8) / (document.body.className ? 6.2 : 12.4) * 0.78, w / 20)) + "px";
+  ic.style.fontSize = Math.floor(Math.min((h - 8) / 12.4 * 0.82, w / (document.body.className ? 13.5 : 14.5))) + "px";
 }
 function borsaAl(){
   getir("veri:borsa", function(v){
@@ -2442,9 +2450,9 @@ function saatSigdir(){
   var sa = el("saat");
   ic.style.webkitTransform = ic.style.transform = "none";
   ic.style.marginTop = "0"; ic.style.width = w + "px"; ic.style.height = h + "px";
-  var ust = 52, t = Math.floor(Math.min(h * 0.11, w / 27)), f = Math.floor(Math.min(h - ust - t * 1.5, (w - 28) / 3.45));
+  var yer = Math.floor(Math.min(h * 0.24, w / 13)), ust = Math.max(52, Math.floor(yer * 1.2)), t = Math.floor(Math.min(h * 0.11, w / 27)), f = Math.floor(Math.min(h - ust - t * 1.5, (w - 28) / 4.35));
   altSatir.style.fontSize = t + "px"; el("tarih").style.fontSize = t + "px";
-  ustSol.style.fontSize = Math.floor(Math.min(28, w / 20)) + "px";
+  ustSol.style.fontSize = yer + "px";
   sa.style.display = "inline-block"; sa.style.fontSize = f + "px";
   while (f > 30 && sa.offsetWidth > w - 24) sa.style.fontSize = (--f) + "px";
   sa.style.display = "block";
@@ -2477,6 +2485,162 @@ hava(); setTimeout(motivasyon, 500); setTimeout(balikAl, 800);
 // ilk veriler gelene kadar başarısız olursa dakikada bir tekrar dene
 setInterval(function(){ if (!havaVeri) { hava(); motivasyon(); } }, 60000);
 setTimeout(sigdir, 2500); setTimeout(sigdir, 7000);
+
+// ---- gerçekçi manzara: gökyüzü, bulut dokusu, dağlar ----
+var gok = { c: null, kod: 2, gunduz: 1, t: 0, doku: null, tane: [], zaman: null, anahtar: "" };
+function gurultu(w, h, adim){
+  var gx = Math.ceil(w / adim), gy = Math.ceil(h / adim) + 2, v = [], i;
+  for (i = 0; i < gx * gy; i++) v.push(Math.random());
+  return function(x, y){
+    var fx = x / adim, fy = y / adim, x0 = Math.floor(fx), y0 = Math.floor(fy), ax = fx - x0, ay = fy - y0;
+    ax = ax * ax * (3 - 2 * ax); ay = ay * ay * (3 - 2 * ay);
+    var a = v[y0 * gx + x0 % gx], b = v[y0 * gx + (x0 + 1) % gx], c = v[(y0 + 1) * gx + x0 % gx], d = v[(y0 + 1) * gx + (x0 + 1) % gx];
+    return a + (b - a) * ax + (c - a + (a - b - c + d) * ax) * ay;
+  };
+}
+// kenarı dikişsiz bulut dokusu
+function bulutDokusu(ortu, renk){
+  var w = 512, h = 160, c = document.createElement("canvas"); c.width = w; c.height = h;
+  var x = c.getContext("2d"), r = x.createImageData(w, h), d = r.data, i, px, py, n, a;
+  var k = [gurultu(w, h, 128), gurultu(w, h, 64), gurultu(w, h, 32), gurultu(w, h, 16), gurultu(w, h, 8)];
+  for (py = 0; py < h; py++) for (px = 0; px < w; px++) {
+    n = 0;
+    for (i = 0; i < 5; i++) n += k[i](px, py) / Math.pow(2, i + 1);
+    a = Math.max(0, Math.min(1, (n - (1 - ortu)) * 3.2)) * Math.min(1, (h - py) / 60);
+    i = (py * w + px) * 4;
+    var golge = 1 - Math.max(0, n - 0.55) * 0.5 - py / h * 0.22;
+    d[i] = renk[0] * golge; d[i + 1] = renk[1] * golge; d[i + 2] = renk[2] * golge; d[i + 3] = a * 235;
+  }
+  x.putImageData(r, 0, 0);
+  return c;
+}
+function dag(x, W, H, taban, yuk, tohum, renk){
+  x.fillStyle = renk; x.beginPath(); x.moveTo(0, H);
+  for (var px = 0; px <= W + 8; px += 8)
+    x.lineTo(px, taban - yuk * (0.55 * Math.abs(Math.sin(px / 190 + tohum)) + 0.3 * Math.abs(Math.sin(px / 67 + tohum * 3)) + 0.1 * Math.sin(px / 23 + tohum)));
+  x.lineTo(W, H); x.fill();
+}
+function gokCiz(){
+  var s = gok, c = s.c;
+  if (!c || !s.doku || document.hidden) return;
+  var x = c.getContext("2d"), W = c.width, H = c.height, k = s.kod, i, d, g, t = ++s.t;
+  var kar = (k >= 71 && k <= 77) || k === 85 || k === 86;
+  var yagmur = (k >= 51 && k <= 67) || (k >= 80 && k <= 82) || k >= 95;
+  var saat = trSaat(gercek()).getHours(), aksam = s.gunduz && (saat <= 8 || saat >= 17) && k <= 3;
+  var renk = !s.gunduz ? ["#02061a", "#0d1b3e", "#27406b"] : yagmur ? ["#1f2d3d", "#3f546b", "#71859a"] : kar ? ["#56708f", "#8aa3bd", "#c4d4e4"]
+    : aksam ? ["#1e3a6e", "#b4698a", "#ffb56b"] : k >= 3 ? ["#40607f", "#6f8ea9", "#b3c6d6"] : ["#0a4fa8", "#3f97e0", "#b9e2fb"];
+  g = x.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, renk[0]); g.addColorStop(0.55, renk[1]); g.addColorStop(1, renk[2]);
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  if (!s.gunduz && k <= 2) {
+    for (i = 0; i < 90; i++) {
+      x.fillStyle = "rgba(255,255,255," + (0.35 + 0.35 * Math.sin(t / 16 + i * 11)) + ")";
+      x.fillRect((i * 137) % W, (i * 61) % Math.floor(H * 0.7), i % 9 ? 1 : 2, i % 9 ? 1 : 2);
+    }
+    d = t % 260;
+    if (d < 16) {
+      x.strokeStyle = "rgba(255,255,255," + (1 - d / 16) + ")"; x.lineWidth = 1.5;
+      x.beginPath(); x.moveTo(W * 0.2 + d * 14, 20 + d * 5); x.lineTo(W * 0.2 + d * 14 - 40, 6 + d * 5); x.stroke();
+    }
+  }
+  if (k <= 2) {
+    var gx = W * 0.72, gy = aksam ? H * 0.62 : H * 0.2;
+    g = x.createRadialGradient(gx, gy, 2, gx, gy, s.gunduz ? H * 0.75 : H * 0.35);
+    g.addColorStop(0, s.gunduz ? "rgba(255,255,245,1)" : "rgba(235,240,255,.55)");
+    g.addColorStop(0.07, s.gunduz ? "rgba(255,244,190,.95)" : "rgba(200,215,255,.3)");
+    g.addColorStop(0.3, s.gunduz ? "rgba(255,210,110,.28)" : "rgba(150,170,230,.08)");
+    g.addColorStop(1, "rgba(255,200,100,0)");
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    if (!s.gunduz) { x.fillStyle = "#f1f0e0"; x.beginPath(); x.arc(gx, gy, H * 0.07, 0, 7); x.fill(); }
+  }
+  // iki katman bulut, farklı hızda
+  [[0.18, 0.72, 0.55, -8], [0.45, 1, 1, 12]].forEach(function(b){
+    var bw = 760 * b[1], bx = -((t * b[0]) % bw);
+    x.globalAlpha = b[2];
+    for (; bx < W; bx += bw) x.drawImage(s.doku, bx, b[3], bw + 1, H * 0.62 * b[1]);
+    x.globalAlpha = 1;
+  });
+  // Uludağ sırtları ve pus
+  dag(x, W, H, H * 0.94, H * 0.3, 1.3, s.gunduz ? "rgba(70,105,140,.55)" : "rgba(20,32,62,.85)");
+  dag(x, W, H, H * 1.0, H * 0.22, 4.1, s.gunduz ? (kar ? "#dfe8f0" : "#2f5560") : "#0b1428");
+  dag(x, W, H, H * 1.04, H * 0.15, 2.2, s.gunduz ? (kar ? "#f4f8fc" : "#1d3a36") : "#050a16");
+  if (s.gunduz && !yagmur && !kar && k <= 3) for (i = 0; i < 4; i++) {
+    var kx = ((t * 1.4 + i * 26) % (W + 500)) - 60, ky = H * 0.34 + i % 2 * 12 + Math.sin(t / 30 + i) * 6, kanat = Math.sin(t / 3 + i) * 4;
+    x.strokeStyle = "rgba(25,35,55,.75)"; x.lineWidth = 1.5; x.beginPath();
+    x.moveTo(kx - 7, ky - kanat); x.quadraticCurveTo(kx - 3, ky - 3, kx, ky); x.quadraticCurveTo(kx + 3, ky - 3, kx + 7, ky - kanat); x.stroke();
+  }
+  if (yagmur || kar) for (i = 0; i < s.tane.length; i++) {
+    d = s.tane[i];
+    if (kar) {
+      x.fillStyle = "rgba(255,255,255," + (0.35 + d.z * 0.6) + ")";
+      x.beginPath(); x.arc(d.x + Math.sin(t / 18 + i) * 8, d.y, 0.8 + d.z * 2.6, 0, 7); x.fill();
+      d.y += 0.6 + d.z * 1.6;
+    } else {
+      x.strokeStyle = "rgba(205,228,255," + (0.15 + d.z * 0.5) + ")"; x.lineWidth = 0.5 + d.z;
+      x.beginPath(); x.moveTo(d.x, d.y); x.lineTo(d.x - 4 * d.z, d.y + 10 + 14 * d.z); x.stroke();
+      d.y += 9 + 13 * d.z; d.x -= 2.5 * d.z;
+    }
+    if (d.y > H) { d.y = -20 * Math.random(); d.x = Math.random() * (W + 40); }
+  }
+  if (k === 45 || k === 48) for (i = 0; i < 3; i++) {
+    var sy = H * (0.45 + i * 0.2) + Math.sin(t / 45 + i) * 8;
+    g = x.createLinearGradient(0, sy - 40, 0, sy + 40);
+    g.addColorStop(0, "rgba(225,232,240,0)"); g.addColorStop(0.5, "rgba(225,232,240,.5)"); g.addColorStop(1, "rgba(225,232,240,0)");
+    x.fillStyle = g; x.fillRect(0, sy - 40, W, 80);
+  }
+  if (k >= 95 && t % 100 < 4) { x.fillStyle = "rgba(235,240,255,.4)"; x.fillRect(0, 0, W, H); }
+  // yazılar okunsun
+  x.fillStyle = "rgba(0,0,0,.14)"; x.fillRect(0, 0, W, H);
+}
+function sahne(kod, gunduz){
+  var kutu = el("kSaat");
+  if (!gok || !kutu.appendChild) return;
+  var W = parseInt(kutu.style.width, 10), H = parseInt(kutu.style.height, 10), i;
+  if (!W || !H) return;
+  var anahtar = [kod, gunduz, W, H].join("_");
+  if (anahtar === gok.anahtar) return;
+  gok.anahtar = anahtar; gok.kod = kod; gok.gunduz = gunduz;
+  var d = el("sahne");
+  if (!d) { d = document.createElement("div"); d.id = "sahne"; kutu.appendChild(d); }
+  if (!gok.c) { d.innerHTML = ""; gok.c = document.createElement("canvas"); d.appendChild(gok.c); }
+  gok.c.width = W; gok.c.height = H;
+  var ortu = kod === 0 ? 0.28 : kod === 1 ? 0.4 : kod === 2 ? 0.52 : 0.7;
+  var koyu = (kod >= 51 && kod <= 99);
+  gok.doku = bulutDokusu(ortu, !gunduz ? [90, 104, 140] : koyu ? [150, 163, 182] : [255, 255, 255]);
+  gok.tane = [];
+  for (i = 0; i < 110; i++) gok.tane.push({ x: Math.random() * W, y: Math.random() * H, z: Math.random() });
+  gokCiz();
+  if (!gok.zaman) gok.zaman = setInterval(gokCiz, 50);
+}
+function manzara(){
+  var c = havaVeri && havaVeri.current;
+  sahne(c ? c.weather_code : 2, c ? c.is_day : (trSaat(gercek()).getHours() > 7 && trSaat(gercek()).getHours() < 18 ? 1 : 0));
+}
+setTimeout(manzara, 1200); setInterval(manzara, 5000);
+// ---- yazı boyu: özet ve altındaki dört satır aynı ----
+var ortakStil = document.createElement("style");
+document.head.appendChild(ortakStil);
+function buyut(){}
+function esitFont(){
+  var ids = ["depakis", "soz", "moto", "balik"], f = document.body.className ? 19 : 28, i, sigmadi = true;
+  var m = el("motivasyon"), kutu = el("kMot"), mh = parseInt(kutu.style.height, 10);
+  for (i = 0; i < ids.length; i++) {
+    var k = el({ depakis: "kDep", soz: "kSoz", moto: "kMoto", balik: "kBalik" }[ids[i]]), h = parseInt(k.style.height, 10);
+    var a = ids[i] === "depakis" ? el("deprem") : el(ids[i]);
+    if (h) a.style.setProperty("line-height", h + "px", "important");
+    el(ids[i]).style.removeProperty("font-size");
+  }
+  var taban = document.body.className ? 15 : 14;
+  if (f < taban) f = taban;
+  while (sigmadi && f >= taban) {
+    ortakStil.innerHTML = "#ekran #kMot #motivasyon,#ekran #kDep #depakis,#ekran #kSoz #soz,#ekran #kMoto #moto,#ekran #kBalik #balik{font-size:" + f + "px !important}";
+    sigmadi = mh && m.offsetHeight > mh;
+    for (i = 0; i < ids.length; i++) if (el(ids[i]).scrollWidth > el(ids[i]).offsetWidth + 1) sigmadi = true;
+    if (sigmadi && f > taban) f--; else break;
+  }
+  if (mh) m.parentNode.style.marginTop = Math.max(0, Math.floor((mh - m.offsetHeight) / 2)) + "px";
+}
+setInterval(esitFont, 1500); setTimeout(esitFont, 600);
 </script>
 </body>
 </html>
