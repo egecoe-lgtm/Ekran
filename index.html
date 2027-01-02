@@ -385,6 +385,22 @@ small{font-size:14px;color:#7d8a87}
 @-webkit-keyframes dalga{to{background-position:520px 0}}@keyframes dalga{to{background-position:520px 0}}
 @-webkit-keyframes gokkusagi{0%,100%{color:#ff5f6d}20%{color:#ffc371}40%{color:#47e891}60%{color:#38bdf8}80%{color:#c084fc}}@keyframes gokkusagi{0%,100%{color:#ff5f6d}20%{color:#ffc371}40%{color:#47e891}60%{color:#38bdf8}80%{color:#c084fc}}
 #sahne canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+/* tek saat: gökyüzü kutunun tamamında */
+#kHava,#kPiyasa{display:none !important}
+#kSaat{background:#1565c0}
+#kSaat .ic{position:relative;z-index:2;cursor:default}
+#kSaat #saat{color:#fff;font-weight:600;text-shadow:0 3px 14px rgba(0,0,0,.45)}
+#altsatir{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;white-space:nowrap;padding:0 12px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+#altsatir span{width:27%;font-weight:700}#bSol{text-align:left}#bSag{text-align:right}
+#altsatir #tarih{color:#fff;font-weight:600}
+#ustsol{position:absolute;left:14px;top:10px;z-index:3;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+#kSaat #play,#kSaat #oyunAc,.yatay #play{top:8px;bottom:auto;width:46px;height:46px;border-radius:23px}
+#kSaat #play,.yatay #play{right:10px}#kSaat #oyunAc{right:66px}
+#kSaat #play i{left:17px;top:12px;border-width:11px 0 11px 17px}
+#kSaat #play.caliyor i{left:15px;top:15px;width:16px;height:16px;border:0}
+#kSaat #radyoAd{left:auto;bottom:auto;right:10px;top:58px;z-index:3;max-width:40%;color:#fff;font-size:14px;text-align:right}
+#kSaat .gunes,#kSaat .ay{right:150px}
+@-webkit-keyframes dus{from{-webkit-transform:translate3d(0,0,0);opacity:.9}to{-webkit-transform:translate3d(-24px,300px,0);opacity:0}}@keyframes dus{from{transform:translate3d(0,0,0);opacity:.9}to{transform:translate3d(-24px,300px,0);opacity:0}}
 </style>
 </head>
 <body>
@@ -862,12 +878,12 @@ function sigdir(){
   el("ekran").setAttribute("data-yon", dik ? "dik" : "yatay");
   document.body.className = dik ? "" : "yatay";
   // [kutu, sol, üst, genişlik, yükseklik] (yüzde)
-  var P = dik ? [["kSaat",0,0,100,17],["kMot",0,17,100,4.5],["kDep",0,21.5,100,3.5],["kSoz",0,25,100,3.5],["kMoto",0,28.5,100,3.5],["kBalik",0,32,100,3.5],
-    ["kHava",0,35.5,50,13.5],["kPiyasa",50,35.5,50,13.5],["kMac",0,49,50,16],["kTakvim",50,49,50,16],
-    ["kX",0,65,42,17],["kTr",42,65,58,17],["kHaber",0,82,100,4.5],["kOlay",0,86.5,100,4.5],["kGun",0,91,100,9]]
-  : [["kSaat",0,0,45,33],["kMot",45,0,55,9],["kDep",45,9,55,6],["kSoz",45,15,55,6],["kMoto",45,21,55,6],["kBalik",45,27,55,6],
-    ["kHava",0,33,25,24],["kPiyasa",25,33,25,24],["kMac",50,33,25,24],["kTakvim",75,33,25,24],
-    ["kX",0,57,42,21],["kTr",42,57,58,21],["kHaber",0,78,100,6],["kOlay",0,84,100,5],["kGun",0,89,100,11]];
+  var P = dik ? [["kSaat",0,0,100,20.4],["kMot",0,20.4,100,4.5],["kDep",0,24.9,100,3.5],["kSoz",0,28.4,100,3.5],["kMoto",0,31.9,100,3.5],["kBalik",0,35.4,100,3.5],
+    ["kMac",0,38.9,50,18.1],["kTakvim",50,38.9,50,18.1],
+    ["kX",0,57,36,25],["kTr",36,57,64,25],["kHaber",0,82,100,4.5],["kOlay",0,86.5,100,4.5],["kGun",0,91,100,9]]
+  : [["kSaat",0,0,45,40],["kMot",45,0,55,12],["kDep",45,12,55,7],["kSoz",45,19,55,7],["kMoto",45,26,55,7],["kBalik",45,33,55,7],
+    ["kMac",0,40,24,38],["kTakvim",24,40,20,38],
+    ["kX",44,40,18,38],["kTr",62,40,38,38],["kHaber",0,78,100,6],["kOlay",0,84,100,5],["kGun",0,89,100,11]];
   for (var i = 0; i < P.length; i++) {
     var p = P[i], k = el(p[0]), w = Math.floor(W * p[3] / 100) - B, h = Math.floor(H * p[4] / 100) - B;
     k.style.left = (Math.floor(W * p[1] / 100) + B / 2) + "px";
@@ -1458,10 +1474,10 @@ function sahne(kod, gunduz){
   var kar = (kod >= 71 && kod <= 77) || kod === 85 || kod === 86;
   var yagmur = (kod >= 51 && kod <= 67) || (kod >= 80 && kod <= 82) || kod >= 95;
   var tur = kod + "_" + gunduz;
-  if (tur === sahneTur || !el("kHava").appendChild) return;
+  if (tur === sahneTur || !el("kSaat").appendChild) return;
   sahneTur = tur;
   var d = el("sahne");
-  if (!d) { d = document.createElement("div"); d.id = "sahne"; el("kHava").appendChild(d); }
+  if (!d) { d = document.createElement("div"); d.id = "sahne"; el("kSaat").appendChild(d); }
   var h = "", i;
   if (kod <= 2) h += '<i class="' + (gunduz ? "gunes" : "ay") + '"></i>';
   if (kod >= 1) h += '<i class="bulut" style="right:36px;top:34px"></i>';
@@ -1472,7 +1488,7 @@ function sahne(kod, gunduz){
   if (kod >= 95) h += '<i class="simsek"></i>';
   d.innerHTML = h;
   var renk = !gunduz ? ["#0b1638", "#2b3a67"] : yagmur ? ["#2f4257", "#587492"] : kar ? ["#6c86a6", "#a9bdd4"] : kod >= 3 ? ["#4a6584", "#7f9bb8"] : ["#1565c0", "#56b4f0"];
-  el("kHava").style.background = "-webkit-linear-gradient(top," + renk[0] + "," + renk[1] + ")";
+  el("kSaat").style.background = "-webkit-linear-gradient(top," + renk[0] + "," + renk[1] + ")";
 }
 
 // ---- modern piyasa kartı ----
@@ -2267,9 +2283,6 @@ setTimeout(balikAl, 3500); setInterval(balikAl, 10 * 60000);
 takvim(trSaat(gercek())); setTimeout(sigdir, 1000);
 
 // ---- büyük saat ve temalar ----
-var TEMA_SAYISI = 10, tema = 0;
-try { tema = Number(localStorage.getItem("saatTemasi")) % TEMA_SAYISI || 0; } catch (e) {}
-function temaUygula(){ el("kSaat").className = "k t" + tema; saatSigdir(); }
 function saatSigdir(){
   var k = el("kSaat"), w = parseInt(k.style.width, 10), h = parseInt(k.style.height, 10), ic = k.firstChild;
   if (!w || !h) return;
@@ -2287,12 +2300,7 @@ var eskiDoldur = doldur;
 doldur = function(ic, w, h){
   if (ic.parentNode && ic.parentNode.id === "kSaat") saatSigdir(); else eskiDoldur(ic, w, h);
 };
-el("kSaat").firstChild.addEventListener("click", function(){
-  tema = (tema + 1) % TEMA_SAYISI;
-  try { localStorage.setItem("saatTemasi", tema); } catch (e) {}
-  temaUygula();
-});
-temaUygula(); setTimeout(sigdir, 1500);
+setTimeout(sigdir, 1500);
 
 // ---- saat: her rakam ayrı, değişen hareket eder ----
 var saatOnceki = "";
@@ -2381,111 +2389,55 @@ el("tv").addEventListener("click", function(e){ if (tvUzun) { tvUzun = false; e.
 el("tv").addEventListener("contextmenu", function(e){ e.preventDefault(); });
 el("tv").style.webkitTouchCallout = "none";
 
-// ---- gerçekçi gökyüzü (canvas) ----
-var gokyuzu = { tuval: null, zaman: null, kod: 3, gunduz: 1, damla: [], bulutResim: null, t: 0 };
-function bulutYap(renk){
-  var c = document.createElement("canvas"); c.width = 260; c.height = 120;
-  var x = c.getContext("2d"), i, px, py, r, g;
-  for (i = 0; i < 46; i++) {
-    px = 45 + Math.random() * 170; py = 52 + Math.random() * 30 - Math.sin((px - 45) / 170 * Math.PI) * 18;
-    r = 16 + Math.random() * 24;
-    g = x.createRadialGradient(px, py - r * 0.3, 1, px, py, r);
-    g.addColorStop(0, "rgba(" + renk + ",.55)"); g.addColorStop(1, "rgba(" + renk + ",0)");
-    x.fillStyle = g; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill();
-  }
-  return c;
+
+// ---- tek saat: konum üstte, tarihin iki yanında dönen bilgiler ----
+var ustSol = document.createElement("div"); ustSol.id = "ustsol";
+el("kSaat").appendChild(ustSol);
+var altSatir = document.createElement("div"); altSatir.id = "altsatir";
+altSatir.innerHTML = '<span id="bSol"></span><span id="bSag"></span>';
+el("tarih").parentNode.appendChild(altSatir);
+altSatir.insertBefore(el("tarih"), altSatir.lastChild);
+el("kSaat").className = "k";
+var havaVeri = null, eskiMoto = moto, bilgiSira = 0;
+moto = function(v){ havaVeri = v; eskiMoto(v); bilgiYaz(); };
+function kisaSayi(id){
+  var b = el(id).getElementsByTagName("b")[0];
+  if (!b) return "";
+  var t = b.textContent;
+  return t.replace(/\./g, "").length > 6 ? t.split(",")[0] : t;
 }
-function gokCiz(){
-  var s = gokyuzu, c = s.tuval;
-  if (!c || document.hidden) return;
-  var x = c.getContext("2d"), W = c.width, H = c.height, k = s.kod, i, d, g, t = ++s.t;
-  var kar = (k >= 71 && k <= 77) || k === 85 || k === 86;
-  var yagmur = (k >= 51 && k <= 67) || (k >= 80 && k <= 82) || k >= 95;
-  x.clearRect(0, 0, W, H);
-  if (!s.gunduz) for (i = 0; i < 40 && k <= 2; i++) {
-    x.fillStyle = "rgba(255,255,255," + (0.35 + 0.35 * Math.sin(t / 14 + i * 7)) + ")";
-    x.fillRect((i * 97) % W, (i * 53) % H, i % 5 ? 1 : 2, i % 5 ? 1 : 2);
-  }
-  if (k <= 2) {
-    var gx = W - 52, gy = 42;
-    g = x.createRadialGradient(gx, gy, 4, gx, gy, s.gunduz ? 120 : 70);
-    g.addColorStop(0, s.gunduz ? "rgba(255,250,220,1)" : "rgba(220,230,255,.6)");
-    g.addColorStop(0.18, s.gunduz ? "rgba(255,213,90,.85)" : "rgba(190,205,255,.25)");
-    g.addColorStop(1, "rgba(255,200,80,0)");
-    x.fillStyle = g; x.fillRect(0, 0, W, H);
-    if (s.gunduz) {
-      x.save(); x.translate(gx, gy); x.rotate(t / 260);
-      x.fillStyle = "rgba(255,244,190,.10)";
-      for (i = 0; i < 10; i++) { x.rotate(Math.PI / 5); x.beginPath(); x.moveTo(0, 0); x.lineTo(170, -9); x.lineTo(170, 9); x.fill(); }
-      x.restore();
-    } else {
-      x.fillStyle = "#eef0dc"; x.beginPath(); x.arc(gx, gy, 20, 0, 7); x.fill();
-      x.fillStyle = "rgba(150,155,140,.35)";
-      [[-7, -5, 5], [6, 4, 4], [-2, 9, 3]].forEach(function(m){ x.beginPath(); x.arc(gx + m[0], gy + m[1], m[2], 0, 7); x.fill(); });
-    }
-  }
-  if (k >= 1 && s.bulutResim) {
-    var adet = k >= 3 ? 5 : 2;
-    for (i = 0; i < adet; i++) {
-      var bx = ((i * 190 + t * (0.25 + i * 0.07)) % (W + 280)) - 270;
-      x.globalAlpha = 0.55 + (i % 3) * 0.15;
-      x.drawImage(s.bulutResim, bx, -34 + (i * 29) % 60, 270, 125);
-    }
-    x.globalAlpha = 1;
-  }
-  if (yagmur) {
-    x.lineCap = "round";
-    for (i = 0; i < s.damla.length; i++) {
-      d = s.damla[i];
-      x.strokeStyle = "rgba(200,225,255," + (0.2 + d.z * 0.55) + ")"; x.lineWidth = 0.6 + d.z;
-      x.beginPath(); x.moveTo(d.x, d.y); x.lineTo(d.x - 3 * d.z, d.y + 9 + 11 * d.z); x.stroke();
-      d.y += 7 + 11 * d.z; d.x -= 2 * d.z;
-      if (d.y > H - 6) {
-        x.strokeStyle = "rgba(210,235,255,.4)"; x.lineWidth = 1;
-        x.beginPath(); x.arc(d.x, H - 3, 2 + d.z * 3, Math.PI, 0); x.stroke();
-        d.y = -20 * Math.random(); d.x = Math.random() * (W + 30);
-      }
-    }
-  }
-  if (kar) for (i = 0; i < s.damla.length; i++) {
-    d = s.damla[i];
-    x.fillStyle = "rgba(255,255,255," + (0.35 + d.z * 0.6) + ")";
-    x.beginPath(); x.arc(d.x + Math.sin(t / 18 + i) * 7, d.y, 1 + d.z * 2.4, 0, 7); x.fill();
-    d.y += 0.5 + d.z * 1.4;
-    if (d.y > H) { d.y = -6; d.x = Math.random() * W; }
-  }
-  if (k === 45 || k === 48) for (i = 0; i < 4; i++) {
-    var sy = 35 + i * 38 + Math.sin(t / 40 + i) * 8;
-    g = x.createLinearGradient(0, sy - 26, 0, sy + 26);
-    g.addColorStop(0, "rgba(230,235,240,0)"); g.addColorStop(0.5, "rgba(230,235,240,.38)"); g.addColorStop(1, "rgba(230,235,240,0)");
-    x.fillStyle = g; x.fillRect(0, sy - 26, W, 52);
-  }
-  if (k >= 95 && t % 90 < 5) {
-    x.fillStyle = "rgba(255,255,255,.28)"; x.fillRect(0, 0, W, H);
-    x.strokeStyle = "#fffbe0"; x.lineWidth = 2; x.beginPath();
-    var lx = W * 0.7, ly = 0; x.moveTo(lx, ly);
-    while (ly < H * 0.8) { lx += Math.random() * 28 - 14; ly += 14 + Math.random() * 12; x.lineTo(lx, ly); }
-    x.stroke();
-  }
+function bilgiYaz(){
+  var h = [], p = [], i, t;
+  var liste = [["BTC", "btc"], ["ONS", "altin"], ["ATA", "ata"], ["USD", "doviz"], ["BRENT", "brent"], ["BIST", "bist"]];
+  for (i = 0; i < liste.length; i++) { t = kisaSayi(liste[i][1]); if (t) p.push(liste[i][0] + " " + t); }
+  if (havaVeri) {
+    var c = havaVeri.current, g = havaVeri.daily;
+    h = ["Nem %" + c.relative_humidity_2m, "Rüzgar " + Math.round(c.wind_speed_10m), "Yağış %" + Math.max.apply(null, havaVeri.hourly.precipitation_probability)];
+    var r = rakimGps !== null ? rakimGps : rakimHarita;
+    if (r !== null) h.push("Rakım " + Math.round(r) + " m");
+    h.push("Doğuş " + g.sunrise[0].slice(11), "Batış " + g.sunset[0].slice(11));
+    ustSol.innerHTML = temiz(yerKisa) + " · " + Math.round(c.temperature_2m) + "° " + simge(c.weather_code);
+  } else ustSol.innerHTML = temiz(yerKisa);
+  el("bSol").innerHTML = h.length ? h[bilgiSira % h.length] : "";
+  el("bSag").innerHTML = p.length ? p[bilgiSira % p.length] : "";
 }
-function sahne(kod, gunduz){
-  var kutu = el("kHava");
-  if (!kutu.appendChild) return;
-  var d = el("sahne");
-  if (!d) { d = document.createElement("div"); d.id = "sahne"; kutu.appendChild(d); }
-  var s = gokyuzu;
-  if (!s.tuval) { s.tuval = document.createElement("canvas"); d.innerHTML = ""; d.appendChild(s.tuval); }
-  var W = parseInt(kutu.style.width, 10) || 480, H = parseInt(kutu.style.height, 10) || 180, i;
-  var kar = (kod >= 71 && kod <= 77) || kod === 85 || kod === 86;
-  var yagmur = (kod >= 51 && kod <= 67) || (kod >= 80 && kod <= 82) || kod >= 95;
-  s.tuval.width = W; s.tuval.height = H; s.kod = kod; s.gunduz = gunduz;
-  s.damla = [];
-  for (i = 0; i < (kar ? 70 : 90); i++) s.damla.push({ x: Math.random() * W, y: Math.random() * H, z: Math.random() });
-  s.bulutResim = bulutYap(yagmur || !gunduz ? "170,184,204" : "255,255,255");
-  var renk = !gunduz ? ["#050b1f", "#24345c"] : yagmur ? ["#27384b", "#55708c"] : kar ? ["#5f7895", "#a9bdd4"] : kod >= 3 ? ["#48627f", "#8aa4be"] : ["#0d5bb5", "#6cc2f5"];
-  kutu.style.background = "-webkit-linear-gradient(top," + renk[0] + "," + renk[1] + ")";
-  if (!s.zaman) s.zaman = setInterval(gokCiz, 50);
+setInterval(function(){ bilgiSira++; bilgiYaz(); }, 4000);
+function saatSigdir(){
+  var k = el("kSaat"), w = parseInt(k.style.width, 10), h = parseInt(k.style.height, 10), ic = k.firstChild;
+  if (!w || !h) return;
+  var sa = el("saat");
+  ic.style.webkitTransform = ic.style.transform = "none";
+  ic.style.marginTop = "0"; ic.style.width = w + "px"; ic.style.height = h + "px";
+  var ust = 52, t = Math.floor(Math.min(h * 0.11, w / 27)), f = Math.floor(h - ust - t * 1.5);
+  altSatir.style.fontSize = t + "px"; el("tarih").style.fontSize = t + "px";
+  ustSol.style.fontSize = Math.floor(Math.min(28, w / 20)) + "px";
+  sa.style.display = "inline-block"; sa.style.fontSize = f + "px";
+  while (f > 30 && sa.offsetWidth > w - 24) sa.style.fontSize = (--f) + "px";
+  sa.style.display = "block";
+  sa.style.paddingTop = (ust + Math.max(0, Math.floor((h - ust - f - t * 1.5) / 2))) + "px";
 }
+bilgiYaz(); sigdir();
+if (havaZamani) hava();
 </script>
 </body>
 </html>
