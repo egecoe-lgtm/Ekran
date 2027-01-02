@@ -417,6 +417,14 @@ small{font-size:14px;color:#7d8a87}
 .yatay #kDep #imza,.yatay #kSoz .imza{font-size:10px !important;right:4px}
 .yatay #depakis b,.yatay #soz b{font-size:.72em !important;margin-right:5px !important}
 .yatay #balik,.yatay #moto{padding:0 5px !important}
+/* maç satırı saatin içinde; maç kutusu yok */
+#kMac{display:none !important}
+#macsatir{white-space:nowrap;overflow:hidden;text-align:center;color:#fff;font-weight:600;padding:0 8px;line-height:1.45;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+#macsatir img{width:1.25em;height:1.25em;margin:0 .3em;vertical-align:middle}
+#macsatir b{color:#ffd60a}#macsatir em{font-style:normal;color:#ff6b5e}
+#kX .ic,.yatay #kX .ic{-webkit-flex-direction:row !important;flex-direction:row !important}
+.yatay #kX .ic{-webkit-flex-direction:column !important;flex-direction:column !important}
+#tv video,.te video{object-fit:contain !important}
 </style>
 </head>
 <body>
@@ -894,12 +902,12 @@ function sigdir(){
   el("ekran").setAttribute("data-yon", dik ? "dik" : "yatay");
   document.body.className = dik ? "" : "yatay";
   // [kutu, sol, üst, genişlik, yükseklik] (yüzde)
-  var P = dik ? [["kSaat",0,0,100,20.4],["kMot",0,20.4,100,5.5],["kDep",0,25.9,100,3.5],["kSoz",0,29.4,100,3.5],["kMoto",0,32.9,100,3.5],["kBalik",0,36.4,100,3.5],
-    ["kMac",0,39.9,50,16.5],["kTakvim",50,39.9,50,16.5],
-    ["kX",0,56.4,34,25.6],["kTr",34,56.4,66,25.6],["kHaber",0,82,100,4.5],["kOlay",0,86.5,100,4.5],["kGun",0,91,100,9]]
-  : [["kSaat",0,0,45,40],["kMot",45,0,55,12],["kDep",45,12,55,7],["kSoz",45,19,55,7],["kMoto",45,26,55,7],["kBalik",45,33,55,7],
-    ["kMac",0,40,22,38],["kTakvim",22,40,18,38],
-    ["kX",40,40,20,38],["kTr",60,40,40,38],["kHaber",0,78,100,6],["kOlay",0,84,100,5],["kGun",0,89,100,11]];
+  var P = dik ? [["kSaat",0,0,100,23.5],["kMot",0,23.5,100,5.5],["kDep",0,29,100,3.5],["kSoz",0,32.5,100,3.5],["kMoto",0,36,100,3.5],["kBalik",0,39.5,100,3.5],
+    ["kTakvim",0,43,50,16.5],["kX",50,43,50,16.5],
+    ["kTr",0,59.5,100,22.5],["kHaber",0,82,100,4.5],["kOlay",0,86.5,100,4.5],["kGun",0,91,100,9]]
+  : [["kSaat",0,0,45,44],["kMot",45,0,55,14],["kDep",45,14,55,7.5],["kSoz",45,21.5,55,7.5],["kMoto",45,29,55,7.5],["kBalik",45,36.5,55,7.5],
+    ["kTakvim",0,44,22,34],["kX",22,44,22,34],["kTr",44,44,56,34],
+    ["kHaber",0,78,100,6],["kOlay",0,84,100,5],["kGun",0,89,100,11]];
   for (var i = 0; i < P.length; i++) {
     var p = P[i], k = el(p[0]), w = Math.floor(W * p[3] / 100) - B, h = Math.floor(H * p[4] / 100) - B;
     k.style.left = (Math.floor(W * p[1] / 100) + B / 2) + "px";
@@ -2412,6 +2420,7 @@ el("tv").style.webkitTouchCallout = "none";
 
 
 // ---- tek saat: konum üstte, tarihin iki yanında dönen bilgiler ----
+var macSatirEl = null, canliZaman = 0;
 var ustSol = document.createElement("div"); ustSol.id = "ustsol";
 el("kSaat").appendChild(ustSol);
 var altSatir = document.createElement("div"); altSatir.id = "altsatir";
@@ -2450,13 +2459,13 @@ function saatSigdir(){
   var sa = el("saat");
   ic.style.webkitTransform = ic.style.transform = "none";
   ic.style.marginTop = "0"; ic.style.width = w + "px"; ic.style.height = h + "px";
-  var yer = Math.floor(Math.min(h * 0.24, w / 13)), ust = Math.max(52, Math.floor(yer * 1.2)), t = Math.floor(Math.min(h * 0.11, w / 27)), f = Math.floor(Math.min(h - ust - t * 1.5, (w - 28) / 4.35));
-  altSatir.style.fontSize = t + "px"; el("tarih").style.fontSize = t + "px";
+  var yer = Math.floor(Math.min(h * 0.2, w / 13)), ust = Math.max(52, Math.floor(yer * 1.15)), t = Math.floor(Math.min(h * 0.09, w / 27)), f = Math.floor(Math.min(h - ust - t * 3.1, (w - 28) / 4.35));
+  altSatir.style.fontSize = t + "px"; el("tarih").style.fontSize = t + "px"; macSatirBoyut(t);
   ustSol.style.fontSize = yer + "px";
   sa.style.display = "inline-block"; sa.style.fontSize = f + "px";
   while (f > 30 && sa.offsetWidth > w - 24) sa.style.fontSize = (--f) + "px";
   sa.style.display = "block";
-  sa.style.paddingTop = (ust + Math.max(0, Math.floor((h - ust - f - t * 1.5) / 2))) + "px";
+  sa.style.paddingTop = (ust + Math.max(0, Math.floor((h - ust - f - t * 3.1) / 2))) + "px";
 }
 bilgiYaz(); sigdir();
 if (havaZamani) hava();
@@ -2641,6 +2650,60 @@ function esitFont(){
   if (mh) m.parentNode.style.marginTop = Math.max(0, Math.floor((mh - m.offsetHeight) / 2)) + "px";
 }
 setInterval(esitFont, 1500); setTimeout(esitFont, 600);
+
+// ---- sıradaki Fenerbahçe maçı: saatin içinde ----
+macSatirEl = document.createElement("div"); macSatirEl.id = "macsatir";
+el("kSaat").firstChild.appendChild(macSatirEl);
+function macSatirBoyut(t){
+  var a = macSatirEl;
+  if (!a) return;
+  var f = t || parseInt(el("tarih").style.fontSize, 10) || 24;
+  a.style.fontSize = f + "px";
+  while (f > 12 && a.scrollWidth > a.offsetWidth + 1) a.style.fontSize = (--f) + "px";
+}
+function macYaz(ev, evId, orta, dep, depId, bilgi){
+  if (!macSatirEl) return;
+  macSatirEl.innerHTML = amblem(ev, evId) + temiz(ev) + " " + orta + " " + temiz(dep) + amblem(dep, depId) + (bilgi ? " · " + bilgi : "");
+  macSatirBoyut();
+}
+function yedek(){
+  var i, m, t, d, simdi = gercek();
+  if (simdi - canliZaman < 3 * 60000) return;
+  for (i = 0; i < YEDEK.length; i++) {
+    m = YEDEK[i];
+    t = Date.UTC(m[0], m[1] - 1, m[2], m[3] - 3, m[4]);
+    if (t + 2.5 * 3600000 <= simdi) continue;
+    d = trSaat(t);
+    macYaz(m[5], takimId(m[5]), "-", m[6], takimId(m[6]), t <= simdi ? "<em>maç saati, skor alınamıyor</em>" :
+      d.getDate() + " " + AYLAR[d.getMonth()] + " " + iki(d.getHours()) + ":" + iki(d.getMinutes()));
+    return;
+  }
+  if (macSatirEl) macSatirEl.innerHTML = "Sıradaki maç bilgisi yok";
+}
+function macCiz(e){
+  var t = takimlar(e), durum = e.competitions[0].status || e.status, tip = durum.type, d = trSaat(tarihCoz(e.date).getTime());
+  macBitti = tip.state === "post";
+  canliZaman = tip.state === "in" ? gercek() : 0;
+  var bilgi = tip.state === "in" ? "<em>🔴 CANLI " + (tip.name === "STATUS_HALFTIME" ? "devre arası" : durum.displayClock) + "</em>"
+    : tip.state === "post" ? "Maç bitti" : d.getDate() + " " + AYLAR[d.getMonth()] + " " + iki(d.getHours()) + ":" + iki(d.getMinutes());
+  macYaz(t[0].team.displayName, t[0].team.id, tip.state === "pre" ? "-" : "<b>" + skorOku(t[0]) + " - " + skorOku(t[1]) + "</b>",
+    t[1].team.displayName, t[1].team.id, bilgi);
+}
+// canlı skor için önce doğrudan dene, olmazsa köprü
+var oncekiGetir = getir;
+getir = function(url, tamam, hata){
+  if (url.indexOf("https://site.api.espn.com") !== 0) { oncekiGetir(url, tamam, hata); return; }
+  var x = new XMLHttpRequest(), bitti = false;
+  function kopru(){ if (bitti) return; bitti = true; oncekiGetir(url, tamam, hata); }
+  x.onload = function(){
+    var v = null;
+    try { v = JSON.parse(x.responseText); } catch (e) {}
+    if (x.status === 200 && v) { bitti = true; tamam(v); } else kopru();
+  };
+  x.onerror = x.ontimeout = kopru;
+  x.open("GET", url, true); x.timeout = 8000; x.send();
+};
+yedek(); mac(); setTimeout(sigdir, 2000);
 </script>
 </body>
 </html>
